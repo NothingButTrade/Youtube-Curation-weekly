@@ -272,9 +272,13 @@ class YouTubeDiscoveryEngine:
         self,
         section: SectionAgentConfig,
         days: int = 7,
+        published_after: datetime | None = None,
     ) -> list[DiscoveredVideo]:
         """Discover authority-verified, non-Short candidate videos for a section agent."""
-        published_after = datetime.now(timezone.utc) - timedelta(days=max(1, days))
+        if published_after is not None:
+            published_after = published_after.astimezone(timezone.utc)
+        else:
+            published_after = datetime.now(timezone.utc) - timedelta(days=max(1, days))
         video_sources: dict[str, tuple[str, str]] = {}
         auth_channel_map: dict[str, AuthorityChannelConfig] = {
             ch.channel_id: ch for ch in section.authority_channels

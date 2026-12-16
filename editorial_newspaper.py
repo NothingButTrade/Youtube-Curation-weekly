@@ -60,6 +60,11 @@ def parse_args() -> argparse.Namespace:
         help="Lookback window in days (default: 7).",
     )
     parser.add_argument(
+        "--since-last-saturday",
+        action="store_true",
+        help="Collect videos published since previous Saturday 00:00 KST (overrides --days window).",
+    )
+    parser.add_argument(
         "--output",
         type=str,
         default="output/weekly_youtube_curation_agent.html",
@@ -121,6 +126,17 @@ def load_editor_config(editor_path: Path) -> EditorAgentConfig:
     return EditorAgentConfig.model_validate(raw)
 
 
+def previous_saturday_midnight_kst(now_kst: datetime | None = None) -> datetime:
+    """Return previous Saturday 00:00:00 KST (on Saturday, returns 7 days earlier at 00:00 KST)."""
+    now = now_kst or datetime.now(KST)
+    days_since_sat = (now.weekday() - 5) % 7
+    if days_since_sat == 0:
+        days_since_sat = 7
+    return (now - timedelta(days=days_since_sat)).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+
+
 def main() -> int:
     load_dotenv()
     args = parse_args()
@@ -168,6 +184,16 @@ def main() -> int:
         draft_cache = DraftCache(cache_path)
         draft_cache.load()
 
+        published_after: datetime | None = None
+        if args.since_last_saturday:
+            start_kst = previous_saturday_midnight_kst()
+            published_after = start_kst.astimezone(timezone.utc)
+            logger.info(
+                "Using previous Saturday 00:00 KST cutoff: %s (UTC: %s)",
+                start_kst.strftime("%Y-%m-%d %H:%M:%S KST"),
+                published_after.strftime("%Y-%m-%d %H:%M:%S UTC"),
+            )
+
         # Phase 1: Run each domain Section Reporter Agent
         section_reports: list[SectionDeskReport] = []
         for sec_cfg in section_configs:
@@ -182,6 +208,7 @@ def main() -> int:
                 cache=draft_cache,
                 refresh=args.refresh,
                 max_workers=max(1, args.workers),
+                published_after=published_after,
             )
             section_reports.append(report)
 

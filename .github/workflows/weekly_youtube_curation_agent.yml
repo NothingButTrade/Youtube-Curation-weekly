@@ -6,8 +6,16 @@ on:
     - cron: "15 1 * * 6"
   workflow_dispatch:
     inputs:
+      since_last_saturday:
+        description: "Collect from previous Saturday 00:00 KST (--since-last-saturday)"
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
       days:
-        description: "Lookback window in days (default: 7)"
+        description: "Lookback window in days when since_last_saturday is false (default: 7)"
         required: false
         default: "7"
         type: string
@@ -55,6 +63,9 @@ jobs:
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
           ARGS="--days $DAYS --output output/weekly_youtube_curation_agent.html"
+          if [ "${{ github.event.inputs.since_last_saturday || 'true' }}" = "true" ]; then
+            ARGS="$ARGS --since-last-saturday"
+          fi
           if [ "${{ github.event.inputs.refresh }}" = "true" ]; then
             ARGS="$ARGS --refresh"
           fi

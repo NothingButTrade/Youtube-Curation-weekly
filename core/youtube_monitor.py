@@ -248,6 +248,7 @@ class YouTubeMonitor:
         self,
         channel: ChannelConfig,
         lookback_hours: int,
+        published_after: datetime | None = None,
     ) -> list[VideoItem]:
         """Fetch recent videos using YouTube Data API v3 playlistItems.list (1 quota unit)."""
         if channel.playlist_id:
@@ -272,7 +273,9 @@ class YouTubeMonitor:
         data = resp.json()
 
         cutoff: datetime | None = None
-        if lookback_hours > 0:
+        if published_after is not None:
+            cutoff = published_after.astimezone(timezone.utc)
+        elif lookback_hours > 0:
             cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
 
         candidates: list[VideoItem] = []
@@ -371,6 +374,7 @@ class YouTubeMonitor:
         self,
         channel: ChannelConfig,
         lookback_hours: int,
+        published_after: datetime | None = None,
     ) -> list[VideoItem]:
         """Fallback: fetch recent videos from official YouTube RSS feed with retry."""
         if channel.playlist_id:
@@ -386,7 +390,9 @@ class YouTubeMonitor:
         entries = root.findall("atom:entry", ATOM_NS)
 
         cutoff: datetime | None = None
-        if lookback_hours > 0:
+        if published_after is not None:
+            cutoff = published_after.astimezone(timezone.utc)
+        elif lookback_hours > 0:
             cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
 
         videos: list[VideoItem] = []
@@ -461,6 +467,7 @@ class YouTubeMonitor:
         self,
         channel: ChannelConfig,
         lookback_hours: int = 48,
+        published_after: datetime | None = None,
     ) -> list[VideoItem]:
         """Fetch recent videos (API v3 primary when key is configured, RSS fallback)."""
         if not channel.enabled:
@@ -468,7 +475,11 @@ class YouTubeMonitor:
 
         if self.youtube_api_key:
             try:
-                return self._fetch_via_youtube_api(channel, lookback_hours=lookback_hours)
+                return self._fetch_via_youtube_api(
+                    channel,
+                    lookback_hours=lookback_hours,
+                    published_after=published_after,
+                )
             except Exception as exc:
                 logger.warning(
                     "YouTube Data API v3 failed for '%s' (%s); falling back to RSS.",
@@ -476,4 +487,8 @@ class YouTubeMonitor:
                     exc,
                 )
 
-        return self._fetch_via_rss(channel, lookback_hours=lookback_hours)
+        return self._fetch_via_rss(
+            channel,
+            lookback_hours=lookback_hours,
+            published_after=published_after,
+        )

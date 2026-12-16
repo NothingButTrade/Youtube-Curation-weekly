@@ -34,6 +34,11 @@ def parse_args() -> argparse.Namespace:
         help="Lookback window in days (default: 7 for weekly edition).",
     )
     parser.add_argument(
+        "--since-last-saturday",
+        action="store_true",
+        help="Collect videos published since previous Saturday 00:00 KST (overrides --days window).",
+    )
+    parser.add_argument(
         "--agent",
         type=str,
         default=None,
@@ -87,6 +92,17 @@ def load_enabled_agents(agents_dir: Path, target_agent_id: str | None = None) ->
     return configs
 
 
+def previous_saturday_midnight_kst(now_kst: datetime | None = None) -> datetime:
+    """Return previous Saturday 00:00:00 KST (on Saturday, returns 7 days earlier at 00:00 KST)."""
+    now = now_kst or datetime.now(KST)
+    days_since_sat = (now.weekday() - 5) % 7
+    if days_since_sat == 0:
+        days_since_sat = 7
+    return (now - timedelta(days=days_since_sat)).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+
+
 def main() -> int:
     load_dotenv()
     args = parse_args()
@@ -104,6 +120,15 @@ def main() -> int:
     logger.info("Loaded %d enabled agent(s).", len(agents))
 
     lookback_hours = max(1, args.days) * 24
+    published_after: datetime | None = None
+    if args.since_last_saturday:
+        start_kst = previous_saturday_midnight_kst()
+        published_after = start_kst.astimezone(timezone.utc)
+        logger.info(
+            "Using previous Saturday 00:00 KST cutoff: %s (UTC: %s)",
+            start_kst.strftime("%Y-%m-%d %H:%M:%S KST"),
+            published_after.strftime("%Y-%m-%d %H:%M:%S UTC"),
+        )
     monitor = YouTubeMonitor(youtube_api_key=os.getenv("YOUTUBE_API_KEY", ""))
 
     discovered: list[tuple[VideoItem, AgentConfig]] = []
@@ -114,7 +139,11 @@ def main() -> int:
             if not channel.enabled:
                 continue
             try:
-                videos = monitor.fetch_recent_videos(channel, lookback_hours=lookback_hours)
+                videos = monitor.fetch_recent_videos(
+                    channel,
+                    lookback_hours=lookback_hours,
+                    published_after=published_after,
+                )
                 for video in videos:
                     if video.video_id in seen_video_ids:
                         continue

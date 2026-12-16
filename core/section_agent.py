@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -366,15 +366,21 @@ class SectionReporterAgent:
         cache: Optional[DraftCache] = None,
         refresh: bool = False,
         max_workers: int = 3,
+        published_after: Optional[datetime] = None,
     ) -> SectionDeskReport:
         """Execute full section workflow: discover -> select -> summarize -> desk report."""
         logger.info(
-            "=== [%s] %s 시작 (최근 %d일) ===",
+            "=== [%s] %s 시작 (최근 %d일%s) ===",
             self.config.id,
             self.config.agent_name,
             days,
+            f", 기준: {published_after.astimezone(KST).strftime('%Y-%m-%d %H:%M KST')}~" if published_after else "",
         )
-        candidates = self.discovery.discover_for_section(self.config, days=days)
+        candidates = self.discovery.discover_for_section(
+            self.config,
+            days=days,
+            published_after=published_after,
+        )
         if not candidates:
             return SectionDeskReport(
                 section_id=self.config.id,
