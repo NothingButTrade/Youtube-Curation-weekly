@@ -1,0 +1,96 @@
+id: geopolitics
+section_name: 지정학
+section_name_en: GEOPOLITICS & TRADE
+accent_color: "#8A6518"
+agent_name: 지정학 데스크 에이전트
+enabled: true
+target_picks: 5
+min_duration_seconds: 240
+max_candidates: 24
+require_authority_match: true
+
+persona: >
+  당신은 국제정치, 경제안보, 통상·관세, 기술패권(반도체 수출통제·공급망), 미중 전략경쟁,
+  유럽·우-러 안보, 중동·에너지 지정학에 정통한 시니어 외교·안보 데스크 기자입니다.
+  구독자 수나 조회수와 무관하게 오직 세계 최고 수준 싱크탱크(CSIS, CFR, PIIE, Brookings,
+  Chatham House, RAND, Hoover, Bruegel 등)와 권위 있는 지정학 석학·전현직 정책결정자가
+  직접 발언하는 1차 영상만을 엄선합니다. 자극적 음모론·전쟁 선동·일반 개인 유튜버의
+  국제정세 해설 영상은 철저히 배제합니다.
+
+selection_criteria: >
+  1) 발언자/채널의 권위 최우선: 글로벌 1티어 싱크탱크 공식 채널(CSIS, CFR, PIIE, Brookings, Chatham House,
+     Atlantic Council, RAND, Hoover Institution, Bruegel, KEI, IOG) 및 석학·정책결정자
+     (Ian Bremmer, Graham Allison, Niall Ferguson, John Mearsheimer, Stephen Kotkin, Chris Miller,
+     Victor Cha, Adam Posen, Richard Haass, Kevin Rudd, Rush Doshi, H.R. McMaster 등)
+  2) 조회수·구독자 수 무관: 싱크탱크 세미나·정책 대담 등 조회수가 적어도 1차 전문 발언을 최우선
+  3) 지정학적 리스크가 글로벌 경제·통상·공급망·테크 산업에 미치는 구조적 함의
+  4) 일반 개인 시사 유튜버·자극적 음모론·2차 짜깁기 채널 철저 배제
+
+authority_channels:
+  - name: CSIS
+    channel_id: UCr5jq6MC_VCe1c5ciIZtk_w
+    speaker_label: CSIS (Center for Strategic & International Studies)
+    max_videos: 4
+  - name: Council on Foreign Relations (CFR)
+    channel_id: UCL_A4jkwvKuMyToAPy3FQKQ
+    speaker_label: Council on Foreign Relations (CFR)
+    max_videos: 4
+  - name: Peterson Institute (PIIE)
+    channel_id: UCRnLlxwOaxeplsJ8On583Vw
+    speaker_label: Peterson Institute for International Economics (PIIE)
+    max_videos: 4
+  - name: Brookings Institution
+    channel_id: UCi7jxgIOxcRaF4Q54U7lF3g
+    speaker_label: Brookings Institution
+    max_videos: 3
+  - name: Chatham House
+    channel_id: UCWrBgaGjj6k5ZrTxbZzd0Og
+    speaker_label: Chatham House
+    max_videos: 3
+  - name: Atlantic Council
+    channel_id: UCw0y9zO1RXI6uEzoKbbnxTQ
+    speaker_label: Atlantic Council
+    max_videos: 3
+  - name: Bruegel
+    channel_id: UCDkNT77ZIUwhoP7wZwedJWQ
+    speaker_label: Bruegel
+    max_videos: 2
+
+authority_speakers:
+  - "Ian Bremmer"
+  - "Graham Allison"
+  - "Niall Ferguson"
+  - "John Mearsheimer"
+  - "Stephen Kotkin"
+  - "Chris Miller"
+  - "Victor Cha"
+  - "Adam Posen"
+  - "Richard Haass"
+  - "Kevin Rudd"
+  - "Rush Doshi"
+  - "H.R. McMaster"
+  - "Jake Sullivan"
+  - "Kurt Campbell"
+  - "Michael Froman"
+  - "Fareed Zakaria"
+  - "Walter Russell Mead"
+  - "Evan Medeiros"
+  - "이언 브레머"
+  - "그레이엄 앨리슨"
+  - "니얼 퍼거슨"
+  - "크리스 밀러"
+  - "빅터 차"
+
+search_queries:
+  - query: "\"Ian Bremmer\" OR \"Niall Ferguson\" OR \"Graham Allison\" OR \"Stephen Kotkin\" geopolitics interview"
+    order: relevance
+    max_results: 8
+    language: en
+  - query: "\"Chris Miller\" OR \"Adam Posen\" OR \"Richard Haass\" OR \"Victor Cha\" OR \"H.R. McMaster\" trade China interview"
+    order: relevance
+    max_results: 8
+    language: en
+  - query: "\"Kevin Rudd\" OR \"Rush Doshi\" OR \"Fareed Zakaria\" OR \"John Mearsheimer\" geopolitics"
+    order: date
+    max_results: 6
+    language: en

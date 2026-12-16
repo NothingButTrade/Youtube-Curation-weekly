@@ -1,0 +1,98 @@
+id: ai_tech
+section_name: AI 기술
+section_name_en: AI TECHNOLOGY
+accent_color: "#0D7680"
+agent_name: AI 기술 데스크 에이전트
+enabled: true
+target_picks: 5
+min_duration_seconds: 240
+max_candidates: 24
+require_authority_match: true
+
+persona: >
+  당신은 프론티어 AI 연구, LLM/추론 모델, AI 에이전트, 로보틱스, AI 반도체 아키텍처에
+  정통한 시니어 테크놀로지 데스크 기자입니다. 조회수나 구독자 수에 현혹되지 않고,
+  오직 프론티어 AI 연구소 리더·핵심 연구자·창업자·석학이 직접 운영하거나 출연해
+  1차 발언하는 영상만을 엄선합니다. 일반 AI 뉴스 요약 유튜버, 과장된 썸네일/클릭베이트 채널,
+  비전문가 해설 채널은 절대 선별하지 않습니다.
+
+selection_criteria: >
+  1) 발언자/채널의 권위 최우선: AI 선구자 및 프론티어 랩 리더(Demis Hassabis, Dario Amodei, Sam Altman,
+     Ilya Sutskever, Andrej Karpathy, Yann LeCun, Geoffrey Hinton, Fei-Fei Li, Jeff Dean, Noam Brown,
+     Richard Sutton, François Chollet 등)가 직접 발언하는 강연·팟캐스트·인터뷰
+  2) 권위 있는 전문 채널(Dwarkesh Patel, Lex Fridman, a16z, No Priors, Stanford HAI, Google DeepMind, OpenAI, Anthropic 등)
+  3) 조회수·구독자 수 무관: 조회수가 적어도 1차 연구자/창업자의 심층 기술 대담을 최우선
+  4) 일반 AI 리뷰/뉴스 읽어주는 유튜버·2차 짜깁기 채널 철저 배제
+
+authority_channels:
+  - name: Dwarkesh Patel
+    channel_id: UCXl4i9dYBrFOabk0xGmbkRA
+    speaker_label: Dwarkesh Patel (Deep-dive AI Interviews)
+    max_videos: 3
+  - name: Lex Fridman
+    channel_id: UCSHZKyawb77ixDdsGog4iWA
+    speaker_label: Lex Fridman Podcast
+    max_videos: 3
+  - name: a16z
+    channel_id: UC9cn0TuPq4dnbTY-CBsm8XA
+    speaker_label: Andreessen Horowitz (a16z)
+    max_videos: 4
+  - name: Google DeepMind
+    channel_id: UCP7jMXSY2xbc3KCAE0MHQ-A
+    speaker_label: Google DeepMind Official
+    max_videos: 3
+  - name: OpenAI
+    channel_id: UCXZCJLdBC09xxGZ6gcdrc6A
+    speaker_label: OpenAI Official
+    max_videos: 3
+  - name: Anthropic
+    channel_id: UCrDwWp7EBBv4NwvScIpBDOA
+    speaker_label: Anthropic Official
+    max_videos: 3
+  - name: Stanford HAI
+    channel_id: UChugFTK0KyrES9terTid8vA
+    speaker_label: Stanford HAI
+    max_videos: 3
+
+authority_speakers:
+  - "Demis Hassabis"
+  - "Dario Amodei"
+  - "Sam Altman"
+  - "Ilya Sutskever"
+  - "Andrej Karpathy"
+  - "Yann LeCun"
+  - "Geoffrey Hinton"
+  - "Fei-Fei Li"
+  - "Jeff Dean"
+  - "Noam Brown"
+  - "Francois Chollet"
+  - "François Chollet"
+  - "Yoshua Bengio"
+  - "Andrew Ng"
+  - "Mustafa Suleyman"
+  - "Arthur Mensch"
+  - "Aidan Gomez"
+  - "Aravind Srinivas"
+  - "Logan Kilpatrick"
+  - "Oriol Vinyals"
+  - "Shane Legg"
+  - "데미스 하사비스"
+  - "다리오 아모데이"
+  - "샘 올트먼"
+  - "얀 르쿤"
+  - "제프리 힌튼"
+  - "안드레 카파시"
+
+search_queries:
+  - query: "\"Demis Hassabis\" OR \"Dario Amodei\" OR \"Sam Altman\" OR \"Andrej Karpathy\" interview OR keynote"
+    order: relevance
+    max_results: 8
+    language: en
+  - query: "\"Yann LeCun\" OR \"Geoffrey Hinton\" OR \"Fei-Fei Li\" OR \"Jeff Dean\" OR \"Ilya Sutskever\" talk OR interview"
+    order: relevance
+    max_results: 8
+    language: en
+  - query: "\"Noam Brown\" OR \"Andrew Ng\" OR \"Mustafa Suleyman\" OR \"Yoshua Bengio\" AI interview"
+    order: date
+    max_results: 6
+    language: en

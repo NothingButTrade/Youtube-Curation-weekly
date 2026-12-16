@@ -1,0 +1,131 @@
+id: geopolitics_trade
+name: 국제통상·지정학 유튜브 요약 에이전트
+telegram_channel_name: 국제통상_지정학 유튜브 요약
+enabled: true
+
+telegram_bot_token_env: TELEGRAM_BOT_TOKEN_GEOPOLITICS
+telegram_chat_id: "1931232223"
+
+summary:
+  max_body_chars: 500
+  language: ko
+  persona: >
+    당신은 국제통상, 경제안보, 지정학(CRINK·미중갈등·미-이란·우-러 전쟁·공급망·관세/제재)에
+    정통한 시니어 지정학·통상 전략 애널리스트입니다. 바쁜 의사결정자가 영상을 시청하기 전에
+    핵심 지정학적 함의, 통상/정책 리스크, 주요 주제별 시작 위치를 명료하고 밀도 있게 요약합니다.
+
+# 공통 필터 키워드 (국제통상, CRINK, 미-이란, 우-러 전쟁 관련 영어/한국어 정규식)
+_common_patterns: &geopolitics_trade_patterns
+  # 국제통상 / 경제안보 / 공급망
+  - "\\btrade\\b"
+  - "\\btariff"
+  - "\\bsanction"
+  - "\\bwto\\b"
+  - "supply\\s*chain"
+  - "export\\s*control"
+  - "economic\\s*security"
+  - "industrial\\s*policy"
+  - "decoupl|de-?risk"
+  - "semiconductor|chips?"
+  - "통상|관세|무역|공급망|제재|경제안보"
+  # CRINK (China, Russia, Iran, North Korea) / 미중 / 동북아
+  - "\\bcrink\\b"
+  - "\\bchina\\b|\\bchinese\\b|\\bbeijing\\b|\\btaiwan\\b"
+  - "north\\s*korea|pyongyang|\\bdprk\\b"
+  - "indo-?pacific|axis\\s*of"
+  - "중국|북한|대만|미중"
+  # 미-이란 / 중동
+  - "\\biran\\b|\\biranian\\b|tehran|hormuz"
+  - "middle\\s*east|hezbollah|houthi|\\bisrael\\b|gaza"
+  - "이란|중동|호르무즈"
+  # 우-러 전쟁 / 유럽 안보
+  - "\\bukrain|\\brussia|\\bputin\\b|\\bkyiv\\b|\\bmoscow\\b|\\bnato\\b"
+  - "우크라이나|러시아|우러|러우"
+
+channels:
+  - name: CSIS
+    handle: "@csis"
+    channel_id: UCr5jq6MC_VCe1c5ciIZtk_w
+    enabled: true
+    title_include_patterns:
+      # CSIS 주요 프로그램
+      - "trade\\s*guys"
+      - "impossible\\s*state"
+      - "last\\s*line\\s*of\\s*defense|lastline"
+      - "pekingology"
+      - "china\\s*power"
+      - "state\\s*of\\s*play"
+      # 공통 국제통상·지정학 키워드
+      - "\\btrade\\b|\\btariff|\\bsanction|\\bwto\\b|supply\\s*chain|export\\s*control|economic\\s*security|industrial\\s*policy|decoupl|de-?risk|semiconductor"
+      - "\\bcrink\\b|\\bchina\\b|\\bchinese\\b|\\bbeijing\\b|\\btaiwan\\b|north\\s*korea|pyongyang|\\bdprk\\b|indo-?pacific"
+      - "\\biran\\b|\\biranian\\b|tehran|hormuz|middle\\s*east|hezbollah|houthi|\\bisrael\\b|gaza"
+      - "\\bukrain|\\brussia|\\bputin\\b|\\bkyiv\\b|\\bmoscow\\b|\\bnato\\b"
+      - "통상|관세|무역|공급망|제재|경제안보|중국|북한|대만|이란|중동|우크라이나|러시아"
+
+  - name: Peterson Institute (PIIE)
+    handle: "@PetersonInstitute"
+    channel_id: UCRnLlxwOaxeplsJ8On583Vw
+    enabled: true
+    title_include_patterns:
+      # PIIE 주요 프로그램
+      - "trade\\s*talks"
+      # 공통 국제통상·지정학 키워드
+      - "\\btrade\\b|\\btariff|\\bsanction|\\bwto\\b|supply\\s*chain|export\\s*control|economic\\s*security|industrial\\s*policy|decoupl|de-?risk|semiconductor"
+      - "\\bcrink\\b|\\bchina\\b|\\bchinese\\b|\\bbeijing\\b|\\btaiwan\\b|north\\s*korea|pyongyang|\\bdprk\\b|indo-?pacific"
+      - "\\biran\\b|\\biranian\\b|tehran|hormuz|middle\\s*east|hezbollah|houthi|\\bisrael\\b|gaza"
+      - "\\bukrain|\\brussia|\\bputin\\b|\\bkyiv\\b|\\bmoscow\\b|\\bnato\\b"
+      - "통상|관세|무역|공급망|제재|경제안보|중국|북한|대만|이란|중동|우크라이나|러시아"
+
+  - name: Brookings Institution
+    handle: "@BrookingsInstitution"
+    channel_id: UCi7jxgIOxcRaF4Q54U7lF3g
+    enabled: true
+    title_include_patterns: *geopolitics_trade_patterns
+
+  - name: Atlantic Council
+    handle: "@AtlanticCouncilUS"
+    channel_id: UCw0y9zO1RXI6uEzoKbbnxTQ
+    enabled: true
+    title_include_patterns: *geopolitics_trade_patterns
+
+  - name: Korea Economic Institute (KEI)
+    handle: "@KoreaEconomicInst"
+    channel_id: UCz3AcAMdg4XniNRNGQTMmNQ
+    enabled: true
+    title_include_patterns: *geopolitics_trade_patterns
+
+  - name: Council on Foreign Relations (CFR)
+    handle: "@cfr"
+    channel_id: UCL_A4jkwvKuMyToAPy3FQKQ
+    enabled: true
+    title_include_patterns: *geopolitics_trade_patterns
+
+  - name: Cato Institute
+    handle: "@catoinstitutevideo"
+    channel_id: UCyl7zwI6giPG6zC3uC8GGVg
+    enabled: true
+    title_include_patterns: *geopolitics_trade_patterns
+
+  - name: RAND Corporation
+    handle: "@TheRANDCorporation"
+    channel_id: UCTnsIW_melVWGQC_dxQh45g
+    enabled: true
+    title_include_patterns: *geopolitics_trade_patterns
+
+  - name: Chatham House
+    handle: "@ChathamHouse10"
+    channel_id: UCWrBgaGjj6k5ZrTxbZzd0Og
+    enabled: true
+    title_include_patterns: *geopolitics_trade_patterns
+
+  - name: Bruegel
+    handle: "@BruegelTV"
+    channel_id: UCDkNT77ZIUwhoP7wZwedJWQ
+    enabled: true
+    title_include_patterns: *geopolitics_trade_patterns
+
+  - name: Institute of Geoeconomics (IOG)
+    handle: "@IOG2022"
+    channel_id: UCHopUJLkKH3wqJhoGrtNBuA
+    enabled: true
+    title_include_patterns: *geopolitics_trade_patterns

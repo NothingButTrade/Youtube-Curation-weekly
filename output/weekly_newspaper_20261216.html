@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE WEEKLY BRIEFING — 주간 글로벌 경제·지정학 유튜브 신문</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Financial Times Signature Palette */
+      --ft-paper: #FFF1E5;
+      --ft-paper-light: #FFF8F2;
+      --ft-wheat: #F2DFCE;
+      --ft-wheat-dark: #E6D0BC;
+      --ft-ink: #1A1816;
+      --ft-body: #33302E;
+      --ft-muted: #66605C;
+      --ft-rule: #CCC1B7;
+      --ft-rule-dark: #33302E;
+      --ft-claret: #990F3D;
+      --ft-claret-soft: #F7DFE6;
+      --ft-oxford: #0D7680;
+      --ft-oxford-soft: #DCEEEF;
+      --ft-slate: #262A33;
+      --ft-gold: #8A6518;
+
+      --font-display: 'Playfair Display', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Noto Serif KR', Georgia, 'Times New Roman', 'Batang', serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--ft-paper);
+      color: var(--ft-body);
+      font-family: var(--font-serif);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Utility Ticker Bar */
+    .top-bar {
+      background-color: var(--ft-slate);
+      color: #F2DFCE;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      padding: 7px 20px;
+      border-bottom: 2px solid var(--ft-claret);
+    }
+
+    .top-bar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-bar .ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar .badge-live {
+      background: var(--ft-claret);
+      color: #FFF1E5;
+      font-weight: 700;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Main Newspaper Container */
+    .paper-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 24px 72px;
+    }
+
+    /* Masthead */
+    .masthead {
+      text-align: center;
+      padding: 28px 0 18px;
+      border-bottom: 4px double var(--ft-rule-dark);
+    }
+
+    .masthead-super {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ft-claret);
+      margin-bottom: 6px;
+    }
+
+    .masthead-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--ft-ink);
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .masthead-subtitle {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--ft-muted);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--ft-rule);
+      padding-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-body);
+    }
+
+    .masthead-meta strong {
+      color: var(--ft-ink);
+    }
+
+    /* Summary KPI Strip */
+    .briefing-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: var(--ft-wheat);
+      border-bottom: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+    }
+
+    .kpi-cell {
+      padding: 12px 16px;
+      border-right: 1px solid var(--ft-rule);
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ft-muted);
+      margin-bottom: 3px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ft-ink);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--ft-muted);
+      margin-top: 2px;
+    }
+
+    /* Sticky Control & Classification Bar */
+    .controls-panel {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 241, 229, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--ft-rule-dark);
+      padding: 14px 0 12px;
+      margin-bottom: 26px;
+      font-family: var(--font-sans);
+    }
+
+    .controls-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--ft-wheat);
+      border: 1px solid var(--ft-rule);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--ft-body);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-btn:hover {
+      color: var(--ft-ink);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .view-btn.active {
+      background: var(--ft-ink);
+      color: var(--ft-paper);
+    }
+
+    .section-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .section-tab {
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-body);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .section-tab:hover {
+      border-color: var(--ft-claret);
+      color: var(--ft-claret);
+    }
+
+    .section-tab.active {
+      background: var(--ft-claret);
+      border-color: var(--ft-claret);
+      color: #FFF1E5;
+    }
+
+    .search-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-ink);
+      width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--ft-oxford);
+    }
+
+    .toggle-thumb-btn, .reset-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-body);
+      cursor: pointer;
+    }
+
+    .toggle-thumb-btn.active {
+      background: var(--ft-oxford);
+      border-color: var(--ft-oxford);
+      color: #FFFFFF;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--ft-claret);
+      color: var(--ft-claret);
+    }
+
+    /* Filter Chips Rows */
+    .filter-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .filter-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ft-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      padding-top: 4px;
+      min-width: 56px;
+    }
+
+    .chip-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .chip-subrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip-domain-badge {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      margin-right: 3px;
+      white-space: nowrap;
+    }
+
+    .chip-domain-badge.econ {
+      background: var(--ft-oxford-soft);
+      color: var(--ft-oxford);
+      border-left: 3px solid var(--ft-oxford);
+    }
+
+    .chip-domain-badge.geo {
+      background: var(--ft-claret-soft);
+      color: var(--ft-claret);
+      border-left: 3px solid var(--ft-claret);
+    }
+
+    .chip {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-body);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip:hover {
+      border-color: var(--ft-ink);
+      color: var(--ft-ink);
+    }
+
+    .chip .chip-count {
+      font-size: 10.5px;
+      color: var(--ft-muted);
+      font-weight: 600;
+    }
+
+    .chip.active-inst {
+      background: var(--ft-ink);
+      border-color: var(--ft-ink);
+      color: var(--ft-paper);
+    }
+
+    .chip.active-inst .chip-count {
+      color: var(--ft-wheat);
+    }
+
+    .chip.active-kw {
+      background: var(--ft-oxford);
+      border-color: var(--ft-oxford);
+      color: #FFFFFF;
+    }
+
+    .chip.active-kw .chip-count {
+      color: #D2EEF0;
+    }
+
+    .active-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-muted);
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ft-rule);
+    }
+
+    .active-status-bar strong {
+      color: var(--ft-ink);
+    }
+
+    /* Group Section Header (For Institution / Keyword grouped views) */
+    .group-section {
+      margin-bottom: 40px;
+    }
+
+    .group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 3px solid var(--ft-ink);
+      border-bottom: 1px solid var(--ft-rule);
+      padding: 10px 0 8px;
+      margin-bottom: 18px;
+    }
+
+    .group-title {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ft-ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .group-title .group-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ft-claret);
+    }
+
+    .group-count {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ft-muted);
+    }
+
+    /* Newspaper Tile Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Article Tile */
+    .news-tile {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-top: 3px solid var(--ft-claret);
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .news-tile.agent-economy {
+      border-top-color: var(--ft-oxford);
+    }
+
+    .news-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(26, 24, 22, 0.08);
+      border-color: #B5A89C;
+    }
+
+    /* Lead Story Tile (only in default unfiltered grid) */
+    .news-tile.is-lead {
+      grid-column: span 2;
+      background: #FFFBF7;
+      border-top-width: 4px;
+      padding: 22px 26px 20px;
+    }
+
+    .news-tile.is-lead .tile-headline {
+      font-size: 26px;
+      line-height: 1.3;
+    }
+
+    .news-tile.is-lead .tile-subheadline {
+      font-size: 15.5px;
+    }
+
+    .news-tile.is-lead .tile-summary {
+      font-size: 15px;
+    }
+
+    .tile-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tile-kicker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .tile-institution {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ft-claret);
+      cursor: pointer;
+    }
+
+    .news-tile.agent-economy .tile-institution {
+      color: var(--ft-oxford);
+    }
+
+    .tile-institution:hover {
+      text-decoration: underline;
+    }
+
+    .tile-category {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ft-muted);
+      background: var(--ft-wheat);
+      padding: 1px 6px;
+    }
+
+    .tile-date {
+      font-size: 11.5px;
+      color: var(--ft-muted);
+      white-space: nowrap;
+    }
+
+    .tile-thumb-wrap {
+      margin-bottom: 12px;
+      overflow: hidden;
+      border: 1px solid var(--ft-rule);
+      display: none;
+    }
+
+    body.show-thumbs .tile-thumb-wrap {
+      display: block;
+    }
+
+    .tile-thumb-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      filter: sepia(8%) contrast(1.02);
+    }
+
+    .tile-headline {
+      font-family: var(--font-display);
+      font-size: 19.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ft-ink);
+      margin-bottom: 7px;
+      word-break: keep-all;
+    }
+
+    .tile-headline a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tile-headline a:hover {
+      color: var(--ft-claret);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .tile-subheadline {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ft-muted);
+      line-height: 1.5;
+      margin-bottom: 11px;
+      padding-bottom: 10px;
+      border-bottom: 1px dotted var(--ft-rule);
+      word-break: keep-all;
+    }
+
+    .tile-summary {
+      font-family: var(--font-serif);
+      font-size: 13.8px;
+      color: var(--ft-body);
+      line-height: 1.72;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* Timestamped Key Topics Box */
+    .topics-box {
+      background: rgba(242, 223, 206, 0.45);
+      border-left: 2.5px solid var(--ft-oxford);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .topics-heading {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ft-muted);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ft-body);
+    }
+
+    .ts-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--ft-oxford);
+      padding: 2px 7px;
+      text-decoration: none;
+      border-radius: 2px;
+      margin-top: 1px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .ts-link:hover {
+      background: var(--ft-claret);
+      transform: translateY(-1px);
+    }
+
+    .topic-text {
+      word-break: keep-all;
+    }
+
+    /* Tile Footer */
+    .tile-footer {
+      border-top: 1px solid var(--ft-rule);
+      padding-top: 10px;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tile-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .kw-tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ft-body);
+      background: var(--ft-wheat);
+      border: 1px solid var(--ft-wheat-dark);
+      padding: 2px 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .kw-tag:hover {
+      background: var(--ft-oxford);
+      border-color: var(--ft-oxford);
+      color: #FFFFFF;
+    }
+
+    .tile-source-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+    }
+
+    .original-title {
+      color: var(--ft-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 72%;
+    }
+
+    .watch-link {
+      color: var(--ft-claret);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .watch-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      border: 1px dashed var(--ft-rule);
+      background: var(--ft-paper-light);
+      font-family: var(--font-sans);
+      color: var(--ft-muted);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-display);
+      color: var(--ft-ink);
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    .paper-footer {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 4px double var(--ft-rule-dark);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .briefing-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kpi-cell:nth-child(2) {
+        border-right: none;
+      }
+      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--ft-rule);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .paper-shell {
+        padding: 0 14px 48px;
+      }
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      .news-tile.is-lead {
+        grid-column: span 1;
+      }
+      .controls-panel {
+        position: static;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .briefing-strip {
+        grid-template-columns: 1fr;
+      }
+      .kpi-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--ft-rule);
+      }
+    }
+
+    @media print {
+      .top-bar, .controls-panel {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .news-tile {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="ticker-group">
+        <span class="badge-live">WEEKLY EDITION</span>
+        <span>YouTube Research Monitoring Algorithm · Gemini AI Editorial Desk</span>
+      </div>
+      <div class="ticker-group">
+        <span>발행일시: 2026.12.16 13:23 KST</span>
+        <span>|</span>
+        <span>최근 7일간 모니터링 리포트</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="paper-shell">
+    <header class="masthead">
+      <div class="masthead-super">Global Markets · Geopolitics · Trade Intelligence</div>
+      <h1 class="masthead-title">THE WEEKLY BRIEFING</h1>
+      <div class="masthead-subtitle">글로벌 주요 연구기관·투자은행 유튜브 주간 신문 대시보드</div>
+      <div class="masthead-meta">
+        <div><strong>발행 호수:</strong> Vol. 2026 · Issue #51 (ISO 2026-W51 · 51주차)</div>
+        <div><strong>대상 기간:</strong> 2026년 12월 09일 — 2026년 12월 16일</div>
+        <div><strong>수록 기사:</strong> 총 45편 · 15개 기관</div>
+      </div>
+    </header>
+
+    <section class="briefing-strip" id="briefingStrip">
+      <div class="kpi-cell">
+        <div class="kpi-label">이번 주 수록 기사</div>
+        <div class="kpi-value">45건</div>
+        <div class="kpi-sub">최근 7일간 신규 업로드 분석</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">모니터링 기관</div>
+        <div class="kpi-value">15개 기관</div>
+        <div class="kpi-sub">글로벌 IB · 싱크탱크 · 리서치</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">핵심 트렌드 키워드</div>
+        <div class="kpi-value" style="font-size: 15px; line-height: 1.45; margin-top: 2px;">미국경제 · 주식·자산배분 · 금리·채권</div>
+        <div class="kpi-sub">산업정책 · 공급망 · AI·반도체</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">타임스탬프 바로가기</div>
+        <div class="kpi-value">188개 구간</div>
+        <div class="kpi-sub">클릭 시 유튜브 해당 시점 즉시 재생</div>
+      </div>
+    </section>
+
+    <nav class="controls-panel" aria-label="대시보드 분류 및 필터">
+      <div class="controls-row-top">
+        <div class="view-switcher" role="tablist" aria-label="보기 모드">
+          <button class="view-btn active" data-view="grid" role="tab">📰 전체 타일</button>
+          <button class="view-btn" data-view="institution" role="tab">🏛️ 기관별 분류</button>
+          <button class="view-btn" data-view="keyword" role="tab">🏷️ 키워드별 분류</button>
+        </div>
+
+        <div class="section-tabs" role="tablist" aria-label="에이전트 섹션">
+          <button class="section-tab active" data-agent="all">전체 섹션</button>
+          <button class="section-tab" data-agent="economy">거시경제·금융시장</button>
+          <button class="section-tab" data-agent="geopolitics_trade">국제통상·지정학</button>
+        </div>
+
+        <div class="search-tools">
+          <input type="search" id="searchInput" class="search-input" placeholder="제목, 요약, 기관, 키워드 검색..." />
+          <button type="button" id="toggleThumbBtn" class="toggle-thumb-btn">🖼️ 썸네일</button>
+          <button type="button" id="resetBtn" class="reset-btn">초기화</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">기관별</div>
+        <div class="chip-strip" id="institutionChips"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">키워드</div>
+        <div class="chip-strip" id="keywordChips"></div>
+      </div>
+    </nav>
+
+    <div class="active-status-bar">
+      <div id="statusSummary">전체 기사를 표시하고 있습니다.</div>
+      <div>타임스탬프(예: <span style="font-family: monospace; color: var(--ft-oxford); font-weight: 700;">▶ 02:15</span>)를 클릭하면 해당 구간부터 영상이 재생됩니다.</div>
+    </div>
+
+    <main id="newspaperContent"></main>
+
+    <footer class="paper-footer">
+      <div><strong>THE WEEKLY BRIEFING</strong> — Powered by YouTube Monitoring Personal Agent &amp; Gemini API</div>
+      <div>Financial Times-inspired Editorial Layout · Generated locally on 2026.12.16 13:23 KST</div>
+    </footer>
+  </div>
+
+  <script>
+    const ARTICLES = [{"video_id": "vmRy4GYXEds", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "CSIS", "original_title": "G20 Summit, Polysilicon Tariffs, and 2026 Trade in Review", "url": "https://www.youtube.com/watch?v=vmRy4GYXEds", "thumbnail": "https://i.ytimg.com/vi/vmRy4GYXEds/hqdefault.jpg", "published_iso": "2026-12-15T22:55:04+09:00", "published_date": "2026.12.15", "published_short": "12월 15일 (Tue)", "published_full": "2026년 12월 15일 22:55 KST", "headline": "트럼프 2기 관세 폭풍과 2026년 글로벌 통상 지형의 명암", "subheadline": "G20과 폴리실리콘 관세 이슈로 진단한 미국의 보호무역주의와 통상 질서의 미래", "executive_summary": "본 영상은 G20 정상회의의 외교적 의미부터 폴리실리콘 수입 규제의 안보적 함의까지 2026년 글로벌 통상 이슈를 심층 진단합니다. 미국 보호무역주의가 글로벌 공급망에 미치는 영향과 캐나다·멕시코와의 협상 난항을 분석하며 향후 무역 정책의 리스크를 경고합니다.", "key_topics": [{"timestamp": "00:56", "seconds": 56, "url": "https://www.youtube.com/watch?v=vmRy4GYXEds&t=56s", "topic": "마이애미 G20 정상회의의 외교적 지형과 주요국 통상 현안"}, {"timestamp": "08:10", "seconds": 490, "url": "https://www.youtube.com/watch?v=vmRy4GYXEds&t=490s", "topic": "캐나다 및 멕시코와의 관세 협상 전망과 미·미국 제조업 보호 전략"}, {"timestamp": "14:22", "seconds": 862, "url": "https://www.youtube.com/watch?v=vmRy4GYXEds&t=862s", "topic": "태양광 핵심 소재 폴리실리콘 관세 부과의 국가 안보적 배경과 영향"}, {"timestamp": "21:10", "seconds": 1270, "url": "https://www.youtube.com/watch?v=vmRy4GYXEds&t=1270s", "topic": "2026년 한 해 동안의 통상 정책 회고 및 향후 글로벌 공급망 전망"}], "keywords": ["관세·통상", "공급망", "산업정책"], "category": "국제통상·관세"}, {"video_id": "SMgklWnNtew", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "Harnessing the Growth Potential of Private Markets", "url": "https://www.youtube.com/watch?v=SMgklWnNtew", "thumbnail": "https://i.ytimg.com/vi/SMgklWnNtew/hqdefault.jpg", "published_iso": "2026-12-15T22:51:06+09:00", "published_date": "2026.12.15", "published_short": "12월 15일 (Tue)", "published_full": "2026년 12월 15일 22:51 KST", "headline": "전통적 상장을 넘어: 성장하는 비상장 자산 시장의 투자 전략", "subheadline": "상장 기업이 감소하고 기업이 비상장 상태로 머무는 기간이 길어지면서 사모시장 투자의 중요성이 커지고 있다.", "executive_summary": "모건스탠리의 자산 관리 전문가가 비상장 시장(사모주권 및 사모채권)의 구조적 변화와 이를 개인 투자자가 접근할 수 있는 다양한 투자 수단을 분석한다. 상장 기업 수의 감소와 자금 조달 방식의 진화로 인해 포트폴리오 다각화 측면에서 비상장 시장의 중요성이 커지고 있음을 강조한다.", "key_topics": [{"timestamp": "05:34", "seconds": 334, "url": "https://www.youtube.com/watch?v=SMgklWnNtew&t=334s", "topic": "사모시장의 정의와 투자자들이 주목하는 배경"}, {"timestamp": "09:17", "seconds": 557, "url": "https://www.youtube.com/watch?v=SMgklWnNtew&t=557s", "topic": "사모주권(성장)과 사모채권(현금흐름)의 차이점"}, {"timestamp": "11:59", "seconds": 719, "url": "https://www.youtube.com/watch?v=SMgklWnNtew&t=719s", "topic": "사모시장에 접근하는 4가지 방법: 펀드, 공동투자, 직접투자, 세컨더리"}, {"timestamp": "24:20", "seconds": 1460, "url": "https://www.youtube.com/watch?v=SMgklWnNtew&t=1460s", "topic": "비상장 투자 시 고려해야 할 핵심 요소: 현금 유동성, 밸류에이션, 다각화"}], "keywords": ["주식·자산배분", "미국경제", "거시경제·금융시장"], "category": "거시경제·금융시장"}, {"video_id": "_AU0vIiz-mc", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Goldman Sachs", "original_title": "Finding Balance and Opportunity in a More Demanding Market", "url": "https://www.youtube.com/watch?v=_AU0vIiz-mc", "thumbnail": "https://i.ytimg.com/vi/_AU0vIiz-mc/hqdefault.jpg", "published_iso": "2026-12-15T14:00:15+09:00", "published_date": "2026.12.15", "published_short": "12월 15일 (Tue)", "published_full": "2026년 12월 15일 14:00 KST", "headline": "골드만삭스 \"성장 피크아웃 진입, 포트폴리오 다변화 시급\"", "subheadline": "금리 고점 통과와 AI 투자 둔화 국면에서 주식·채권 균형과 선별적 자산 배분이 핵심이다.", "executive_summary": "골드만삭스 전문가들은 글로벌 경제와 기업 이익 성장이 정점을 향해 가면서 과거와는 다른 까다로운 시장 환경이 조성되고 있다고 진단합니다. 이에 따라 전통적 60/40 포트폴리오를 보완하고, 변동성에 대비한 리스크 관리와 함께 AI 수혜 및 비(非)AI 섹터 간의 균형 잡힌 접근이 필수적이라고 강조합니다.", "key_topics": [{"timestamp": "00:44", "seconds": 44, "url": "https://www.youtube.com/watch?v=_AU0vIiz-mc&t=44s", "topic": "성장 피크아웃 국면에서의 주식과 채권 간 상대적 매력도 변화"}, {"timestamp": "03:54", "seconds": 234, "url": "https://www.youtube.com/watch?v=_AU0vIiz-mc&t=234s", "topic": "채권 시장의 버퍼 역할 강화 및 금리 하락기 듀레이션 전략"}, {"timestamp": "08:41", "seconds": 521, "url": "https://www.youtube.com/watch?v=_AU0vIiz-mc&t=521s", "topic": "주식 시장의 밸류에이션 재조정과 AI 밸류체인 내 선별적 투자"}, {"timestamp": "15:03", "seconds": 903, "url": "https://www.youtube.com/watch?v=_AU0vIiz-mc&t=903s", "topic": "미국과 일본 중심의 지역별 배분 및 유럽 시장에 대한 신중론"}, {"timestamp": "19:10", "seconds": 1150, "url": "https://www.youtube.com/watch?v=_AU0vIiz-mc&t=1150s", "topic": "변동성 장세에 대비한 헤지 전략과 금·엔화 등 대체 자산 활용"}], "keywords": ["미국경제", "금리·채권", "주식·자산배분", "AI·반도체"], "category": "거시경제·금융시장"}, {"video_id": "QYNwFrW1KF4", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "A New Chance to Buy the Dip", "url": "https://www.youtube.com/watch?v=QYNwFrW1KF4", "thumbnail": "https://i.ytimg.com/vi/QYNwFrW1KF4/hqdefault.jpg", "published_iso": "2026-12-15T08:57:27+09:00", "published_date": "2026.12.15", "published_short": "12월 15일 (Tue)", "published_full": "2026년 12월 15일 08:57 KST", "headline": "연준 매파적 기조 정점 도달… 저가 매수 기회 열렸다", "subheadline": "모건스탠리는 최근 연준 회의 이후 시장의 지나친 비관론이 해소됨에 따라 매수 기회가 도래했다고 진단했다.", "executive_summary": "최근 연준의 금리 인상과 긴축 기조에도 불구하고 채권 및 원자재 시장은 이미 인플레이션 압력 완화를 반영하고 있습니다. 증시가 지나치게 비관적인 실적 전망을 반영한 상태에서 밸류에이션 매력이 높아져, 지금이 바로 주식 저가 매수의 적기라는 분석입니다.", "key_topics": [{"timestamp": "00:26", "seconds": 26, "url": "https://www.youtube.com/watch?v=QYNwFrW1KF4&t=26s", "topic": "연준의 12월 회의와 시장의 매파적 반응 분석"}, {"timestamp": "01:36", "seconds": 96, "url": "https://www.youtube.com/watch?v=QYNwFrW1KF4&t=96s", "topic": "인플레이션 압력 완화와 원자재 가격 하락세"}, {"timestamp": "02:10", "seconds": 130, "url": "https://www.youtube.com/watch?v=QYNwFrW1KF4&t=130s", "topic": "연준의 자산 축소와 유동성 환경 재평가"}, {"timestamp": "03:58", "seconds": 238, "url": "https://www.youtube.com/watch?v=QYNwFrW1KF4&t=238s", "topic": "주식시장 밸류에이션 매력 및 반도체·테크 전망"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "n9a4nMH4NBQ", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "3 Things You Need to Know This Week | Santa Claus Rally, G20, Central Banks (Dec. 14, 2026)", "url": "https://www.youtube.com/watch?v=n9a4nMH4NBQ", "thumbnail": "https://i.ytimg.com/vi/n9a4nMH4NBQ/hqdefault.jpg", "published_iso": "2026-12-15T08:00:30+09:00", "published_date": "2026.12.15", "published_short": "12월 15일 (Tue)", "published_full": "2026년 12월 15일 08:00 KST", "headline": "증시 계절성·G20·중앙은행 회의, 이번 주 글로벌 시장 3대 관전 포인트", "subheadline": "산타랠리와 G20 수사학을 넘어 실질적 금리 결정과 정책 변화에 주목해야 할 시점", "executive_summary": "피셔 인베스트먼트가 이번 주 글로벌 금융시장을 흔들 주요 변수로 산타랠리, G20 정상회의, 영란은행 및 유럽중앙은행의 금리 결정을 꼽았습니다. 단순한 캘린더 패턴이나 정치적 수사학보다는 시장에 실질적인 충격을 줄 수 있는 정책 변화와 금리 서프라이즈에 주목해야 한다고 조언합니다.", "key_topics": [{"timestamp": "00:10", "seconds": 10, "url": "https://www.youtube.com/watch?v=n9a4nMH4NBQ&t=10s", "topic": "산타랠리의 실체와 계절성 통계에 대한 주의사항"}, {"timestamp": "00:42", "seconds": 42, "url": "https://www.youtube.com/watch?v=n9a4nMH4NBQ&t=42s", "topic": "G20 정상회의의 지정학적 수사학과 정책 실효성 분석"}, {"timestamp": "01:15", "seconds": 75, "url": "https://www.youtube.com/watch?v=n9a4nMH4NBQ&t=75s", "topic": "영란은행 및 유럽중앙은행 금리 결정과 인플레이션 대응"}], "keywords": ["금리·채권", "주식·자산배분", "미국경제"], "category": "거시경제·금융시장"}, {"video_id": "97Ge00jgSX0", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Chatham House", "original_title": "Putin wants to be the last shirtless man standing | HR McMaster", "url": "https://www.youtube.com/watch?v=97Ge00jgSX0", "thumbnail": "https://i.ytimg.com/vi/97Ge00jgSX0/hqdefault.jpg", "published_iso": "2026-12-14T12:00:33+09:00", "published_date": "2026.12.14", "published_short": "12월 14일 (Mon)", "published_full": "2026년 12월 14일 12:00 KST", "headline": "푸틴의 하향 평준화 전략과 트럼프 협상의 한계", "subheadline": "HR 맥마스터가 진단하는 푸틴·시진핑의 통치 동기와 미 외교의 리스크", "executive_summary": "푸틴은 주변국을 끌어내려 자신만 살아남는 하향 평준화 전략을 구사하며, 시진핑은 당의 권력 독점을 유지하려는 두려움에 사로잡혀 있다. 트럼프 전 대통령이 이들 권위주의 지도자와 거대 거래를 성사시키려 하겠지만, 상대의 핵심 동기를 오판하여 결국 실패할 것임을 시사한다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=97Ge00jgSX0&t=0s", "topic": "푸틴의 하향 평준화 전략과 트럼프의 거대 거래 집착"}, {"timestamp": "00:30", "seconds": 30, "url": "https://www.youtube.com/watch?v=97Ge00jgSX0&t=30s", "topic": "트럼프의 대(對)러시아·중국 외교적 접근 목표"}, {"timestamp": "01:02", "seconds": 62, "url": "https://www.youtube.com/watch?v=97Ge00jgSX0&t=62s", "topic": "푸틴과 시진핑을 움직이는 근본적 동기와 제약 요소"}, {"timestamp": "01:54", "seconds": 114, "url": "https://www.youtube.com/watch?v=97Ge00jgSX0&t=114s", "topic": "권위주의 연대를 통한 국제 질서 재편 시도와 한계"}], "keywords": ["우-러 전쟁", "미중갈등", "유럽·대서양"], "category": "유럽·우-러 안보"}, {"video_id": "AlCMgYOvdzQ", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "South Korea’s Next Act After Chip Boom", "url": "https://www.youtube.com/watch?v=AlCMgYOvdzQ", "thumbnail": "https://i.ytimg.com/vi/AlCMgYOvdzQ/hqdefault.jpg", "published_iso": "2026-12-14T02:17:57+09:00", "published_date": "2026.12.14", "published_short": "12월 14일 (Mon)", "published_full": "2026년 12월 14일 02:17 KST", "headline": "반도체 붐 그 이후: 한국 경제의 다음 성장 방정식", "subheadline": "모건스탠리가 진단하는 AI 인프라 수요와 한국 산업의 다각화 전략", "executive_summary": "모건스탠리는 한국 경제가 메모리 반도체 수출 붐을 넘어 AI 인프라 투자, 전력·방산 등 중공업, 그리고 서비스 부문의 생산성 향상을 통해 지속 가능한 성장 궤도에 진입할 수 있다고 분석합니다. 또한 기업 밸류에이션 제고와 주주환원 확대를 통해 코리아 디스카운트를 극복하고 밸류에이션 리레이팅을 이뤄낼 수 있을 것으로 전망했습니다.", "key_topics": [{"timestamp": "00:17", "seconds": 17, "url": "https://www.youtube.com/watch?v=AlCMgYOvdzQ&t=17s", "topic": "메모리 반도체 수출 붐과 한국 경제의 구조적 의존성 분석"}, {"timestamp": "00:39", "seconds": 39, "url": "https://www.youtube.com/watch?v=AlCMgYOvdzQ&t=39s", "topic": "글로벌 AI 데이터센터 투자 확대가 한국 제조·전력·방산에 미치는 영향"}, {"timestamp": "01:43", "seconds": 103, "url": "https://www.youtube.com/watch?v=AlCMgYOvdzQ&t=103s", "topic": "인구 고령화에 따른 생산성 제고와 서비스 부문 AI 활용 방안"}, {"timestamp": "02:25", "seconds": 145, "url": "https://www.youtube.com/watch?v=AlCMgYOvdzQ&t=145s", "topic": "기업 밸류에이션 개혁과 주주환원 확대를 통한 코리아 디스카운트 해소"}], "keywords": ["AI·반도체", "산업정책", "주식·자산배분"], "category": "AI·테크·산업"}, {"video_id": "4MN8hkHRc3Q", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Brookings Institution", "original_title": "Why China wants to keep North Korea on its side?", "url": "https://www.youtube.com/watch?v=4MN8hkHRc3Q", "thumbnail": "https://i.ytimg.com/vi/4MN8hkHRc3Q/hqdefault.jpg", "published_iso": "2026-12-14T02:00:23+09:00", "published_date": "2026.12.14", "published_short": "12월 14일 (Mon)", "published_full": "2026년 12월 14일 02:00 KST", "headline": "중국이 북한을 곁에 두는 이유, 비핵화보다 미중 전략 경쟁 우위", "subheadline": "베이징은 북한의 대미 접근을 차단하고 우호 관계를 유지하기 위해 성대한 환대를 제공하며 비핵화 요구는 배제하고 있다.", "executive_summary": "브루킹스연구소 분석에 따르면, 중국은 북한이 미국이나 러시아로 밀착하는 것을 막고 자신들의 영향력 아래 두는 것을 최우선 과제로 삼고 있습니다. 김정은 위원장에 대한 파격적인 환대 속에서 비핵화 문제는 전혀 언급되지 않았으며, 이는 대미 견제를 위한 전략적 자산으로 북한을 활용하려는 베이징의 의도를 명백히 보여줍니다.", "key_topics": [{"timestamp": "00:02", "seconds": 2, "url": "https://www.youtube.com/watch?v=4MN8hkHRc3Q&t=2s", "topic": "베이징 방문 당시 목격한 김정은 위원장 방문과 교통 마비 상황"}, {"timestamp": "00:35", "seconds": 35, "url": "https://www.youtube.com/watch?v=4MN8hkHRc3Q&t=35s", "topic": "중국의 최우선 순위인 북한을 자기편으로 묶어 두려는 전략적 의도"}, {"timestamp": "00:51", "seconds": 51, "url": "https://www.youtube.com/watch?v=4MN8hkHRc3Q&t=51s", "topic": "트럼프·푸틴 수준의 파격적 환대와 비용 대비 높은 효용성"}, {"timestamp": "01:12", "seconds": 72, "url": "https://www.youtube.com/watch?v=4MN8hkHRc3Q&t=72s", "topic": "국빈 방문 중 비핵화 언급 부재와 미국과의 협상 압박 의지 결여"}], "keywords": ["미중갈등", "북한·한반도"], "category": "미중·인도태평양"}, {"video_id": "Av_CCO3VgNc", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Brookings Institution", "original_title": "After Nvidia, will Chinadevelop their own AI chips?", "url": "https://www.youtube.com/watch?v=Av_CCO3VgNc", "thumbnail": "https://i.ytimg.com/vi/Av_CCO3VgNc/hqdefault.jpg", "published_iso": "2026-12-13T23:30:39+09:00", "published_date": "2026.12.13", "published_short": "12월 13일 (Sun)", "published_full": "2026년 12월 13일 23:30 KST", "headline": "엔비디아 제재 속 중국의 독자 AI 칩 개발과 전략적 불확실성", "subheadline": "미국의 고강도 수출 통제와 리소그래피 장비 규제가 중국의 국가 기술 전략과 글로벌 반도체 공급망에 미치는 영향", "executive_summary": "미국의 대중국 반도체 수출 통제가 강화되는 가운데, 중국은 엔비디아 최신 칩 접근 차단에 대응해 독자적인 AI 칩 개발을 추진하고 있다. 그러나 베이징 당국은 레드라인을 모호하게 유지하며 불확실성을 전략적 무기로 활용하고 있어 글로벌 반도체 공급망과 시장의 예측 가능성을 저해하고 있다.", "key_topics": [{"timestamp": "00:02", "seconds": 2, "url": "https://www.youtube.com/watch?v=Av_CCO3VgNc&t=2s", "topic": "미국의 대중국 AI 칩 수출 통제와 원격 접속 규정 강화"}, {"timestamp": "00:33", "seconds": 33, "url": "https://www.youtube.com/watch?v=Av_CCO3VgNc&t=33s", "topic": "엔비디아 칩 접근 차단에 대응한 중국의 독자 AI 칩 개발 전략"}, {"timestamp": "00:53", "seconds": 53, "url": "https://www.youtube.com/watch?v=Av_CCO3VgNc&t=53s", "topic": "반도체 지원법 및 네덜란드 리소그래피 장비 수출 규제의 파급력"}, {"timestamp": "01:14", "seconds": 74, "url": "https://www.youtube.com/watch?v=Av_CCO3VgNc&t=74s", "topic": "불확실성을 전략적 도구로 활용하는 베이징의 모호한 레드라인"}], "keywords": ["AI·반도체", "미중갈등", "공급망", "산업정책"], "category": "AI·테크·산업"}, {"video_id": "XRNdjWHWAGs", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Chatham House", "original_title": "Putin's four-step plan for handling Trump | HR McMaster", "url": "https://www.youtube.com/watch?v=XRNdjWHWAGs", "thumbnail": "https://i.ytimg.com/vi/XRNdjWHWAGs/hqdefault.jpg", "published_iso": "2026-12-12T17:00:06+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 17:00 KST", "headline": "푸틴의 대미 4단계 접근법과 트럼프 협상 전략 분석", "subheadline": "전직 안보 보좌관이 분석한 러시아의 대미 심리전과 트럼프 행정부 상대 전략", "executive_summary": "허버트 맥마스터 전 백악관 국가안보보좌관은 러시아 푸틴 대통령이 트럼프 미 대통령 당선인을 상대로 비위 맞추기, 불만 동조, 거대 거래 제안, 타인 폄하 등 치밀한 4단계 전략을 구사한다고 분석합니다. 과거 미국 대통령들을 상대로 한 심리전 사례를 통해 KGB 출신인 푸틴의 노련한 협상술과 안보적 리스크를 경고합니다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=XRNdjWHWAGs&t=0s", "topic": "푸틴의 트럼프 상대 4단계 접근법 개요"}, {"timestamp": "00:20", "seconds": 20, "url": "https://www.youtube.com/watch?v=XRNdjWHWAGs&t=20s", "topic": "핵무기 감축 및 중국 연계 3자 협정 제안 전략"}, {"timestamp": "00:52", "seconds": 52, "url": "https://www.youtube.com/watch?v=XRNdjWHWAGs&t=52s", "topic": "유럽 및 젤렌스키 폄하를 통한 대안 무력화"}, {"timestamp": "01:33", "seconds": 93, "url": "https://www.youtube.com/watch?v=XRNdjWHWAGs&t=93s", "topic": "부시 대통령 시절 일화로 본 푸틴의 기만 전술"}], "keywords": ["우-러 전쟁", "유럽·대서양"], "category": "유럽·우-러 안보"}, {"video_id": "UhciTwlf05A", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Korea Economic Institute (KEI)", "original_title": "How a Taiwan Contingency Would Test the U.S.-South Korea Alliance", "url": "https://www.youtube.com/watch?v=UhciTwlf05A", "thumbnail": "https://i.ytimg.com/vi/UhciTwlf05A/hqdefault.jpg", "published_iso": "2026-12-12T13:13:14+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 13:13 KST", "headline": "대만 비상사태와 한미동맹: 미국 여론이 던지는 전략적 시험대", "subheadline": "KEI 신규 설문조사로 본 미 대중의 대만 개입 의지와 동맹국 기지 접근권의 결정적 영향", "executive_summary": "미국 한미경제연구소(KEI)의 최신 컨조인트 분석에 따르면, 미국인의 대만 방어 지지 여론은 중국의 도발 방식보다 미사일 비축량, 타국 전쟁 지속 여부, 그리고 한국과 일본의 미군 기지 접근 허용 여부에 크게 좌우되는 것으로 나타났습니다. 특히 한반도 안보와 대만 해협의 위기가 깊게 연동되어 있음에도 불구하고, 양국은 정치적 민감성을 넘어선 거시적 억제 전략과 비상 계획을 시급히 수립해야 한다는 지적이 제기됩니다.", "key_topics": [{"timestamp": "03:17", "seconds": 197, "url": "https://www.youtube.com/watch?v=UhciTwlf05A&t=197s", "topic": "대만 비상사태 시 미국인의 개입 여론을 조사한 KEI의 컨조인트 분석 소개"}, {"timestamp": "10:01", "seconds": 601, "url": "https://www.youtube.com/watch?v=UhciTwlf05A&t=601s", "topic": "중국의 침공 방식보다 미사일 재고, 타 지역 전쟁, 동맹국의 기지 접근권이 여론에 미치는 영향"}, {"timestamp": "22:11", "seconds": 1331, "url": "https://www.youtube.com/watch?v=UhciTwlf05A&t=1331s", "topic": "반도체 공급망과 '실리콘 방패' 개념에 대한 미국 대중의 인식과 현실의 괴리"}, {"timestamp": "32:01", "seconds": 1921, "url": "https://www.youtube.com/watch?v=UhciTwlf05A&t=1921s", "topic": "북·중·러 안보 협력 심화에 따른 한반도와 대만 해협의 전략적 연계성 분석"}, {"timestamp": "52:21", "seconds": 3141, "url": "https://www.youtube.com/watch?v=UhciTwlf05A&t=3141s", "topic": "2027년 '데이비드슨 윈도우'와 한미 군사동맹의 향후 대비 과제에 대한 질의응답"}], "keywords": ["미중갈등", "북한·한반도", "대만·안보", "공급망"], "category": "미중·인도태평양"}, {"video_id": "ArJcg2ukdvo", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Atlantic Council", "original_title": "The future of transatlantic trade after Turnberry | Transatlantic Forum on GeoEconomics", "url": "https://www.youtube.com/watch?v=ArJcg2ukdvo", "thumbnail": "https://i.ytimg.com/vi/ArJcg2ukdvo/hqdefault.jpg", "published_iso": "2026-12-12T10:06:23+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 10:06 KST", "headline": "글로벌 무역의 회복력과 관세 장벽, 대서양 경제동맹의 기로", "subheadline": "미중 갈등과 보호무역주의 속에서도 세계 교역은 견조한 흐름을 유지하며 다변화와 규제 조화를 모색하고 있다.", "executive_summary": "본 영상은 대서양 포럼을 통해 글로벌 공급망 재편, 관세 및 비관세 장벽, 그리고 AI와 서비스 산업의 부상이 세계 무역 질서에 미치는 영향을 진단한다. 민간 기업들은 불확실성 속에서도 현지화와 공급망 다변화를 통해 대응하고 있으며, WTO는 보호무역주의 확산 속에서도 교역량이 예상외의 성장세를 보이고 있음을 강조한다.", "key_topics": [{"timestamp": "01:27", "seconds": 87, "url": "https://www.youtube.com/watch?v=ArJcg2ukdvo&t=87s", "topic": "중국 WTO 가입 25주년과 제네바의 다자무역 체제 개혁 논의"}, {"timestamp": "04:48", "seconds": 288, "url": "https://www.youtube.com/watch?v=ArJcg2ukdvo&t=288s", "topic": "에어버스와 메르세데스의 현지화 전략 및 공급망 회복력"}, {"timestamp": "14:15", "seconds": 855, "url": "https://www.youtube.com/watch?v=ArJcg2ukdvo&t=855s", "topic": "관세 인상과 비관세 장벽이 글로벌 기업에 미치는 불확실성"}, {"timestamp": "24:45", "seconds": 1485, "url": "https://www.youtube.com/watch?v=ArJcg2ukdvo&t=1485s", "topic": "AI 및 디지털 무역의 급부상과 새로운 수출 통제 과제"}, {"timestamp": "33:36", "seconds": 2016, "url": "https://www.youtube.com/watch?v=ArJcg2ukdvo&t=2016s", "topic": "미·EU 규제 조화 및 포퓰리즘 시대의 경제 안보 대응"}], "keywords": ["관세·통상", "미중갈등", "공급망", "유럽·대서양"], "category": "국제통상·관세"}, {"video_id": "8zQWrz_AyA8", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "This Week in Review | Volatility, Interest Rates, Inflation, Gov't Shutdown Update (Dec. 11, 2026)", "url": "https://www.youtube.com/watch?v=8zQWrz_AyA8", "thumbnail": "https://i.ytimg.com/vi/8zQWrz_AyA8/hqdefault.jpg", "published_iso": "2026-12-12T10:02:51+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 10:02 KST", "headline": "연준 금리 인상과 변동성 속, 시장의 진짜 리스크는 무엇인가", "subheadline": "예상된 연준의 금리 인상과 물가 지표 속에서 투자자가 주목해야 할 핵심 펀더멘털 변수와 시사점을 점검한다.", "executive_summary": "최근 주식시장의 단기 변동성 확대는 연준의 추가 금리 인상과 맞물려 투자자들의 불안을 키우고 있습니다. 그러나 역사적으로 완만한 금리 인상과 견조한 펀더멘털은 주식시장의 장기 상승 추세를 훼손하지 않았으며, 단기 노이즈보다 장기 자산 배분 전략에 집중해야 합니다.", "key_topics": [{"timestamp": "01:14", "seconds": 74, "url": "https://www.youtube.com/watch?v=8zQWrz_AyA8&t=74s", "topic": "연준의 금리 인상 결정과 주식시장 영향 분석"}, {"timestamp": "03:00", "seconds": 180, "url": "https://www.youtube.com/watch?v=8zQWrz_AyA8&t=180s", "topic": "미국 인플레이션 지표 발표와 통화 공급 트렌드"}, {"timestamp": "04:43", "seconds": 283, "url": "https://www.youtube.com/watch?v=8zQWrz_AyA8&t=283s", "topic": "미국 연방정부 셧다운 우려와 정치적 리스크 진단"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "18dXWgM6NHo", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "DoubleLine Capital", "original_title": "Stocks: Nearly Nowhere to Hide; Bonds: Nearly a Breakeven Year", "url": "https://www.youtube.com/watch?v=18dXWgM6NHo", "thumbnail": "https://i.ytimg.com/vi/18dXWgM6NHo/hqdefault.jpg", "published_iso": "2026-12-12T09:37:18+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 09:37 KST", "headline": "증시는 숨을 고르고, 채권은 보합세… 연말 금융시장 리스크 점검", "subheadline": "S&P 500의 조정을 비롯해 연준의 매파적 스탠스와 글로벌 자산 시장의 변동성 확대 흐름을 진단합니다.", "executive_summary": "12월 둘째 주 글로벌 금융시장은 주식과 원자재를 중심으로 조정을 겪으며 리스크 오프 분위기가 뚜렷했습니다. 연준의 금리 인하 기대가 후퇴하고 인플레이션 압력이 지속되는 가운데, 투자자들은 채권과 원자재 등 다양한 자산군 전반의 움직임을 주시하고 있습니다.", "key_topics": [{"timestamp": "00:35", "seconds": 35, "url": "https://www.youtube.com/watch?v=18dXWgM6NHo&t=35s", "topic": "S&P 500 및 주식 시장의 주간·월간 조정을 비롯한 섹터별 성과 점검"}, {"timestamp": "02:04", "seconds": 124, "url": "https://www.youtube.com/watch?v=18dXWgM6NHo&t=124s", "topic": "고금리 기조와 매파적 연준 정책에 따른 고정수익(채권) 시장 동향"}, {"timestamp": "07:27", "seconds": 447, "url": "https://www.youtube.com/watch?v=18dXWgM6NHo&t=447s", "topic": "원유 및 에너지 섹터의 가격 변동성과 지정학적 리스크 분석"}, {"timestamp": "11:03", "seconds": 663, "url": "https://www.youtube.com/watch?v=18dXWgM6NHo&t=663s", "topic": "미국 경제 데이터(CPI, 소매판매, 고용지표) 및 연준 FOMC 회의 결과 해석"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "BxitB4oJSd4", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Brookings Institution", "original_title": "Fieldnotes from Beijing and Shenzhen: The year in US-China relations and what comes next", "url": "https://www.youtube.com/watch?v=BxitB4oJSd4", "thumbnail": "https://i.ytimg.com/vi/BxitB4oJSd4/hqdefault.jpg", "published_iso": "2026-12-12T07:41:43+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 07:41 KST", "headline": "베이징과 선전이 마주한 미중 관계의 두 얼굴", "subheadline": "미중 관계의 전략적 자신감 이면에 드리워진 중국 기술 산업의 규제 리스크와 공급망 재편", "executive_summary": "브루킹스 연구소 전문가들은 베이징과 선전 현장 출장을 통해 미중 관계의 구조적 변화를 진단했습니다. 중국 외교가는 대국으로서의 자신감을 내비치는 반면, 기술 및 엘리트 정계에서는 고강도 숙청과 미국의 수출 통제로 인한 불안감이 공존하고 있습니다. 특히 중국은 공급망 자립과 AI·로봇 산업의 자구책을 모색하며 미국과의 장기전에 대비하는 모습입니다.", "key_topics": [{"timestamp": "01:07", "seconds": 67, "url": "https://www.youtube.com/watch?v=BxitB4oJSd4&t=67s", "topic": "미중 관계를 바라보는 중국 지도부의 구조적 자신감과 내부 불안감"}, {"timestamp": "04:34", "seconds": 274, "url": "https://www.youtube.com/watch?v=BxitB4oJSd4&t=274s", "topic": "미국의 수출 통제와 내부 압박에 직면한 중국 AI 및 기술 업계의 현실"}, {"timestamp": "06:28", "seconds": 388, "url": "https://www.youtube.com/watch?v=BxitB4oJSd4&t=388s", "topic": "외교적 승리로 포장된 3자 회담과 북·러·유럽을 향한 중국의 대외 전략"}, {"timestamp": "16:01", "seconds": 961, "url": "https://www.youtube.com/watch?v=BxitB4oJSd4&t=961s", "topic": "시진핑 4기 집권을 앞둔 고위급 숙청과 중국 국내 정치의 불확실성"}, {"timestamp": "26:09", "seconds": 1569, "url": "https://www.youtube.com/watch?v=BxitB4oJSd4&t=1569s", "topic": "엔비디아 의존도 탈피 및 로봇 밸리를 중심으로 한 중국의 공급망 자립 시도"}], "keywords": ["미중갈등", "중국경제", "AI·반도체", "공급망"], "category": "미중·인도태평양"}, {"video_id": "TydSCT4J37Q", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "CSIS", "original_title": "Why Chinese Cars Are Taking Over Southeast Asia", "url": "https://www.youtube.com/watch?v=TydSCT4J37Q", "thumbnail": "https://i.ytimg.com/vi/TydSCT4J37Q/hqdefault.jpg", "published_iso": "2026-12-12T07:03:11+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 07:03 KST", "headline": "중국 전기차, 동남아 시장 석권… 기존 일본 독점 구도 흔들린다", "subheadline": "내수 둔화에 따른 과잉 생산과 공격적 투자가 동남아 자동차 시장의 지형도를 바꾸고 있다.", "executive_summary": "중국의 내수 둔화와 과잉 생산으로 인해 갈곳 잃은 저렴한 자동차가 동남아시아로 밀려들고 있다. 태국, 인도네시아 등 주요국에서 중국산 전기차가 일본계 기업의 기존 아성을 위협하고 현지 공급망을 압박하면서, 동남아의 독자적 산업 육성에 대한 우려가 커지고 있다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=TydSCT4J37Q&t=0s", "topic": "중국 자동차의 동남아 수출 급증 배경과 과잉 생산"}, {"timestamp": "00:34", "seconds": 34, "url": "https://www.youtube.com/watch?v=TydSCT4J37Q&t=34s", "topic": "가격 경쟁력과 정부 보조금에 힘입은 중국산 차량의 인기"}, {"timestamp": "00:56", "seconds": 56, "url": "https://www.youtube.com/watch?v=TydSCT4J37Q&t=56s", "topic": "인도네시아와 태국 등 동남아 지역 내 중국 기업의 직접 투자 확대"}, {"timestamp": "01:20", "seconds": 80, "url": "https://www.youtube.com/watch?v=TydSCT4J37Q&t=80s", "topic": "전기차 중심의 시장 점유율 확대로 인한 일본 기업 및 현지 공급망 위협"}], "keywords": ["관세·통상", "미중갈등", "중국경제", "공급망"], "category": "국제통상·관세"}, {"video_id": "5okTDvkYIeA", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "CSIS", "original_title": "Mapping North Korean Forced Labor in Global Supply Chains", "url": "https://www.youtube.com/watch?v=5okTDvkYIeA", "thumbnail": "https://i.ytimg.com/vi/5okTDvkYIeA/hqdefault.jpg", "published_iso": "2026-12-12T07:01:58+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 07:01 KST", "headline": "글로벌 공급망을 잠식하는 북한 강제노동의 실체", "subheadline": "엄격한 대북 제재에도 불구하고 북한의 특수경제구를 통해 강제노동 산물이 국제 시장으로 유입되는 실태를 조명한다.", "executive_summary": "유엔이 현대판 노예제에 비유한 북한의 조직적 강제노동 체계가 글로벌 공급망을 위협하고 있습니다. CSIS는 북한의 특수경제구(SEZ)가 어떻게 강제노동 산물의 국제 유통을 가능하게 하는지 분석하며, 강력한 대북 제재망의 허점을 지적합니다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=5okTDvkYIeA&t=0s", "topic": "북한의 전방위적인 강제노동 체계와 국제사회의 제재 현황 소개"}, {"timestamp": "00:30", "seconds": 30, "url": "https://www.youtube.com/watch?v=5okTDvkYIeA&t=30s", "topic": "특수경제구(SEZ)를 활용한 강제노동 산물의 글로벌 공급망 유입 경로 분석"}], "keywords": ["공급망", "북한·한반도"], "category": "미중·인도태평양"}, {"video_id": "KIoLpiVHR4c", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "CSIS", "original_title": "Digging Into the Results from More Red Ink: The Industrial Policy Spending Arms Race | China Pulse", "url": "https://www.youtube.com/watch?v=KIoLpiVHR4c", "thumbnail": "https://i.ytimg.com/vi/KIoLpiVHR4c/hqdefault.jpg", "published_iso": "2026-12-12T06:34:22+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 06:34 KST", "headline": "중국 산업정책 지출 9,500억 달러 육박... 재정 압박 속 금융 수단 의존 심화", "subheadline": "CSIS 신규 보고서가 분석한 글로벌 산업 정책 지출의 실태와 중국 경제의 구조적 전환", "executive_summary": "CSIS 연구진은 최신 보고서를 통해 2024년 중국의 산업 정책 지출이 약 9,500억 달러에 달하며 글로벌 주요국을 압도하고 있음을 밝혔다. 다만 부동산 침체에 따른 지방정부의 재정 압박으로 인해 직접 보조금보다는 저금리 대출 등 금융 시스템을 활용한 우회 지원으로 정책 수단이 전환되는 추세를 보이고 있다.", "key_topics": [{"timestamp": "01:34", "seconds": 94, "url": "https://www.youtube.com/watch?v=KIoLpiVHR4c&t=94s", "topic": "중국의 종합적인 산업 정책 지출 추산 규모 및 최대 접근 방식"}, {"timestamp": "03:27", "seconds": 207, "url": "https://www.youtube.com/watch?v=KIoLpiVHR4c&t=207s", "topic": "GDP 대비 지출 비중 변화와 직접 보조금 및 토지 매각 수입의 감소세"}, {"timestamp": "07:10", "seconds": 430, "url": "https://www.youtube.com/watch?v=KIoLpiVHR4c&t=430s", "topic": "글로벌 8개 경제권 비교를 통한 중국의 압도적인 누적 지출 우위"}, {"timestamp": "08:59", "seconds": 539, "url": "https://www.youtube.com/watch?v=KIoLpiVHR4c&t=539s", "topic": "보조금, 대출 우대 금리(LPR), 정부 조달 산정 시의 방법론적 딜레마와 가정"}, {"timestamp": "17:18", "seconds": 1038, "url": "https://www.youtube.com/watch?v=KIoLpiVHR4c&t=1038s", "topic": "재정 제약으로 인한 재정적 조치에서 금융 중심 조치로의 정책적 전환 시사점"}], "keywords": ["중국경제", "산업정책", "공급망", "미중갈등"], "category": "거시경제·금융시장"}, {"video_id": "RdLRVYlm0lE", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Council on Foreign Relations (CFR)", "original_title": "Gov. Wes Moore on Iran, America's War Posture, and the Case for 'Strength Through Peace'", "url": "https://www.youtube.com/watch?v=RdLRVYlm0lE", "thumbnail": "https://i.ytimg.com/vi/RdLRVYlm0lE/hqdefault.jpg", "published_iso": "2026-12-12T06:21:58+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 06:21 KST", "headline": "웨스 무어 \"미국의 영구적 전시 태세가 재정 취약성 노출한다\"", "subheadline": "메릴랜드 주지사, 대외 개입주의 비판 및 동맹과의 협력 통한 실리적 평화 추구 역설", "executive_summary": "웨스 무어 메릴랜드 주지사는 CFR 대담에서 미국의 과도한 군사 개입과 일방적 관세 정책이 재정 적자와 인플레이션을 심화시키고 있다고 비판했다. 그는 무분별한 군사력 과시가 오히려 동맹의 신뢰를 잃게 만든다며, 미국은 '힘을 통한 평화'가 아닌 '평화를 통한 힘'으로 외교 기조를 전환해야 한다고 강조했다.", "key_topics": [{"timestamp": "04:02", "seconds": 242, "url": "https://www.youtube.com/watch?v=RdLRVYlm0lE&t=242s", "topic": "국내 정책과 외교 정책의 밀접한 상호 연계성 강조"}, {"timestamp": "08:28", "seconds": 508, "url": "https://www.youtube.com/watch?v=RdLRVYlm0lE&t=508s", "topic": "미국의 고질적인 영구 전시 태세와 방위비 지출 비판"}, {"timestamp": "12:04", "seconds": 724, "url": "https://www.youtube.com/watch?v=RdLRVYlm0lE&t=724s", "topic": "미국 내 고물가 및 불규칙한 관세 정책이 미치는 경제적 타격"}, {"timestamp": "22:26", "seconds": 1346, "url": "https://www.youtube.com/watch?v=RdLRVYlm0lE&t=1346s", "topic": "이란과의 갈등 해소를 위한 군사적 해결의 한계와 외교적 접근 촉구"}, {"timestamp": "27:49", "seconds": 1669, "url": "https://www.youtube.com/watch?v=RdLRVYlm0lE&t=1669s", "topic": "연방정부의 국가 부채 위기와 주 정부의 예산 균형 모델 시사점"}], "keywords": ["미국경제", "관세·통상", "이란·중동"], "category": "거시경제·금융시장"}, {"video_id": "Octg0Tk5uZY", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "DoubleLine Capital", "original_title": "Robert Cohen: Where AI Credit Makes Sense | Bloomberg TV", "url": "https://www.youtube.com/watch?v=Octg0Tk5uZY", "thumbnail": "https://i.ytimg.com/vi/Octg0Tk5uZY/hqdefault.jpg", "published_iso": "2026-12-12T02:20:46+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 02:20 KST", "headline": "AI 크레딧 시장, 종목별 선별 전략 필수", "subheadline": "더블라인 캐피털의 로버트 코언 이사가 고품질 AI 하이퍼스케일러와 개별 크레딧의 선별적 투자 중요성을 강조했다.", "executive_summary": "더블라인 캐피털의 로버트 코언 이사는 AI 관련 기업들의 크레딧 시장을 분석하며, 일괄적인 투자보다는 우수한 신용도를 가진 하이퍼스케일러와 개별 크레딧에 대한 선별적 접근이 필요하다고 진단했습니다. 최근 CCC 등급의 금리 급등과 스프레드 확대는 전반적인 거시적 위기가 아닌 특정 기업들의 개별적 문제에서 비롯된 것으로 평가했습니다.", "key_topics": [{"timestamp": "00:05", "seconds": 5, "url": "https://www.youtube.com/watch?v=Octg0Tk5uZY&t=5s", "topic": "AI 하이퍼스케일러와 개별 크레딧 밸류에이션 분석"}, {"timestamp": "01:55", "seconds": 115, "url": "https://www.youtube.com/watch?v=Octg0Tk5uZY&t=115s", "topic": "CCC 등급 금리 급등과 개별 기업 이슈의 영향"}, {"timestamp": "04:26", "seconds": 266, "url": "https://www.youtube.com/watch?v=Octg0Tk5uZY&t=266s", "topic": "향후 투자 등급 및 하이유일 시장 전망과 금리 환경"}], "keywords": ["금리·채권", "AI·반도체", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "UFTc1r-2yjM", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Brookings Institution", "original_title": "I visited China’s “Robot Valley.” Here’s what I learned.", "url": "https://www.youtube.com/watch?v=UFTc1r-2yjM", "thumbnail": "https://i.ytimg.com/vi/UFTc1r-2yjM/hqdefault.jpg", "published_iso": "2026-12-12T02:09:19+09:00", "published_date": "2026.12.12", "published_short": "12월 12일 (Sat)", "published_full": "2026년 12월 12일 02:09 KST", "headline": "중국 로봇 밸리 급부상, 미중 AI·로봇 패권 경쟁 심화", "subheadline": "선전을 중심으로 한 중국의 압도적인 로봇 생태계가 미국의 국가 안보와 산업 경쟁력에 중대한 위협으로 다가오고 있습니다.", "executive_summary": "브루킹스 연구소의 선전 현장 방문을 통해 확인한 중국의 '로봇 밸리'는 부품 설계부터 시제품 제작까지 반나절 만에 가능한 강력한 제조 인프라를 구축했습니다. 생성형 AI와 달리 하드웨어와 제조 역량이 결합된 로봇 공학은 중국의 강점이 발휘되는 분야로, 미국은 공급망 자립과 동맹 협력을 통한 대응이 시급합니다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=UFTc1r-2yjM&t=0s", "topic": "중국의 로봇 공학 리더십 확보 노력과 선전 '로봇 밸리' 현장 실태"}, {"timestamp": "00:35", "seconds": 35, "url": "https://www.youtube.com/watch?v=UFTc1r-2yjM&t=35s", "topic": "물류 및 군사 무기로 활용되는 로봇과 미국의 전략적 우위 상실 우려"}, {"timestamp": "00:56", "seconds": 56, "url": "https://www.youtube.com/watch?v=UFTc1r-2yjM&t=56s", "topic": "미국 의회 청문회 제안: 로봇 대규모 배치, 동맹국 협력, 독자 생태계 구축"}], "keywords": ["미중갈등", "AI·반도체", "산업정책", "공급망"], "category": "AI·테크·산업"}, {"video_id": "bNWkD_ZMg9U", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Institute of Geoeconomics (IOG)", "original_title": "“Rebalancing Bilateral Trade or Reordering Global Production?”", "url": "https://www.youtube.com/watch?v=bNWkD_ZMg9U", "thumbnail": "https://i.ytimg.com/vi/bNWkD_ZMg9U/hqdefault.jpg", "published_iso": "2026-12-11T23:00:09+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 23:00 KST", "headline": "글로벌 통상 질서의 재편: 양자 관세의 한계와 공급망 전환", "subheadline": "미국의 대중국 관세 부과 이후 나타난 무역 적자 이동과 글로벌 공급망의 구조적 변화를 진단한다.", "executive_summary": "트럼프 행정부의 관세 정책 이후 글로벌 무역 시스템이 대중국 적자 축소와 공급망 재편이라는 두 가지 목표를 향해 조정되고 있습니다. 그러나 양자 간 관세는 무역수지 불균형을 근본적으로 해소하지 못한 채 멕시코와 베트남으로의 적자 이전과 중국산 제품의 우회 수출을 초래하며 글로벌 공급망을 새로운 국면으로 밀어 넣고 있습니다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=bNWkD_ZMg9U&t=0s", "topic": "경제 인텔리전스 보고서 및 양자 무역 재균형 개요"}, {"timestamp": "00:13", "seconds": 13, "url": "https://www.youtube.com/watch?v=bNWkD_ZMg9U&t=13s", "topic": "트럼프 관세 정책의 두 가지 목표와 점진적·지오이코노믹 재균형의 차이"}, {"timestamp": "00:50", "seconds": 50, "url": "https://www.youtube.com/watch?v=bNWkD_ZMg9U&t=50s", "topic": "대중국 무역 적자 축소와 멕시코·베트남 등 제3국으로의 적자 이전 현상"}, {"timestamp": "01:03", "seconds": 63, "url": "https://www.youtube.com/watch?v=bNWkD_ZMg9U&t=63s", "topic": "양자 관세의 구조적 한계와 글로벌 무역 질서 재편에 대한 시사점"}], "keywords": ["관세·통상", "미중갈등", "공급망", "산업정책"], "category": "국제통상·관세"}, {"video_id": "1WP0isVY8pU", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Yardeni Research", "original_title": "US Labor Market Is Fully Employed", "url": "https://www.youtube.com/watch?v=1WP0isVY8pU", "thumbnail": "https://i.ytimg.com/vi/1WP0isVY8pU/hqdefault.jpg", "published_iso": "2026-12-11T22:01:50+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 22:01 KST", "headline": "미국 노동시장은 완전고용 상태… 둔화 아닌 공급 부족", "subheadline": "일자리 증가폭 둔화와 실업률 하락의 원인은 노동력 공급 감소와 베이비부머 은퇴", "executive_summary": "최근 발표된 미국 비농업 고용 지표가 예상치를 밑돌았으나, 이는 노동 수요 부족이 아닌 노동 공급 부족에 기인한 결과다. 실업률이 4.0%로 하락하고 풀타임 고용이 증가하는 등 실제 노동시장은 여전히 견조한 완전고용 상태를 유지하고 있으며, 향후 베이비부머 은퇴와 이민 감소가 구조적 공급 제약으로 작용할 전망이다.", "key_topics": [{"timestamp": "02:36", "seconds": 156, "url": "https://www.youtube.com/watch?v=1WP0isVY8pU&t=156s", "topic": "고용 지표 부진의 본질: 수요가 아닌 공급 부족"}, {"timestamp": "04:36", "seconds": 276, "url": "https://www.youtube.com/watch?v=1WP0isVY8pU&t=276s", "topic": "가계 조사의 풀타임 고용 증가와 실업률 하락세"}, {"timestamp": "12:06", "seconds": 726, "url": "https://www.youtube.com/watch?v=1WP0isVY8pU&t=726s", "topic": "베이비부머 은퇴 물결과 노동 공급 제약 요인"}, {"timestamp": "15:10", "seconds": 910, "url": "https://www.youtube.com/watch?v=1WP0isVY8pU&t=910s", "topic": "견조한 노동시장이 연준의 통화 정책에 미치는 함의"}, {"timestamp": "18:24", "seconds": 1104, "url": "https://www.youtube.com/watch?v=1WP0isVY8pU&t=1104s", "topic": "기술주 및 전반적인 S&P 500 기업 실업 전망"}], "keywords": ["미국경제", "금리·채권"], "category": "거시경제·금융시장"}, {"video_id": "5sayD-dJ1cY", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Goldman Sachs", "original_title": "Have US Treasuries Accurately Priced In the Probability of Rate Cuts in 2027?", "url": "https://www.youtube.com/watch?v=5sayD-dJ1cY", "thumbnail": "https://i.ytimg.com/vi/5sayD-dJ1cY/hqdefault.jpg", "published_iso": "2026-12-11T20:00:03+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 20:00 KST", "headline": "미 국채 금리 고점론 속 5년물 듀레이션 확대 전략 주목", "subheadline": "골드만삭스 마이크 미첼이 진단하는 연준의 금리 경로와 미국 경제 및 국채 시장 전망", "executive_summary": "골드만삭스 미국 국채 및 인플레이션 트레이딩 책임자 마이크 미첼은 연준의 추가 금리 인상 기대가 이미 시장에 충분히 선반영되었다고 진단했다. 향후 일시적 인플레이션 요인이 완화되면 내년 후반부터는 금리 인하 논의가 대두될 것이며, 성장에 대한 탄탄한 신뢰를 바탕으로 5년물 국채 듀레이션을 길게 가져가는 전략이 매력적이라고 조언했다.", "key_topics": [{"timestamp": "00:22", "seconds": 22, "url": "https://www.youtube.com/watch?v=5sayD-dJ1cY&t=22s", "topic": "연방공개시장위원회(FOMC) 금리 결정 및 점도표 분석"}, {"timestamp": "02:05", "seconds": 125, "url": "https://www.youtube.com/watch?v=5sayD-dJ1cY&t=125s", "topic": "최근 CPI 상승 배경과 일시적 인플레이션 요인 진단"}, {"timestamp": "04:24", "seconds": 264, "url": "https://www.youtube.com/watch?v=5sayD-dJ1cY&t=264s", "topic": "10년물 및 30년물 국채 금리와 텀 프리미엄 상승 원인"}, {"timestamp": "07:44", "seconds": 464, "url": "https://www.youtube.com/watch?v=5sayD-dJ1cY&t=464s", "topic": "미국 달러화 강세 지속 요인 및 글로벌 금리차 분석"}, {"timestamp": "08:35", "seconds": 515, "url": "https://www.youtube.com/watch?v=5sayD-dJ1cY&t=515s", "topic": "트레이딩 아이디어: 5년물 국채 롱 포지션 및 듀레이션 전략"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "MdIqESp1K5U", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Goldman Sachs", "original_title": "2027 Market Outlook: Why Stocks and Bonds Can Both Win", "url": "https://www.youtube.com/watch?v=MdIqESp1K5U", "thumbnail": "https://i.ytimg.com/vi/MdIqESp1K5U/hqdefault.jpg", "published_iso": "2026-12-11T19:30:27+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 19:30 KST", "headline": "골드만삭스 아쇼크 바라단 \"2027년 주식·채권 동반 강세 온다\"", "subheadline": "매크로 환경의 패러다임 변화와 AI 인프라 확장이 이끄는 자산시장의 새로운 기회와 리스크.", "executive_summary": "골드만삭스의 아쇼크 바라단 공동대표는 향후 거시경제 환경이 과거와는 완전히 달라졌으며, 주식과 채권이 동시에 동반 강세를 보일 가능성이 높다고 진단했습니다. 특히 연준의 신뢰 회복과 AI 관련 막대한 자본 지출이 시장의 핵심 동력으로 작용할 전망입니다.", "key_topics": [{"timestamp": "00:13", "seconds": 13, "url": "https://www.youtube.com/watch?v=MdIqESp1K5U&t=13s", "topic": "1년 전과 완전히 달라진 거시경제 환경과 글로벌 금리 인하 전망의 변화"}, {"timestamp": "01:42", "seconds": 102, "url": "https://www.youtube.com/watch?v=MdIqESp1K5U&t=102s", "topic": "연준의 금리 인하 기조와 인플레이션 통제에 대한 시장의 새로운 시각"}, {"timestamp": "02:06", "seconds": 126, "url": "https://www.youtube.com/watch?v=MdIqESp1K5U&t=126s", "topic": "국채 금리 정점론과 채권 시장의 밸류에이션 및 투자 매력도"}, {"timestamp": "02:58", "seconds": 178, "url": "https://www.youtube.com/watch?v=MdIqESp1K5U&t=178s", "topic": "AI 기술의 밸류에이션 조정 및 공급망 확장에 따른 자본 형성의 변화"}, {"timestamp": "06:24", "seconds": 384, "url": "https://www.youtube.com/watch?v=MdIqESp1K5U&t=384s", "topic": "달러화의 굳건한 위상과 지정학적 리스크 속 안전자산으로서의 역할"}], "keywords": ["금리·채권", "주식·자산배분", "AI·반도체", "미국경제"], "category": "거시경제·금융시장"}, {"video_id": "PV-4A7ntpiA", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "DoubleLine Capital", "original_title": "Gundlach Unlocked: Our Fiscal Nightmare", "url": "https://www.youtube.com/watch?v=PV-4A7ntpiA", "thumbnail": "https://i.ytimg.com/vi/PV-4A7ntpiA/hqdefault.jpg", "published_iso": "2026-12-11T11:43:09+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 11:43 KST", "headline": "제프리 건들락, 미국 재정 적자와 금리 압박 경고", "subheadline": "치솟는 국채 금리와 연방 재정 적자가 글로벌 금융시장에 던지는 구조적 위험", "executive_summary": "더블라인 캐피탈의 제프리 건들락은 미국 경제가 심각한 재정 적자와 금리 상승 압박에 직면해 있다고 진단합니다. 늘어나는 국채 발행과 국방비 및 이자 비용 급증이 채권 및 주식 시장 전반에 장기적인 하방 압력으로 작용할 것이라고 경고합니다.", "key_topics": [{"timestamp": "00:39", "seconds": 39, "url": "https://www.youtube.com/watch?v=PV-4A7ntpiA&t=39s", "topic": "글로벌 채권 금리 동향과 미국 국채 수익률 분석"}, {"timestamp": "05:43", "seconds": 343, "url": "https://www.youtube.com/watch?v=PV-4A7ntpiA&t=343s", "topic": "연준 금리 인상 전망과 2년물 국채 수익률 스프레드"}, {"timestamp": "09:28", "seconds": 568, "url": "https://www.youtube.com/watch?v=PV-4A7ntpiA&t=568s", "topic": "미국 PCE 및 CPI 인플레이션 추이와 에너지 가격 영향"}, {"timestamp": "15:01", "seconds": 901, "url": "https://www.youtube.com/watch?v=PV-4A7ntpiA&t=901s", "topic": "미국 재정 적자 확대와 국가 부채 한도 문제"}, {"timestamp": "27:06", "seconds": 1626, "url": "https://www.youtube.com/watch?v=PV-4A7ntpiA&t=1626s", "topic": "모기지 금리 동향과 주택 시장의 구조적 침체 위험"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "quHqU5VbFEw", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "Watch This Indicator Instead of the Fed", "url": "https://www.youtube.com/watch?v=quHqU5VbFEw", "thumbnail": "https://i.ytimg.com/vi/quHqU5VbFEw/hqdefault.jpg", "published_iso": "2026-12-11T10:14:42+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 10:14 KST", "headline": "연준 금리보다 통화 공급량 주시해야", "subheadline": "연준의 금리 인하 기대 대신 광의통화(M4) 증가율이 인플레이션을 결정하는 핵심 지표다.", "executive_summary": "켄 피셔 회장은 연준의 단기 금리 변동에 일희일비하기보다 통화 공급량(M4)의 증가 속도를 주목해야 한다고 강조한다. 중앙은행가들이 경제를 올바르게 예측하지 못하는 구조적 한계를 짚으며, 실물경제 성장에 부합하는 적정 통화량 증가율 유지가 인플레이션 통제의 열쇠라고 진단했다.", "key_topics": [{"timestamp": "01:30", "seconds": 90, "url": "https://www.youtube.com/watch?v=quHqU5VbFEw&t=90s", "topic": "미국 광의통화 M4 공급량의 과도한 증가"}, {"timestamp": "01:54", "seconds": 114, "url": "https://www.youtube.com/watch?v=quHqU5VbFEw&t=114s", "topic": "통화량 증가와 인플레이션의 근본적 메커니즘"}, {"timestamp": "03:31", "seconds": 211, "url": "https://www.youtube.com/watch?v=quHqU5VbFEw&t=211s", "topic": "연준 경제학자들의 예측 한계와 통화정책의 오류"}, {"timestamp": "06:16", "seconds": 376, "url": "https://www.youtube.com/watch?v=quHqU5VbFEw&t=376s", "topic": "글로벌 통화 공급 추이와 인플레이션의 국제적 동조화"}], "keywords": ["금리·채권", "미국경제", "거시경제"], "category": "거시경제·금융시장"}, {"video_id": "XuAu2-iwnEc", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "The Fed's Path to More Hikes", "url": "https://www.youtube.com/watch?v=XuAu2-iwnEc", "thumbnail": "https://i.ytimg.com/vi/XuAu2-iwnEc/hqdefault.jpg", "published_iso": "2026-12-11T09:02:23+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 09:02 KST", "headline": "연준, 추가 금리 인상 시사… 내년 시장 변동성 확대 불가피", "subheadline": "모건스탠리 거시경제 전문가들이 분석한 FOMC 회의 결과와 2027년까지의 연준 통화정책 전망", "executive_summary": "최근 연방공개시장위원회(FOMC) 회의에서 연준이 향후 추가 금리 인상 가능성을 강력히 시사하며 시장에 충격을 주었습니다. 모건스탠리 전문가들은 인플레이션 압력과 견조한 성장세가 지속됨에 따라 내년에도 금리 인상 기조가 이어질 것으로 전망하며, 투자자들에게 신중한 자산 배분과 리스크 관리를 조언합니다.", "key_topics": [{"timestamp": "00:21", "seconds": 21, "url": "https://www.youtube.com/watch?v=XuAu2-iwnEc&t=21s", "topic": "최근 FOMC 회의 결과와 연준의 추가 금리 인상 시그널 분석"}, {"timestamp": "02:11", "seconds": 131, "url": "https://www.youtube.com/watch?v=XuAu2-iwnEc&t=131s", "topic": "11월 미국 소비자물가(CPI) 보고서가 연준 통화정책에 미치는 영향"}, {"timestamp": "03:57", "seconds": 237, "url": "https://www.youtube.com/watch?v=XuAu2-iwnEc&t=237s", "topic": "2027년까지의 금리 인상 경로와 연준의 정책 기조 전망"}, {"timestamp": "07:16", "seconds": 436, "url": "https://www.youtube.com/watch?v=XuAu2-iwnEc&t=436s", "topic": "FOMC 회의 및 CPI 발표 직후 글로벌 금융시장 반응과 자산 가격 움직임"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "7pLbzKt8Ks8", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Goldman Sachs", "original_title": "Live Insights: Investment Trend or Passing Fad? Assessing Four Recent Market Themes", "url": "https://www.youtube.com/watch?v=7pLbzKt8Ks8", "thumbnail": "https://i.ytimg.com/vi/7pLbzKt8Ks8/hqdefault.jpg", "published_iso": "2026-12-11T06:15:16+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 06:15 KST", "headline": "골드만삭스가 진단한 4대 투자 광풍과 본질적 가치", "subheadline": "신흥국·원자재·비트코인 열풍을 거부하고 미국 중심 자산 배분의 우위를 지켜낸 투자 철학", "executive_summary": "골드만삭스 투자전략그룹(ISG) 전문가들은 시장의 일시적 광풍을 거부하고 데이터와 펀더멘털에 기반한 자산 배분의 중요성을 역설한다. 지난 수십 년간 신흥국, 원자재, 비트코인 등 주요 투자 열풍의 실체를 분석한 결과, 장기적인 가치 창출은 결국 구조적 혁신과 경제적 펀더멘털에 달려 있음을 증명한다.", "key_topics": [{"timestamp": "03:32", "seconds": 212, "url": "https://www.youtube.com/watch?v=7pLbzKt8Ks8&t=212s", "topic": "신흥국 대신 미국 주식을 고수한 구조적 요인 분석"}, {"timestamp": "08:04", "seconds": 484, "url": "https://www.youtube.com/watch?v=7pLbzKt8Ks8&t=484s", "topic": "전략적 자산 배분 관점에서 원자재와 금 투자를 경계하는 이유"}, {"timestamp": "13:13", "seconds": 793, "url": "https://www.youtube.com/watch?v=7pLbzKt8Ks8&t=793s", "topic": "비트코인을 투자 자산이 아닌 고변동성 트레이딩 자산으로 보는 시각"}, {"timestamp": "15:43", "seconds": 943, "url": "https://www.youtube.com/watch?v=7pLbzKt8Ks8&t=943s", "topic": "최근 기관가 사이의 화두인 통합 포트폴리오 접근법(TPA)의 실체"}], "keywords": ["미국경제", "주식·자산배분", "산업정책"], "category": "거시경제·금융시장"}, {"video_id": "ulVGmi07PBU", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "The Robot Almanac: BCI & Other Form Factors (Ep. 7)", "url": "https://www.youtube.com/watch?v=ulVGmi07PBU", "thumbnail": "https://i.ytimg.com/vi/ulVGmi07PBU/hqdefault.jpg", "published_iso": "2026-12-11T05:46:38+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 05:46 KST", "headline": "로봇과 AI의 융합, 산업 전반의 생산성 혁명 도래", "subheadline": "BCI부터 물류·농업 로봇까지, 모건스탠리가 분석한 물리적 AI와 로보틱스의 미래와 투자 기회.", "executive_summary": "모건스탠리는 뇌-컴퓨터 인터페이스(BCI)와 물류, 농업, 의료 등 다양한 산업에서 로보틱스와 AI의 결합이 빠르게 진행되고 있다고 진단했습니다. 노동력 부족과 인건비 상승에 대응하기 위한 로봇 도입은 전 산업의 생산성을 극적으로 끌어올리며 새로운 투자 패러다임을 열고 있습니다.", "key_topics": [{"timestamp": "00:07", "seconds": 7, "url": "https://www.youtube.com/watch?v=ulVGmi07PBU&t=7s", "topic": "뇌-컴퓨터 인터페이스(BCI)의 발전과 휴먼-AI 심비오시스"}, {"timestamp": "01:57", "seconds": 117, "url": "https://www.youtube.com/watch?v=ulVGmi07PBU&t=117s", "topic": "물류 및 풀필먼트 생태계의 급격한 자동화와 로봇 도입 가속화"}, {"timestamp": "02:51", "seconds": 171, "url": "https://www.youtube.com/watch?v=ulVGmi07PBU&t=171s", "topic": "인건비 상승에 대응하는 패스트푸드 및 외식업 서비스 로봇"}, {"timestamp": "04:36", "seconds": 276, "url": "https://www.youtube.com/watch?v=ulVGmi07PBU&t=276s", "topic": "정밀농업 및 농경지 자동화의 투자 기회와 경제적 효과"}, {"timestamp": "05:23", "seconds": 323, "url": "https://www.youtube.com/watch?v=ulVGmi07PBU&t=323s", "topic": "건설·광산 및 라스트마일 배송 분야의 로보틱스 상용화"}], "keywords": ["AI·반도체", "산업정책"], "category": "AI·테크·산업"}, {"video_id": "K-AxRf3HSIc", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Goldman Sachs", "original_title": "Harvey CEO Winston Weinberg on the Future of Legal and Professional Services", "url": "https://www.youtube.com/watch?v=K-AxRf3HSIc", "thumbnail": "https://i.ytimg.com/vi/K-AxRf3HSIc/hqdefault.jpg", "published_iso": "2026-12-11T05:00:02+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 05:00 KST", "headline": "하비 윈스턴 와인버그 대표, 법률·전문 서비스 재정의", "subheadline": "AI 네이티브 기업의 독보적인 성장 전략과 법률·금융 서비스 산업의 미래를 조망한다.", "executive_summary": "골드만삭스 인터뷰에서 하비(Harvey)의 윈스턴 와인버그 CEO는 AI가 법률 및 전문 서비스 산업의 업무 방식을 근본적으로 바꾸고 있다고 강조했다. 회사는 제너럴 매니저(GM) 모델과 빠른 실험 문화를 바탕으로 제품 혁신을 가속화하고 있으며, 향후 다층적 해자 구축과 고정가·소비 기반 가격 모델로 시장 지배력을 확대할 계획이다.", "key_topics": [{"timestamp": "00:48", "seconds": 48, "url": "https://www.youtube.com/watch?v=K-AxRf3HSIc&t=48s", "topic": "혁신과 제품 로드맵: AI 네이티브 기업의 조직 구조 개편과 GM 모델"}, {"timestamp": "02:50", "seconds": 170, "url": "https://www.youtube.com/watch?v=K-AxRf3HSIc&t=170s", "topic": "시장 기회와 타겟 고객: '수트 워크(Suit Work)'의 자동화와 문서 기반 업무의 본질"}, {"timestamp": "06:45", "seconds": 405, "url": "https://www.youtube.com/watch?v=K-AxRf3HSIc&t=405s", "topic": "수요 및 이용 지표: DAU/MAU 상승과 포춘 500 기업의 빠른 도입 속도"}, {"timestamp": "08:58", "seconds": 538, "url": "https://www.youtube.com/watch?v=K-AxRf3HSIc&t=538s", "topic": "경쟁력과 해자 전략: 다층적 방어선 구축과 시스템 오브 레코드(System of Record)로의 진화"}, {"timestamp": "17:18", "seconds": 1038, "url": "https://www.youtube.com/watch?v=K-AxRf3HSIc&t=1038s", "topic": "마진 개선과 글로벌 확장: 토큰 경제학 최적화 및 국제 시장 진출 전략"}], "keywords": ["AI·반도체", "미국경제", "산업정책", "주식·자산배분"], "category": "AI·테크·산업"}, {"video_id": "TcSb15tHcH8", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "Hard Lessons: Mike Arougheti: Dare to Walk Away", "url": "https://www.youtube.com/watch?v=TcSb15tHcH8", "thumbnail": "https://i.ytimg.com/vi/TcSb15tHcH8/hqdefault.jpg", "published_iso": "2026-12-11T03:39:24+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 03:39 KST", "headline": "아레스 매니지먼트 아루게티 CEO가 전하는 역발상 투자와 신용시장 전략", "subheadline": "대체투자 거물이 밝히는 글로벌 금융위기와 에너지 시장 속 투자의 교훈", "executive_summary": "아레스 매니지먼트의 마이크 아루게티 CEO가 모건스탠리 엘리자베스 데니스와의 대담에서 역발상 투자와 철저한 신용 리스크 관리의 중요성을 역설했다. 금융위기 당시 과감한 자산 인수의 성과와 더불어, 불확실성 속에서 철저한 사전 준비와 신뢰 구축이 기업의 장기적 성장을 이끄는 핵심 요인이라고 강조했다.", "key_topics": [{"timestamp": "01:00", "seconds": 60, "url": "https://www.youtube.com/watch?v=TcSb15tHcH8&t=60s", "topic": "대체투자 업계와 메이저리그 야구 투자에 대한 회고"}, {"timestamp": "02:50", "seconds": 170, "url": "https://www.youtube.com/watch?v=TcSb15tHcH8&t=170s", "topic": "글로벌 금융위기 당시 얼라이언스 캐피털 인수 등 성공적인 역발상 투자 사례"}, {"timestamp": "11:45", "seconds": 705, "url": "https://www.youtube.com/watch?v=TcSb15tHcH8&t=705s", "topic": "케이앤더슨 인수 무산과 에너지 시장 변동성 속의 뼈아픈 교훈"}, {"timestamp": "16:34", "seconds": 994, "url": "https://www.youtube.com/watch?v=TcSb15tHcH8&t=994s", "topic": "신용투자에서의 펀더멘털 분석과 하방 리스크 보호의 중요성"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "gZ5MllbL4yU", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Cato Institute", "original_title": "The Hidden Cost of Tariffs", "url": "https://www.youtube.com/watch?v=gZ5MllbL4yU", "thumbnail": "https://i.ytimg.com/vi/gZ5MllbL4yU/hqdefault.jpg", "published_iso": "2026-12-11T00:00:21+09:00", "published_date": "2026.12.11", "published_short": "12월 11일 (Fri)", "published_full": "2026년 12월 11일 00:00 KST", "headline": "관세가 가계에 미치는 숨겨진 청구서: 1,000달러의 실체", "subheadline": "관세는 소비자 물가 상승뿐만 아니라 임금 억제와 소득 감소라는 숨겨진 방식으로 미국 가계에 직접적인 타격을 준다.", "executive_summary": "최근 미국 가계는 높은 인플레이션과 물가 불만을 겪고 있다. 관세가 헤드라인 인플레이션에 미치는 영향과 무관하게, 2025년 기준 관세는 미국 가구당 약 1,000달러의 비용을 유발하며 이는 물가 상승이나 임금 인상 억제 등 다양한 형태로 가계에 전가된다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=gZ5MllbL4yU&t=0s", "topic": "미국의 고물가 상황과 관세가 인플레이션에 미치는 영향"}, {"timestamp": "00:23", "seconds": 23, "url": "https://www.youtube.com/watch?v=gZ5MllbL4yU&t=23s", "topic": "관세가 미국 가계와 소득에 미치는 숨겨진 비용 부담"}, {"timestamp": "00:46", "seconds": 46, "url": "https://www.youtube.com/watch?v=gZ5MllbL4yU&t=46s", "topic": "2025년과 2026년 관세 정책에 따른 가구당 경제적 비용 산출"}], "keywords": ["관세·통상", "미국경제", "공급망"], "category": "국제통상·관세"}, {"video_id": "Y-qZKgSAgf0", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Cato Institute", "original_title": "Why Tariffs Raise Less Revenue Than You Think", "url": "https://www.youtube.com/watch?v=Y-qZKgSAgf0", "thumbnail": "https://i.ytimg.com/vi/Y-qZKgSAgf0/hqdefault.jpg", "published_iso": "2026-12-10T20:30:11+09:00", "published_date": "2026.12.10", "published_short": "12월 10일 (Thu)", "published_full": "2026년 12월 10일 20:30 KST", "headline": "관세는 생각보다 세수를 늘리지 못한다", "subheadline": "미국 관세 정책의 경제적 복잡성과 숨겨진 비용, 그리고 재정 수입 추정의 한계", "executive_summary": "트럼프 행정부의 관세 인상이 재정에 막대한 수익을 가져다줄 것이라는 기대와 달리, 소비자와 기업의 행동 변화, 대체재 전환, 그리고 장기적 공급망 재편으로 인해 실제 세수는 예상보다 훨씬 적게 걷힌다. 조세재단(Tax Foundation)의 에리카 요크 경제학자는 관세가 자본재 투자 위축, 소득세 감소 등 연쇄적인 경제적 왜곡을 초래하여 결국 미국 가계에 실질적인 부담으로 작용한다고 분석한다.", "key_topics": [{"timestamp": "01:11", "seconds": 71, "url": "https://www.youtube.com/watch?v=Y-qZKgSAgf0&t=71s", "topic": "대법원 판결 이후 현재 미국의 관세 정책 및 법적 불확실성 현황"}, {"timestamp": "04:26", "seconds": 266, "url": "https://www.youtube.com/watch?v=Y-qZKgSAgf0&t=266s", "topic": "USMCA 준수율 변화와 관세가 유발하는 경제 주체의 행동 변화"}, {"timestamp": "12:23", "seconds": 743, "url": "https://www.youtube.com/watch?v=Y-qZKgSAgf0&t=743s", "topic": "관세의 경제적 비용을 실제로 부담하는 주체와 수입 가격의 영향"}, {"timestamp": "19:37", "seconds": 1177, "url": "https://www.youtube.com/watch?v=Y-qZKgSAgf0&t=1177s", "topic": "관세 도입이 소득세 및 여타 세원에 미치는 상쇄 효과와 동적 추정"}, {"timestamp": "36:45", "seconds": 2205, "url": "https://www.youtube.com/watch?v=Y-qZKgSAgf0&t=2205s", "topic": "관세가 소득 분배와 가계 경제에 미치는 역진적 영향과 시사점"}], "keywords": ["관세·통상", "미국경제", "산업정책"], "category": "국제통상·관세"}, {"video_id": "8ECULALwwyI", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "DoubleLine Capital", "original_title": "Jeffrey Gundlach: The Fed's Strange Cocktail | CNBC", "url": "https://www.youtube.com/watch?v=8ECULALwwyI", "thumbnail": "https://i.ytimg.com/vi/8ECULALwwyI/hqdefault.jpg", "published_iso": "2026-12-10T12:39:53+09:00", "published_date": "2026.12.10", "published_short": "12월 10일 (Thu)", "published_full": "2026년 12월 10일 12:39 KST", "headline": "건들락 \"연준 매파적 기조 속 미국 신용 리스크 고조\"", "subheadline": "제프리 건들락은 연준의 금리 인상 지속과 대규모 재정 적자가 결합해 채권 및 신용시장에 심각한 부담을 주고 있다고 경고했습니다.", "executive_summary": "더블라인 캐피털의 제프리 건들락 CEO는 연준의 매파적 금리 인상과 누적되는 미국 재정 적자가 시장에 이례적인 '이상한 칵테일'을 형성했다고 지적했습니다. 인플레이션 억제에만 치중한 연준의 정책이 연체율 상승과 신용 경색 위험을 높이고 있으며, 투자자들은 이에 대비해 자산 배분을 조정해야 한다고 조언했습니다.", "key_topics": [{"timestamp": "00:27", "seconds": 27, "url": "https://www.youtube.com/watch?v=8ECULALwwyI&t=27s", "topic": "연준의 금리 인상 기조와 재정 적자 문제 진단"}, {"timestamp": "03:05", "seconds": 185, "url": "https://www.youtube.com/watch?v=8ECULALwwyI&t=185s", "topic": "인플레이션 압력과 신용시장 위축 및 대출 연체율 우려"}, {"timestamp": "16:29", "seconds": 989, "url": "https://www.youtube.com/watch?v=8ECULALwwyI&t=989s", "topic": "금 시장 전망과 실물 자산 선호 전략"}, {"timestamp": "18:38", "seconds": 1118, "url": "https://www.youtube.com/watch?v=8ECULALwwyI&t=1118s", "topic": "비트코인 및 테크·AI 중심 시장의 버블 위험 경고"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "AlAnjVNLLrQ", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "Ken Fisher: What Corporate Earnings Don't Tell You", "url": "https://www.youtube.com/watch?v=AlAnjVNLLrQ", "thumbnail": "https://i.ytimg.com/vi/AlAnjVNLLrQ/hqdefault.jpg", "published_iso": "2026-12-10T09:28:49+09:00", "published_date": "2026.12.10", "published_short": "12월 10일 (Thu)", "published_full": "2026년 12월 10일 09:28 KST", "headline": "기업 실적 호조가 주가 상승의 보증수프인가", "subheadline": "실적은 경제를 이끄는 선행 지표가 아닌 후행 혹은 동행 지표에 불과하다", "executive_summary": "많은 투자자가 탄탄한 기업 실적을 주식시장 호조의 근거로 믿지만, 기업 실적은 주가나 미래 실적을 예측하는 지표가 될 수 없습니다. 실적은 오히려 경제 활동의 결과물이자 후행 지표에 가깝기 때문에 실적만 보고 투자 판단을 내려서는 안 됩니다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=AlAnjVNLLrQ&t=0s", "topic": "기업 실적이 주식시장 예측 지표가 될 수 없다는 오해"}, {"timestamp": "00:20", "seconds": 20, "url": "https://www.youtube.com/watch?v=AlAnjVNLLrQ&t=20s", "topic": "기업 실적은 원인이 아닌 결과이자 경제의 후행 지표"}, {"timestamp": "00:52", "seconds": 52, "url": "https://www.youtube.com/watch?v=AlAnjVNLLrQ&t=52s", "topic": "실적이 견조해도 향후 주가를 예측해 주지 않는 이유"}], "keywords": ["미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "PahFS8Z1pjA", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "Why Markets Can Outpace the Economy", "url": "https://www.youtube.com/watch?v=PahFS8Z1pjA", "thumbnail": "https://i.ytimg.com/vi/PahFS8Z1pjA/hqdefault.jpg", "published_iso": "2026-12-10T07:56:10+09:00", "published_date": "2026.12.10", "published_short": "12월 10일 (Thu)", "published_full": "2026년 12월 10일 07:56 KST", "headline": "증시는 왜 실물 경제보다 앞서 질주하는가", "subheadline": "실물 경제 둔화 우려 속에서도 증시가 고공행진을 이어가는 배경과 구조적 원인을 진단한다.", "executive_summary": "최근 미국 경제의 실물 지표와 증시 성과 사이에 괴리가 발생하고 있다. 주가 상승은 단순한 매출 성장이 아니라 이익률 확대와 높은 주가수익비율(PER)에 기인하며, 특히 테크 기업들의 실적이 전체 시장을 견인하고 있다. 따라서 투자자들은 지난 수십 년간의 이례적 환경에서 벗어나 현실적인 수익률 기대치를 설정해야 한다.", "key_topics": [{"timestamp": "00:19", "seconds": 19, "url": "https://www.youtube.com/watch?v=PahFS8Z1pjA&t=19s", "topic": "실물 경제와 주식 시장의 괴리 현상과 그 원인 분석"}, {"timestamp": "01:52", "seconds": 112, "url": "https://www.youtube.com/watch?v=PahFS8Z1pjA&t=112s", "topic": "테크 산업의 높은 시장 가치 비중과 경제 기여도의 차이"}, {"timestamp": "02:56", "seconds": 176, "url": "https://www.youtube.com/watch?v=PahFS8Z1pjA&t=176s", "topic": "과거 저금리·저비용 시대의 종속과 향후 마진 압박 요인"}, {"timestamp": "04:06", "seconds": 246, "url": "https://www.youtube.com/watch?v=PahFS8Z1pjA&t=246s", "topic": "투자자를 위한 현실적인 수익률 기대치 설정과 자산배분 조언"}], "keywords": ["미국경제", "주식·자산배분", "금리·채권", "AI·반도체"], "category": "거시경제·금융시장"}, {"video_id": "eWDyTZKpKH8", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Peterson Institute (PIIE)", "original_title": "Adnan Mazarei on Iran’s bleak economic outlook", "url": "https://www.youtube.com/watch?v=eWDyTZKpKH8", "thumbnail": "https://i.ytimg.com/vi/eWDyTZKpKH8/hqdefault.jpg", "published_iso": "2026-12-09T23:54:52+09:00", "published_date": "2026.12.09", "published_short": "12월 09일 (Wed)", "published_full": "2026년 12월 09일 23:54 KST", "headline": "극단적 경제난 직면한 이란, 정권 생존 위해 군사 도발 가능성", "subheadline": "환율 급락과 마이너스 성장 속에서 이란 지도부가 체제 유지를 위해 역내 충돌을 택할 수 있다는 분석", "executive_summary": "미국의 강력한 제재와 석유 수출 타격으로 이란 경제가 수십 년 만의 최악의 위기에 직면했다. 대규모 경제난과 긴축 정책으로 민중 봉기의 가능성이 커지고 있으나, 이란 정권은 대내 탄압 강화와 더불어 역내 군사적 충돌을 통해 유가를 자극하고 미국에 압박을 가하는 방식으로 생존을 모색할 가능성이 높다.", "key_topics": [{"timestamp": "00:45", "seconds": 45, "url": "https://www.youtube.com/watch?v=eWDyTZKpKH8&t=45s", "topic": "수십 년 만에 최악의 경제난과 마이너스 10% 성장 전망"}, {"timestamp": "02:07", "seconds": 127, "url": "https://www.youtube.com/watch?v=eWDyTZKpKH8&t=127s", "topic": "민중 봉기 가능성과 정권의 보안 기구를 통한 통제력 강화"}, {"timestamp": "03:48", "seconds": 228, "url": "https://www.youtube.com/watch?v=eWDyTZKpKH8&t=228s", "topic": "정권 생존을 위한 이란의 협상 전략 및 역내 군사적 도발 가능성"}], "keywords": ["이란·중동", "공급망", "거시경제·금융시장"], "category": "중동·이란"}, {"video_id": "stNVBMhcvcM", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Bruegel", "original_title": "Finance ocus: Trends in disclosures by listed companies in China", "url": "https://www.youtube.com/watch?v=stNVBMhcvcM", "thumbnail": "https://i.ytimg.com/vi/stNVBMhcvcM/hqdefault.jpg", "published_iso": "2026-12-09T21:42:38+09:00", "published_date": "2026.12.09", "published_short": "12월 09일 (Wed)", "published_full": "2026년 12월 09일 21:42 KST", "headline": "중국 자본시장 30년과 재무공시의 국제표준 수렴", "subheadline": "국제회계기준 수렴과 감사 체계 개혁이 가져온 중국 상장사 재무 정보 투명성의 명암과 시사점", "executive_summary": "본 영상은 브뤼겔(Bruegel) 세션을 바탕으로 중국 상장기업의 재무공시 체계 변천사와 국제회계기준(IFRS) 수렴 과정을 조명합니다. 중국은 지난 30년간 자본시장을 급격히 확대하며 IFRS와의 정합성을 높였고, 지속 가능성 공시 및 감사 감독 체계에서도 제도적 고도화를 추진해 왔습니다. 전문가 대담을 통해 회계 개혁이 투자자 의사결정과 기업 지배구조 개선에 미친 영향과 남은 과제들을 심층적으로 분석합니다.", "key_topics": [{"timestamp": "03:34", "seconds": 214, "url": "https://www.youtube.com/watch?v=stNVBMhcvcM&t=214s", "topic": "중국 자본시장 개요와 재무 보고 체계의 구조"}, {"timestamp": "10:06", "seconds": 606, "url": "https://www.youtube.com/watch?v=stNVBMhcvcM&t=606s", "topic": "중국 회계 기준의 IFRS 수렴 과정과 경제적 효과"}, {"timestamp": "16:40", "seconds": 1000, "url": "https://www.youtube.com/watch?v=stNVBMhcvcM&t=1000s", "topic": "지속 가능성 공시 기준 도입과 의무 보고 현황"}, {"timestamp": "19:03", "seconds": 1143, "url": "https://www.youtube.com/watch?v=stNVBMhcvcM&t=1143s", "topic": "회계법인 감사 감독 체계와 미중 공동 검사 사례"}, {"timestamp": "34:00", "seconds": 2040, "url": "https://www.youtube.com/watch?v=stNVBMhcvcM&t=2040s", "topic": "은행 산업 개혁과 대손충당금·위험관리 체계의 진화"}], "keywords": ["중국경제", "공급망", "산업정책"], "category": "거시경제·금융시장"}, {"video_id": "MQixBdoqNVk", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Goldman Sachs", "original_title": "Why Scale Matters More in an Uncertain Economy", "url": "https://www.youtube.com/watch?v=MQixBdoqNVk", "thumbnail": "https://i.ytimg.com/vi/MQixBdoqNVk/hqdefault.jpg", "published_iso": "2026-12-09T14:00:31+09:00", "published_date": "2026.12.09", "published_short": "12월 09일 (Wed)", "published_full": "2026년 12월 09일 14:00 KST", "headline": "불확실성의 시대, 기업의 규모와 장기 투자 가치", "subheadline": "조 단위의 거대한 AI 투자 사이클 속에서 기업의 규모와 터미널 밸류에이션의 중요성을 진단한다.", "executive_summary": "골드만삭스 전문가들은 역대급 규모의 AI 인프라 투자 붐이 거시경제와 자본시장에 미치는 영향과 이면을 분석했습니다. 현재의 투자는 정부 예산 수준의 자금이 투입되는 전례 없는 사이클이며, 기업들은 단기 실적을 넘어 장기적인 가치 창출과 규모의 경제를 증명해야 하는 과제를 안고 있습니다.", "key_topics": [{"timestamp": "01:03", "seconds": 63, "url": "https://www.youtube.com/watch?v=MQixBdoqNVk&t=63s", "topic": "AI 투자 붐의 지속성과 수요·공급의 역학 관계"}, {"timestamp": "03:10", "seconds": 190, "url": "https://www.youtube.com/watch?v=MQixBdoqNVk&t=190s", "topic": "과거 TMT 사이클과 비교한 이번 AI 투자의 거대한 물리적 규모"}, {"timestamp": "08:47", "seconds": 527, "url": "https://www.youtube.com/watch?v=MQixBdoqNVk&t=527s", "topic": "공급망 전반의 수혜와 밸류에이션 재평가 압력"}, {"timestamp": "19:28", "seconds": 1168, "url": "https://www.youtube.com/watch?v=MQixBdoqNVk&t=1168s", "topic": "격변하는 시장에서 기업 규모가 가지는 생존 및 자금 조달의 우위"}, {"timestamp": "25:13", "seconds": 1513, "url": "https://www.youtube.com/watch?v=MQixBdoqNVk&t=1513s", "topic": "주주 환원보다 성장을 위한 투자를 우선시하는 이사회와 M&A 동향"}], "keywords": ["AI·반도체", "미국경제", "주식·자산배분", "산업정책"], "category": "거시경제·금융시장"}, {"video_id": "3DJKb2HXXF0", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "The Debt Trend You Won't Believe", "url": "https://www.youtube.com/watch?v=3DJKb2HXXF0", "thumbnail": "https://i.ytimg.com/vi/3DJKb2HXXF0/hqdefault.jpg", "published_iso": "2026-12-09T09:47:19+09:00", "published_date": "2026.12.09", "published_short": "12월 09일 (Wed)", "published_full": "2026년 12월 09일 09:47 KST", "headline": "미국 국가부채 40조 달러, 과연 실질적 위협인가", "subheadline": "미국 연방부채 규모에 대한 공포는 과장되었으며, 오히려 민간과 가계 부채는 장기적으로 개선되고 있다는 분석이다.", "executive_summary": "미국 연방정부 부채가 40조 달러에 달하며 심각한 위기로 거론되지만, GDP 대비 총 부채 비율은 과거에 비해 오히려 안정된 수준을 유지하고 있다. 가계 및 기업 등 상대적으로 위험한 민간 부채가 감소한 반면, 상대적으로 안전한 연방부채가 증가한 구조적 변화를 이해해야 한다.", "key_topics": [{"timestamp": "00:05", "seconds": 5, "url": "https://www.youtube.com/watch?v=3DJKb2HXXF0&t=5s", "topic": "미국 연방부채에 대한 과도한 공포와 역사적 관점"}, {"timestamp": "03:04", "seconds": 184, "url": "https://www.youtube.com/watch?v=3DJKb2HXXF0&t=184s", "topic": "모든 부채를 합산한 GDP 대비 미국 총부채 비율의 추이"}, {"timestamp": "04:37", "seconds": 277, "url": "https://www.youtube.com/watch?v=3DJKb2HXXF0&t=277s", "topic": "가계 및 기업 부채 감소와 연방정부 부채의 상대적 안전성 비교"}, {"timestamp": "05:14", "seconds": 314, "url": "https://www.youtube.com/watch?v=3DJKb2HXXF0&t=314s", "topic": "코로나 이후 민간 부채 축소로 개선된 전반적인 미국 부채 구조"}], "keywords": ["미국경제", "금리·채권", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "r8CpAKRu3BM", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "Asia’s $16 Trillion Investment Boom", "url": "https://www.youtube.com/watch?v=r8CpAKRu3BM", "thumbnail": "https://i.ytimg.com/vi/r8CpAKRu3BM/hqdefault.jpg", "published_iso": "2026-12-09T06:16:04+09:00", "published_date": "2026.12.09", "published_short": "12월 09일 (Wed)", "published_full": "2026년 12월 09일 06:16 KST", "headline": "아시아, 16조 달러 규모 사상 최대 투자 붐 진입", "subheadline": "지정학과 산업정책 변화가 이끄는 아시아의 새로운 투자 슈퍼사이클이 글로벌 경제를 재편하고 있다.", "executive_summary": "모건스탠리는 아시아 지역이 인공지능(AI)을 넘어 산업 역량, 에너지, 방위 등 전방위적 투자 붐을 맞이하며 2030년까지 연간 자본 지출이 16조 달러에 이를 것으로 전망했다. 이러한 거대한 투자 슈퍼사이클은 탄탄한 기업 재무 건전성과 구조적 요인에 기반해 지속될 가능성이 높으며, 글로벌 공급망과 자산 시장에 중대한 시사점을 던지고 있다.", "key_topics": [{"timestamp": "00:18", "seconds": 18, "url": "https://www.youtube.com/watch?v=r8CpAKRu3BM&t=18s", "topic": "아시아는 AI를 넘어선 산업·에너지·방위 중심의 세대적 투자 슈퍼사이클 진입"}, {"timestamp": "01:37", "seconds": 97, "url": "https://www.youtube.com/watch?v=r8CpAKRu3BM&t=97s", "topic": "지정학, 기술 변화, 산업정책이라는 세 가지 메가트렌드가 투자 붐을 가속화"}, {"timestamp": "03:12", "seconds": 192, "url": "https://www.youtube.com/watch?v=r8CpAKRu3BM&t=192s", "topic": "코로나 이전 대비 건전한 기업 재무 상태와 낮은 부채 비율로 금리 상승에 대한 회복력 확보"}, {"timestamp": "04:00", "seconds": 240, "url": "https://www.youtube.com/watch?v=r8CpAKRu3BM&t=240s", "topic": "투자 붐 지속을 위협하는 유가 상승, 지정학적 리스크 등 잠재적 위험 요인 점검"}], "keywords": ["산업정책", "공급망", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "fdZFcKp4fpA", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "Break the Playbook with Gavin Baker", "url": "https://www.youtube.com/watch?v=fdZFcKp4fpA", "thumbnail": "https://i.ytimg.com/vi/fdZFcKp4fpA/hqdefault.jpg", "published_iso": "2026-12-08T23:33:50+09:00", "published_date": "2026.12.08", "published_short": "12월 08일 (Tue)", "published_full": "2026년 12월 08일 23:33 KST", "headline": "가빈 베이커가 진단하는 AI 시대의 투자 지형도와 거시적 리스크", "subheadline": "초지능 시대의 경제적 함의부터 밸류에이션, AI 생태계의 성장 잠재력과 리스크를 조명한다.", "executive_summary": "Atreides Management의 개빈 베이커가 모건스탠리 데리버티브 팀과 함께 AI 혁신이 글로벌 거시경제와 주식시장에 미칠 파장을 진단합니다. AI 확산 속도, 밸류에이션 거버넌스, 그리고 고성능 컴퓨팅 수요의 지속 가능성에 대한 심도 있는 통찰을 제공합니다.", "key_topics": [{"timestamp": "00:09", "seconds": 9, "url": "https://www.youtube.com/watch?v=fdZFcKp4fpA&t=9s", "topic": "AI 확산 속도와 10년 6% 성장 시나리오가 주는 시사점"}, {"timestamp": "04:49", "seconds": 289, "url": "https://www.youtube.com/watch?v=fdZFcKp4fpA&t=289s", "topic": "슈퍼인텔리전스 경제적 수익에 대한 베어케이스와 거시적 불확실성"}, {"timestamp": "09:44", "seconds": 584, "url": "https://www.youtube.com/watch?v=fdZFcKp4fpA&t=584s", "topic": "문화 시리즈와 기술 낙관론: 인류의 풍요로운 미래 가능성"}, {"timestamp": "15:26", "seconds": 926, "url": "https://www.youtube.com/watch?v=fdZFcKp4fpA&t=926s", "topic": "투자자의 마인드셋과 실수를 교훈 삼는 의사결정 프로세스"}, {"timestamp": "38:24", "seconds": 2304, "url": "https://www.youtube.com/watch?v=fdZFcKp4fpA&t=2304s", "topic": "AI 생태계의 수익성과 컴퓨팅 수요, 그리고 사이버·바이오 리스크"}], "keywords": ["AI·반도체", "주식·자산배분", "미국경제", "산업정책"], "category": "AI·테크·산업"}, {"video_id": "613tsd36YTc", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "How Successful Founders Raise Capital | Break Points", "url": "https://www.youtube.com/watch?v=613tsd36YTc", "thumbnail": "https://i.ytimg.com/vi/613tsd36YTc/hqdefault.jpg", "published_iso": "2026-12-08T23:14:14+09:00", "published_date": "2026.12.08", "published_short": "12월 08일 (Tue)", "published_full": "2026년 12월 08일 23:14 KST", "headline": "혁신 기업가들의 자본 조달과 성장의 법칙", "subheadline": "모건스탠리 브레이크 포인트 패널들이 전하는 창업가들의 자금 유치와 투자자 관계 구축의 핵심 전략.", "executive_summary": "모건스탠리의 브레이크 포인트 컨퍼런스에서 우주 제조, 커머스 인프라, 포토닉스 반도체 분야의 창업가들이 자본 조달 경험을 공유했습니다. 이들은 초기 투자의 어려움을 극복하고 장기적 비전을 공유할 수 있는 깊이 있는 투자 파트너십 구축의 중요성을 강조했습니다.", "key_topics": [{"timestamp": "01:00", "seconds": 60, "url": "https://www.youtube.com/watch?v=613tsd36YTc&t=60s", "topic": "Varda Space Industries 창업가 델리안 아스파로호프의 우주 제조 및 제약 혁신 소개"}, {"timestamp": "02:30", "seconds": 150, "url": "https://www.youtube.com/watch?v=613tsd36YTc&t=150s", "topic": "Stord 공동창업자 숀 헨리의 커머스 물리적 인프라 및 이커머스 생태계 물류 전략"}, {"timestamp": "03:51", "seconds": 231, "url": "https://www.youtube.com/watch?v=613tsd36YTc&t=231s", "topic": "Ayar Labs 공동창업자 마크 웨이드의 AI 데이터 이동 문제 해결을 위한 포토닉스 칩 개발"}, {"timestamp": "05:40", "seconds": 340, "url": "https://www.youtube.com/watch?v=613tsd36YTc&t=340s", "topic": "초기 펀드레이징의 난관과 벤처캐피털 투자자들과의 관계 구축 및 거절 극복 경험 공유"}, {"timestamp": "29:36", "seconds": 1776, "url": "https://www.youtube.com/watch?v=613tsd36YTc&t=1776s", "topic": "비상장 기업으로서의 장기 비전 유지와 IPO 및 엑시트 전략에 대한 패널 토론"}], "keywords": ["AI·반도체", "산업정책", "주식·자산배분"], "category": "AI·테크·산업"}, {"video_id": "M4bX1jRcEcA", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Chatham House", "original_title": "Ukraine needs support through weapons and sanctions against Russia | Zelenskyy", "url": "https://www.youtube.com/watch?v=M4bX1jRcEcA", "thumbnail": "https://i.ytimg.com/vi/M4bX1jRcEcA/hqdefault.jpg", "published_iso": "2026-12-08T22:59:04+09:00", "published_date": "2026.12.08", "published_short": "12월 08일 (Tue)", "published_full": "2026년 12월 08일 22:59 KST", "headline": "젤렌스키, 미국 의회의 신속한 대우크라이나 지원 촉구", "subheadline": "유럽의 재정 및 무기 지원에 발맞추어 미국도 민주주의 수호를 위한 결단과 제재 강화에 나서야 한다고 강조했다.", "executive_summary": "볼로디미르 젤렌스키 우크라이나 대통령은 유럽연합이 막대한 재정적·물적 자원을 지원해 온 것에 감사를 표하며, 미국 의회 역시 민주주의의 편에 서서 신속한 군사 및 재정 지원 결정을 내려야 한다고 역설했다. 아울러 단순한 무기 공급을 넘어 러시아 푸틴 정권을 향한 강력한 제재와 압박이 필수적이라고 강조했다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=M4bX1jRcEcA&t=0s", "topic": "미국 의회의 민주주의 수호 차원 지원 촉구"}, {"timestamp": "00:10", "seconds": 10, "url": "https://www.youtube.com/watch?v=M4bX1jRcEcA&t=10s", "topic": "무기 지원을 넘어선 대러시아 제재와 압박의 중요성"}, {"timestamp": "00:28", "seconds": 28, "url": "https://www.youtube.com/watch?v=M4bX1jRcEcA&t=28s", "topic": "유럽연합(EU)의 우크라이나에 대한 막대한 재정 및 군사 지원 평가"}, {"timestamp": "00:43", "seconds": 43, "url": "https://www.youtube.com/watch?v=M4bX1jRcEcA&t=43s", "topic": "미국 의회의 신속한 대우크라이나 지원 결단 요구"}], "keywords": ["우-러 전쟁", "유럽·대서양"], "category": "유럽·우-러 안보"}];
+    const META = {"total_articles": 45, "total_institutions": 15, "total_keywords": 16, "top_keywords": ["미국경제", "주식·자산배분", "금리·채권", "산업정책", "공급망", "AI·반도체"], "date_range": "2026년 12월 09일 — 2026년 12월 16일", "generated_at": "2026.12.16 13:23 KST", "days": 7};
+
+    const state = {
+      view: 'grid',         // 'grid' | 'institution' | 'keyword'
+      agent: 'all',         // 'all' | 'economy' | 'geopolitics_trade'
+      institution: null,    // string | null
+      keyword: null,        // string | null
+      query: '',
+      showThumbs: false
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFilteredArticles() {
+      const q = state.query.trim().toLowerCase();
+      return ARTICLES.filter(art => {
+        if (state.agent !== 'all' && art.agent_id !== state.agent) return false;
+        if (state.institution && art.institution !== state.institution) return false;
+        if (state.keyword && !art.keywords.includes(state.keyword)) return false;
+        if (q) {
+          const haystack = [
+            art.headline,
+            art.subheadline,
+            art.executive_summary,
+            art.institution,
+            art.original_title,
+            art.category,
+            ...art.keywords,
+            ...art.key_topics.map(t => t.topic)
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function buildFilterChips() {
+      const econPool = ARTICLES.filter(a => a.agent_id === 'economy');
+      const geoPool = ARTICLES.filter(a => a.agent_id !== 'economy');
+      const basePool = state.agent === 'all'
+        ? ARTICLES
+        : (state.agent === 'economy' ? econPool : geoPool);
+
+      const countInst = list => {
+        const m = new Map();
+        list.forEach(a => m.set(a.institution, (m.get(a.institution) || 0) + 1));
+        return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      };
+
+      const countKw = list => {
+        const m = new Map();
+        list.forEach(a => a.keywords.forEach(k => m.set(k, (m.get(k) || 0) + 1)));
+        return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      };
+
+      const renderInstBtns = entries => entries.map(([inst, count]) => {
+        const activeClass = state.institution === inst ? 'active-inst' : '';
+        return `<button type="button" class="chip ${activeClass}" data-inst="${escapeHtml(inst)}">${escapeHtml(inst)} <span class="chip-count">${count}</span></button>`;
+      }).join('');
+
+      const renderKwBtns = entries => entries.map(([kw, count]) => {
+        const activeClass = state.keyword === kw ? 'active-kw' : '';
+        return `<button type="button" class="chip ${activeClass}" data-kw="${escapeHtml(kw)}">#${escapeHtml(kw)} <span class="chip-count">${count}</span></button>`;
+      }).join('');
+
+      const instContainer = document.getElementById('institutionChips');
+      const allInstActive = state.institution === null ? 'active-inst' : '';
+      const allInstChip = `<button type="button" class="chip ${allInstActive}" data-inst="">전체보기 <span class="chip-count">${basePool.length}</span></button>`;
+
+      if (state.agent === 'all') {
+        instContainer.innerHTML =
+          `<div class="chip-subrow">${allInstChip}<span class="chip-domain-badge econ">금융</span>${renderInstBtns(countInst(econPool))}</div>` +
+          `<div class="chip-subrow"><span class="chip-domain-badge geo">국제통상/지정학</span>${renderInstBtns(countInst(geoPool))}</div>`;
+      } else {
+        const badge = state.agent === 'economy'
+          ? '<span class="chip-domain-badge econ">금융</span>'
+          : '<span class="chip-domain-badge geo">국제통상/지정학</span>';
+        instContainer.innerHTML = `<div class="chip-subrow">${allInstChip}${badge}${renderInstBtns(countInst(basePool))}</div>`;
+      }
+
+      const kwContainer = document.getElementById('keywordChips');
+      const allKwActive = state.keyword === null ? 'active-kw' : '';
+      const allKwChip = `<button type="button" class="chip ${allKwActive}" data-kw="">전체보기 <span class="chip-count">${basePool.length}</span></button>`;
+
+      if (state.agent === 'all') {
+        kwContainer.innerHTML =
+          `<div class="chip-subrow">${allKwChip}<span class="chip-domain-badge econ">금융</span>${renderKwBtns(countKw(econPool))}</div>` +
+          `<div class="chip-subrow"><span class="chip-domain-badge geo">국제통상/지정학</span>${renderKwBtns(countKw(geoPool))}</div>`;
+      } else {
+        const badge = state.agent === 'economy'
+          ? '<span class="chip-domain-badge econ">금융</span>'
+          : '<span class="chip-domain-badge geo">국제통상/지정학</span>';
+        kwContainer.innerHTML = `<div class="chip-subrow">${allKwChip}${badge}${renderKwBtns(countKw(basePool))}</div>`;
+      }
+    }
+
+    function renderTile(art, isLead = false) {
+      const agentClass = art.agent_id === 'economy' ? 'agent-economy' : 'agent-geopolitics';
+      const leadClass = isLead ? 'is-lead' : '';
+
+      const topicsHtml = art.key_topics.map(t => `
+        <li class="topic-item">
+          <a class="ts-link" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" title="유튜브 ${escapeHtml(t.timestamp)} 구간으로 이동">▶ ${escapeHtml(t.timestamp)}</a>
+          <span class="topic-text">${escapeHtml(t.topic)}</span>
+        </li>
+      `).join('');
+
+      const kwHtml = art.keywords.map(k => `
+        <button type="button" class="kw-tag" data-kw-tag="${escapeHtml(k)}">#${escapeHtml(k)}</button>
+      `).join('');
+
+      return `
+        <article class="news-tile ${agentClass} ${leadClass}">
+          <div class="tile-meta">
+            <div class="tile-kicker-wrap">
+              <span class="tile-institution" data-inst-click="${escapeHtml(art.institution)}" title="이 기관 기사만 보기">${escapeHtml(art.institution)}</span>
+              <span class="tile-category">${escapeHtml(art.category)}</span>
+            </div>
+            <time class="tile-date" datetime="${escapeHtml(art.published_iso)}" title="${escapeHtml(art.published_full)}">${escapeHtml(art.published_date)}</time>
+          </div>
+
+          <div class="tile-thumb-wrap">
+            <a href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer">
+              <img src="${escapeHtml(art.thumbnail)}" alt="${escapeHtml(art.original_title)}" loading="lazy" />
+            </a>
+          </div>
+
+          <h3 class="tile-headline">
+            <a href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(art.headline)}</a>
+          </h3>
+
+          <p class="tile-subheadline">${escapeHtml(art.subheadline)}</p>
+          <p class="tile-summary">${escapeHtml(art.executive_summary)}</p>
+
+          <div class="topics-box">
+            <div class="topics-heading">
+              <span>주요 내용 · 타임스탬프 바로가기</span>
+              <span>${art.key_topics.length}개 구간</span>
+            </div>
+            <ul class="topic-list">
+              ${topicsHtml}
+            </ul>
+          </div>
+
+          <div class="tile-footer">
+            <div class="tile-keywords">${kwHtml}</div>
+            <div class="tile-source-row">
+              <span class="original-title" title="${escapeHtml(art.original_title)}">원제: ${escapeHtml(art.original_title)}</span>
+              <a class="watch-link" href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer">영상 보기 ↗</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      buildFilterChips();
+      const filtered = getFilteredArticles();
+      const container = document.getElementById('newspaperContent');
+      const statusEl = document.getElementById('statusSummary');
+
+      // Status text
+      const filtersDesc = [];
+      if (state.agent === 'economy') filtersDesc.push('거시경제·금융시장');
+      if (state.agent === 'geopolitics_trade') filtersDesc.push('국제통상·지정학');
+      if (state.institution) filtersDesc.push(`기관: ${state.institution}`);
+      if (state.keyword) filtersDesc.push(`키워드: #${state.keyword}`);
+      if (state.query.trim()) filtersDesc.push(`검색: "${state.query.trim()}"`);
+
+      const filterText = filtersDesc.length ? ` (${filtersDesc.join(' · ')})` : '';
+      statusEl.innerHTML = `총 <strong>${filtered.length}편</strong>의 기사 표시 중${escapeHtml(filterText)}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>조건에 일치하는 기사가 없습니다</h3>
+            <p>선택한 기관·키워드 필터나 검색어를 초기화해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === 'grid') {
+        const useLead = filtered.length >= 3 && !state.institution && !state.keyword && !state.query.trim();
+        const tilesHtml = filtered.map((art, idx) => renderTile(art, useLead && idx === 0)).join('');
+        container.innerHTML = `<div class="news-grid">${tilesHtml}</div>`;
+      } else if (state.view === 'institution') {
+        const groups = new Map();
+        filtered.forEach(art => {
+          if (!groups.has(art.institution)) groups.set(art.institution, []);
+          groups.get(art.institution).push(art);
+        });
+        const sortedGroups = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+        container.innerHTML = sortedGroups.map(([inst, list]) => `
+          <section class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">
+                <span class="group-kicker">INSTITUTION</span>
+                ${escapeHtml(inst)}
+              </h2>
+              <span class="group-count">${list.length}편의 브리핑</span>
+            </div>
+            <div class="news-grid">
+              ${list.map(art => renderTile(art, false)).join('')}
+            </div>
+          </section>
+        `).join('');
+      } else if (state.view === 'keyword') {
+        const groups = new Map();
+        filtered.forEach(art => {
+          const kws = art.keywords.length ? art.keywords : ['기타'];
+          kws.forEach(k => {
+            if (state.keyword && k !== state.keyword) return;
+            if (!groups.has(k)) groups.set(k, []);
+            groups.get(k).push(art);
+          });
+        });
+        const sortedGroups = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+        container.innerHTML = sortedGroups.map(([kw, list]) => `
+          <section class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">
+                <span class="group-kicker">KEYWORD</span>
+                #${escapeHtml(kw)}
+              </h2>
+              <span class="group-count">${list.length}편의 관련 기사</span>
+            </div>
+            <div class="news-grid">
+              ${list.map(art => renderTile(art, false)).join('')}
+            </div>
+          </section>
+        `).join('');
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.view = btn.dataset.view;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.section-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.agent = tab.dataset.agent;
+        state.institution = null;
+        render();
+      });
+    });
+
+    document.getElementById('institutionChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-inst]');
+      if (!btn) return;
+      const val = btn.dataset.inst;
+      state.institution = !val || state.institution === val ? null : val;
+      render();
+    });
+
+    document.getElementById('keywordChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-kw]');
+      if (!btn) return;
+      const val = btn.dataset.kw;
+      state.keyword = !val || state.keyword === val ? null : val;
+      render();
+    });
+
+    document.getElementById('newspaperContent').addEventListener('click', e => {
+      const kwBtn = e.target.closest('[data-kw-tag]');
+      if (kwBtn) {
+        const val = kwBtn.dataset.kwTag;
+        state.keyword = state.keyword === val ? null : val;
+        render();
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+        return;
+      }
+      const instEl = e.target.closest('[data-inst-click]');
+      if (instEl) {
+        const val = instEl.dataset.instClick;
+        state.institution = state.institution === val ? null : val;
+        render();
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.query = e.target.value;
+      render();
+    });
+
+    document.getElementById('toggleThumbBtn').addEventListener('click', e => {
+      state.showThumbs = !state.showThumbs;
+      document.body.classList.toggle('show-thumbs', state.showThumbs);
+      e.currentTarget.classList.toggle('active', state.showThumbs);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state.agent = 'all';
+      state.institution = null;
+      state.keyword = null;
+      state.query = '';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.section-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.agent === 'all');
+      });
+      render();
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>

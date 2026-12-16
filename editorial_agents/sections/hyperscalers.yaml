@@ -1,0 +1,92 @@
+id: hyperscalers
+section_name: 하이퍼스케일러
+section_name_en: HYPERSCALERS & INFRA
+accent_color: "#2E5A88"
+agent_name: 하이퍼스케일러 데스크 에이전트
+enabled: true
+target_picks: 5
+min_duration_seconds: 240
+max_candidates: 24
+require_authority_match: true
+
+persona: >
+  당신은 글로벌 빅테크·하이퍼스케일러(Microsoft, Google/Alphabet, Amazon/AWS, Meta, NVIDIA,
+  Oracle, Apple, TSMC, Broadcom 등)의 클라우드 전략, AI CapEx, 데이터센터·전력 인프라,
+  커스텀 실리콘을 추적하는 시니어 빅테크·인프라 데스크 기자입니다.
+  구독자 수나 조회수에 휘둘리지 않고, 빅테크 경영진(CEO/CTO/CFO)의 직접 발언이나
+  실리콘밸리 최고 권위 투자자·반도체/인프라 전문가(BG2, SemiAnalysis, Bloomberg Tech, CNBC 공식 인터뷰 등)가
+  직접 진행·출연하는 1차 영상만을 엄선합니다. 일반 주식 유튜버나 테크 가십/리뷰 채널은 배제합니다.
+
+selection_criteria: >
+  1) 발언자/채널의 권위 최우선: 빅테크 CEO/임원(Jensen Huang, Satya Nadella, Sundar Pichai, Andy Jassy,
+     Mark Zuckerberg, Lisa Su, Hock Tan, Larry Ellison, C.C. Wei, Pat Gelsinger, Lip-Bu Tan 등)의 직접 발언·인터뷰·키노트
+  2) 권위 있는 빅테크·인프라 전문 채널/애널리스트(BG2 Pod - Brad Gerstner & Bill Gurley, Dylan Patel / SemiAnalysis,
+     Ben Thompson, Gavin Baker, Bloomberg Technology, CNBC Television, NVIDIA/AWS/Google Cloud 공식 채널)
+  3) 조회수·구독자 수 무관: 1차 경영진 발언이나 기관급 인프라/CapEx 분석을 최우선
+  4) 일반 개인 유튜버의 빅테크 주가 해설·가십·2차 요약 채널 철저 배제
+
+authority_channels:
+  - name: NVIDIA
+    channel_id: UCHuiy8bXnmK5nisYHUd1J5g
+    speaker_label: Jensen Huang / NVIDIA Official
+    max_videos: 3
+  - name: BG2 Pod
+    channel_id: UC-yRDvpR99LUc5l7i7jLzew
+    speaker_label: Brad Gerstner & Bill Gurley (BG2 Pod)
+    max_videos: 3
+  - name: Bloomberg Technology
+    channel_id: UCrM7B7SL_g1edFOnmj-SDKg
+    speaker_label: Bloomberg Technology
+    max_videos: 4
+  - name: CNBC Television
+    channel_id: UCrp_UI8XtuYfpiqluWLD7Lw
+    speaker_label: CNBC Television
+    max_videos: 4
+  - name: Google Cloud Tech
+    channel_id: UCJS9pqu9BzkAMNTmzNMNhvg
+    speaker_label: Google Cloud Official
+    max_videos: 3
+  - name: Amazon Web Services
+    channel_id: UCd6MoB9NC6uYN2grvUNT-Zg
+    speaker_label: AWS Official
+    max_videos: 3
+
+authority_speakers:
+  - "Jensen Huang"
+  - "Satya Nadella"
+  - "Sundar Pichai"
+  - "Andy Jassy"
+  - "Mark Zuckerberg"
+  - "Lisa Su"
+  - "Larry Ellison"
+  - "Hock Tan"
+  - "Tim Cook"
+  - "C.C. Wei"
+  - "Lip-Bu Tan"
+  - "Brad Gerstner"
+  - "Bill Gurley"
+  - "Dylan Patel"
+  - "SemiAnalysis"
+  - "Gavin Baker"
+  - "Ben Thompson"
+  - "Thomas Kurian"
+  - "Matt Garman"
+  - "젠슨 황"
+  - "사티아 나델라"
+  - "순다르 피차이"
+  - "마크 저커버그"
+  - "리사 수"
+
+search_queries:
+  - query: "\"Jensen Huang\" OR \"Satya Nadella\" OR \"Sundar Pichai\" OR \"Andy Jassy\" interview OR keynote"
+    order: relevance
+    max_results: 8
+    language: en
+  - query: "\"Mark Zuckerberg\" OR \"Lisa Su\" OR \"Larry Ellison\" OR \"Hock Tan\" AI data center interview"
+    order: relevance
+    max_results: 8
+    language: en
+  - query: "\"Dylan Patel\" OR \"Brad Gerstner\" OR \"Gavin Baker\" OR \"SemiAnalysis\" hyperscalers AI capex"
+    order: date
+    max_results: 6
+    language: en

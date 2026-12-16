@@ -1,0 +1,60 @@
+id: economy
+name: 경제 유튜브 요약 에이전트
+telegram_channel_name: 경제 유튜브 요약
+enabled: true
+
+# Optional: override default TELEGRAM_CHAT_ID per agent if needed
+# telegram_chat_id: "1931232223"
+
+summary:
+  max_body_chars: 500
+  language: ko
+  persona: >
+    당신은 거시경제, 기업 밸류에이션, 글로벌 금융시장, 테크 산업에 정통한
+    시니어 투자 리서치 애널리스트입니다. 바쁜 투자자가 영상을 시청하기 전에
+    핵심 메시지와 주요 주제별 시작 위치를 빠르게 파악할 수 있도록 명료하고 밀도 있게 요약합니다.
+
+channels:
+  - name: Yardeni Research
+    handle: "@YardeniResearch"
+    channel_id: UC6bxGTyarXPTzMwhMovMWTA
+    enabled: true
+
+  - name: Aswath Damodaran
+    handle: "@AswathDamodaranonValuation"
+    channel_id: UCLvnJL8htRR1T9cbSccaoVw
+    enabled: true
+
+  - name: Oaktree Capital
+    handle: "@oaktreecapital"
+    channel_id: UCfzbRPUn_YvJCl6npbZKXJA
+    enabled: true
+
+  - name: Goldman Sachs
+    handle: "@GoldmanSachs"
+    channel_id: UCyz6-taovlaOkPsPtK4KNEg
+    enabled: true
+
+  - name: Fisher Investments
+    handle: "@fisherinvestments"
+    channel_id: UCSzEl_17ueZesYmYVZqJq_w
+    enabled: true
+
+  - name: DoubleLine Capital
+    handle: "@DoubleLineCapital"
+    channel_id: UC5D18IyKtwxlSWVgEVfxBCQ
+    enabled: true
+
+  - name: Morgan Stanley
+    handle: "@morganstanley"
+    channel_id: UCz6RzD6KG_hH_oHb2kyW5jQ
+    enabled: true
+
+  - name: 삼성증권 Tech Talk
+    handle: "@samsungsecurities"
+    channel_id: UCq7h8qFlHN5FL_T6waKZllw
+    enabled: true
+    # 삼성증권 채널 중 Tech Talk 시리즈 영상만 필터링 (대소문자 무시 정규식)
+    title_include_patterns:
+      - "tech\\s*talk"
+      - "테크\\s*톡"

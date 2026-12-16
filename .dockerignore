@@ -1,0 +1,9 @@
+.venv/
+.env
+data/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+README.md
+deploy_gcp.ps1
