@@ -2,8 +2,8 @@ name: Weekly YouTube Curation
 
 on:
   schedule:
-    # Every Saturday at 01:00 UTC = Saturday 10:00 AM KST (Asia/Seoul)
-    - cron: "0 1 * * 6"
+    # Every Saturday at 00:30 UTC = Saturday 09:30 AM KST (Asia/Seoul)
+    - cron: "30 0 * * 6"
   workflow_dispatch:
     inputs:
       since_last_saturday:
