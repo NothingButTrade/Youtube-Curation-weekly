@@ -62,8 +62,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=str,
-        default="output/editorial_weekly_newspaper.html",
-        help="Output HTML file path (default: output/editorial_weekly_newspaper.html).",
+        default="output/weekly_youtube_curation_agent.html",
+        help="Output HTML file path (default: output/weekly_youtube_curation_agent.html).",
     )
     parser.add_argument(
         "--cache",
@@ -210,19 +210,20 @@ def main() -> int:
     written_path = write_editorial_newspaper_html(edition=edition, output_path=output_path)
 
     today_tag = datetime.now(KST).strftime("%Y%m%d")
-    dated_path = written_path.with_name(f"editorial_weekly_newspaper_{today_tag}.html")
+    base_stem = written_path.stem
+    dated_path = written_path.with_name(f"{base_stem}_{today_tag}{written_path.suffix}")
     if dated_path != written_path:
         dated_path.write_text(written_path.read_text(encoding="utf-8"), encoding="utf-8")
 
     # Also generate zero-JS, inline-styled standalone HTML & ready-to-send .eml for email distribution
-    email_path = written_path.with_name("editorial_weekly_newspaper_email.html")
+    email_path = written_path.with_name(f"{base_stem}_email{written_path.suffix}")
     write_editorial_email_standalone_html(edition=edition, output_path=email_path)
-    dated_email_path = written_path.with_name(f"editorial_weekly_newspaper_email_{today_tag}.html")
+    dated_email_path = written_path.with_name(f"{base_stem}_email_{today_tag}{written_path.suffix}")
     dated_email_path.write_text(email_path.read_text(encoding="utf-8"), encoding="utf-8")
 
-    eml_path = written_path.with_name("editorial_weekly_newspaper_email.eml")
+    eml_path = written_path.with_name(f"{base_stem}_email.eml")
     write_editorial_eml(edition=edition, output_path=eml_path)
-    dated_eml_path = written_path.with_name(f"editorial_weekly_newspaper_email_{today_tag}.eml")
+    dated_eml_path = written_path.with_name(f"{base_stem}_email_{today_tag}.eml")
     dated_eml_path.write_bytes(eml_path.read_bytes())
 
     total_approved = sum(len(v) for v in edition.sections.values())

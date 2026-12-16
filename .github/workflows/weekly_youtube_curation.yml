@@ -26,7 +26,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "weekly-youtube-curation"
+  group: "weekly-youtube-curation-pages"
   cancel-in-progress: false
 
 jobs:
@@ -64,7 +64,7 @@ jobs:
         run: |
           mkdir -p docs
           cp output/weekly-youtube-curation.html docs/weekly-youtube-curation.html
-          cp output/weekly-youtube-curation.html docs/index.html
+          python build_hub_index.py --dir docs
 
       - name: Commit updated HTML to repository
         run: |
@@ -73,6 +73,7 @@ jobs:
           git add output/weekly-youtube-curation.html output/weekly-youtube-curation_*.html docs/
           if ! git diff --cached --quiet; then
             git commit -m "chore: publish weekly-youtube-curation ($(TZ=Asia/Seoul date +'%Y-%m-%d'))"
+            git pull --rebase
             git push
           else
             echo "No changes to commit."

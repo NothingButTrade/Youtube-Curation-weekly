@@ -139,6 +139,62 @@ def render_weekly_newspaper_html(
       -webkit-font-smoothing: antialiased;
     }}
 
+    /* Edition Switcher Bar (shared across Hub & Editions) */
+    .edition-switcher {{
+      background-color: #1A1D24;
+      border-bottom: 1px solid #3A3F4B;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 0 20px;
+    }}
+
+    .edition-switcher-inner {{
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }}
+
+    .edition-switcher-brand {{
+      color: #CCC1B7;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11px;
+      padding: 9px 0;
+    }}
+
+    .edition-switcher-nav {{
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      flex-wrap: wrap;
+    }}
+
+    .edition-switcher-link {{
+      color: #D8CFC7;
+      text-decoration: none;
+      padding: 9px 14px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }}
+
+    .edition-switcher-link:hover {{
+      color: #FFF1E5;
+      background-color: rgba(255, 241, 229, 0.08);
+    }}
+
+    .edition-switcher-link.active {{
+      color: #FFF1E5;
+      font-weight: 700;
+      border-bottom-color: var(--ft-claret);
+      background-color: rgba(153, 15, 61, 0.22);
+    }}
+
     /* Top Utility Ticker Bar */
     .top-bar {{
       background-color: var(--ft-slate);
@@ -916,7 +972,7 @@ def render_weekly_newspaper_html(
     }}
 
     @media print {{
-      .top-bar, .controls-panel {{
+      .edition-switcher, .top-bar, .controls-panel {{
         display: none !important;
       }}
       body {{
@@ -930,6 +986,16 @@ def render_weekly_newspaper_html(
   </style>
 </head>
 <body>
+  <nav class="edition-switcher" aria-label="에디션 전환">
+    <div class="edition-switcher-inner">
+      <span class="edition-switcher-brand">YouTube Curation Portal</span>
+      <div class="edition-switcher-nav">
+        <a class="edition-switcher-link" href="index.html">허브 홈</a>
+        <a class="edition-switcher-link active" href="weekly-youtube-curation.html" aria-current="page">경제·지정학 지정채널 요약</a>
+        <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">에이전트 편집국 큐레이션</a>
+      </div>
+    </div>
+  </nav>
   <div class="top-bar">
     <div class="top-bar-inner">
       <div class="ticker-group">
