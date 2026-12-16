@@ -84,8 +84,8 @@ jobs:
           git add output/weekly_youtube_curation_agent.html output/weekly_youtube_curation_agent_*.html output/weekly_youtube_curation_agent_*.eml docs/weekly_youtube_curation_agent.html docs/index.html
           if ! git diff --cached --quiet; then
             git commit -m "chore: publish weekly_youtube_curation_agent ($(TZ=Asia/Seoul date +'%Y-%m-%d'))"
-            git pull --rebase
-            git push
+            git pull --rebase -X theirs origin main
+            git push origin main
           else
             echo "No changes to commit."
           fi
