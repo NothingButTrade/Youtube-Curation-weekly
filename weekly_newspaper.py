@@ -93,14 +93,17 @@ def load_enabled_agents(agents_dir: Path, target_agent_id: str | None = None) ->
 
 
 def previous_saturday_midnight_kst(now_kst: datetime | None = None) -> datetime:
-    """Return previous Saturday 00:00:00 KST (on Saturday, returns 7 days earlier at 00:00 KST)."""
+    """Return previous Saturday 10:00:00 KST (matches Saturday 10:17 KST schedule with ~17m buffer)."""
     now = now_kst or datetime.now(KST)
     days_since_sat = (now.weekday() - 5) % 7
-    if days_since_sat == 0:
-        days_since_sat = 7
-    return (now - timedelta(days=days_since_sat)).replace(
-        hour=0, minute=0, second=0, microsecond=0
+    candidate = (now - timedelta(days=days_since_sat)).replace(
+        hour=10, minute=0, second=0, microsecond=0
     )
+    if days_since_sat == 0 and now >= candidate:
+        return candidate - timedelta(days=7)
+    if candidate > now:
+        return candidate - timedelta(days=7)
+    return candidate
 
 
 def main() -> int:

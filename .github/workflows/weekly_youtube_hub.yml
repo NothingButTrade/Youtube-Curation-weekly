@@ -1,0 +1,188 @@
+name: Weekly YouTube Curation Hub (Unified Pipeline)
+
+on:
+  schedule:
+    # Every Saturday at 01:17 UTC = Saturday 10:17 AM KST (Asia/Seoul)
+    # Off-peak minute avoids :00/:30 cron queue spikes and captures Friday US market-close uploads.
+    - cron: "17 1 * * 6"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Which editions to run"
+        required: false
+        default: "all"
+        type: choice
+        options:
+          - "all"
+          - "channels_only"
+          - "agent_only"
+      since_last_saturday:
+        description: "Collect from previous Saturday 10:00 KST (--since-last-saturday)"
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      days:
+        description: "Lookback window in days when since_last_saturday is false (default: 7)"
+        required: false
+        default: "7"
+        type: string
+      refresh:
+        description: "Re-summarize all videos ignoring cache (--refresh)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "youtube-curation-hub-publish"
+  cancel-in-progress: false
+
+jobs:
+  # Stage 1A: Monitored Channels Weekly Briefing (runs in parallel with 1B)
+  curation-channels:
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'channels_only' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate Weekly YouTube Curation HTML
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          DAYS="${{ github.event.inputs.days || '7' }}"
+          ARGS="--days $DAYS --output output/weekly-youtube-curation.html"
+          if [ "${{ github.event.inputs.since_last_saturday || 'true' }}" = "true" ]; then
+            ARGS="$ARGS --since-last-saturday"
+          fi
+          if [ "${{ github.event.inputs.refresh }}" = "true" ]; then
+            ARGS="$ARGS --refresh"
+          fi
+          python weekly_newspaper.py $ARGS
+
+      - name: Upload Channels Edition Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: edition-channels
+          path: |
+            output/weekly-youtube-curation.html
+            output/weekly-youtube-curation_*.html
+          if-no-files-found: error
+
+  # Stage 1B: Multi-Agent Editorial Weekly Curation (runs in parallel with 1A)
+  curation-agent:
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'agent_only' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Multi-Agent Editorial Weekly Curation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          DAYS="${{ github.event.inputs.days || '7' }}"
+          ARGS="--days $DAYS --output output/weekly_youtube_curation_agent.html"
+          if [ "${{ github.event.inputs.since_last_saturday || 'true' }}" = "true" ]; then
+            ARGS="$ARGS --since-last-saturday"
+          fi
+          if [ "${{ github.event.inputs.refresh }}" = "true" ]; then
+            ARGS="$ARGS --refresh"
+          fi
+          python editorial_newspaper.py $ARGS
+
+      - name: Upload Agent Editorial Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: edition-agent
+          path: |
+            output/weekly_youtube_curation_agent.html
+            output/weekly_youtube_curation_agent_*.html
+            output/weekly_youtube_curation_agent_*.eml
+          if-no-files-found: error
+
+  # Stage 2 (Fan-in): Build unified docs/index.html ONCE and push ONCE (zero race conditions!)
+  publish-hub:
+    needs: [curation-channels, curation-agent]
+    if: ${{ always() && (needs.curation-channels.result == 'success' || needs.curation-agent.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download Channels Edition Artifact
+        if: ${{ needs.curation-channels.result == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: edition-channels
+          path: output
+
+      - name: Download Agent Editorial Artifact
+        if: ${{ needs.curation-agent.result == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: edition-agent
+          path: output
+
+      - name: Sync docs/ and build unified Hub index.html
+        run: |
+          mkdir -p docs
+          if [ -f output/weekly-youtube-curation.html ]; then
+            cp output/weekly-youtube-curation.html docs/weekly-youtube-curation.html
+          fi
+          if [ -f output/weekly_youtube_curation_agent.html ]; then
+            cp output/weekly_youtube_curation_agent.html docs/weekly_youtube_curation_agent.html
+          fi
+          python build_hub_index.py --dir docs
+
+      - name: Commit and push updated editions & Hub (auto-deploys GitHub Pages from main/docs)
+        run: |
+          git config user.name "Weekly YouTube Curation Hub Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add output/ docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: publish weekly YouTube Curation Hub ($(TZ=Asia/Seoul date +'%Y-%m-%d'))"
+            git pull --rebase -X theirs origin main
+            git push origin main
+          else
+            echo "No changes to commit."
+          fi

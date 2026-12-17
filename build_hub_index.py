@@ -550,7 +550,7 @@ def render_hub_html(target_dir: Path) -> str:
   <footer>
     <div class="footer-inner">
       <span>Weekly YouTube Curation Hub · Powered by Gemini AI &amp; GitHub Pages</span>
-      <span>매주 토요일 오전 9:30 KST 자동 업데이트</span>
+      <span>매주 토요일 오전 10:17 KST 자동 업데이트</span>
     </div>
   </footer>
   <script>
