@@ -93,16 +93,27 @@ def render_weekly_newspaper_html(
     ).replace("</", "<\\/")
 
     return f"""<!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="ft">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE WEEKLY BRIEFING — 주간 글로벌 경제·지정학 유튜브 신문</title>
+  <script>
+    (function () {{
+      try {{
+        var saved = localStorage.getItem('yc_theme');
+        if (saved === 'wsj' || saved === 'ft') {{
+          document.documentElement.setAttribute('data-theme', saved);
+        }}
+      }} catch (e) {{}}
+    }})();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet" />
   <style>
-    :root {{
+    :root,
+    html[data-theme="ft"] {{
       /* Financial Times Signature Palette */
       --ft-paper: #FFF1E5;
       --ft-paper-light: #FFF8F2;
@@ -124,6 +135,53 @@ def render_weekly_newspaper_html(
       --font-serif: 'Noto Serif KR', Georgia, 'Times New Roman', 'Batang', serif;
       --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }}
+
+    html[data-theme="wsj"] {{
+      --ft-paper: #FFFFFF;
+      --ft-paper-light: #FFFFFF;
+      --ft-wheat: #F4F4F4;
+      --ft-wheat-dark: #E8E8E8;
+      --ft-ink: #111111;
+      --ft-body: #222222;
+      --ft-muted: #555555;
+      --ft-rule: #D9D9D9;
+      --ft-rule-dark: #111111;
+      --ft-claret: #0274B6;
+      --ft-claret-soft: #EAF3FA;
+      --ft-oxford: #111111;
+      --ft-oxford-soft: #F0F0F0;
+      --ft-slate: #111111;
+      --ft-gold: #333333;
+      --font-display: 'Libre Baskerville', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+    }}
+
+    html[data-theme="wsj"] .edition-switcher {{ background-color: #111111; border-bottom-color: #333333; }}
+    html[data-theme="wsj"] .edition-switcher-link.active {{ color: #FFFFFF; border-bottom-color: #0274B6; background-color: rgba(2, 116, 182, 0.22); }}
+    html[data-theme="wsj"] .top-bar {{ background-color: #F4F4F4; color: #333333; border-bottom: 2px solid #111111; }}
+    html[data-theme="wsj"] .masthead {{ border-top: 2px solid #111111; padding-top: 18px; }}
+    html[data-theme="wsj"] .masthead-title {{ font-weight: 700; letter-spacing: 0.04em; }}
+
+    .theme-switch {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      user-select: none;
+    }}
+    .theme-label {{ font-weight: 700; letter-spacing: 0.5px; color: #9EA3AE; cursor: pointer; transition: color 0.2s ease; }}
+    .theme-label.active {{ color: #FFF1E5; }}
+    html[data-theme="wsj"] .theme-label.active {{ color: #66C2FF; }}
+    .switch-track {{ position: relative; display: inline-block; width: 34px; height: 18px; cursor: pointer; }}
+    .switch-track input {{ opacity: 0; width: 0; height: 0; }}
+    .switch-thumb {{ position: absolute; inset: 0; background-color: #990F3D; border-radius: 999px; transition: background-color 0.2s ease; }}
+    .switch-thumb::before {{ content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background-color: #FFF1E5; border-radius: 50%; transition: transform 0.2s ease; }}
+    .switch-track input:checked + .switch-thumb {{ background-color: #0274B6; }}
+    .switch-track input:checked + .switch-thumb::before {{ transform: translateX(16px); background-color: #FFFFFF; }}
 
     * {{
       box-sizing: border-box;
@@ -994,6 +1052,14 @@ def render_weekly_newspaper_html(
         <a class="edition-switcher-link active" href="weekly-youtube-curation.html" aria-current="page">경제·지정학 지정채널 요약</a>
         <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">에이전트 편집국 큐레이션</a>
       </div>
+      <div class="theme-switch" role="group" aria-label="디자인 테마 전환 (FT / WSJ)">
+        <span class="theme-label active" id="label-ft">FT</span>
+        <label class="switch-track" title="Financial Times ↔ Wall Street Journal 디자인 전환">
+          <input type="checkbox" id="theme-toggle" />
+          <span class="switch-thumb"></span>
+        </label>
+        <span class="theme-label" id="label-wsj">WSJ</span>
+      </div>
     </div>
   </nav>
   <div class="top-bar">
@@ -1413,6 +1479,26 @@ def render_weekly_newspaper_html(
 
     // Initial render
     render();
+  </script>
+  <script>
+    (function () {{
+      var htmlEl = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      var labelFt = document.getElementById('label-ft');
+      var labelWsj = document.getElementById('label-wsj');
+      function applyTheme(t) {{
+        var mode = t === 'wsj' ? 'wsj' : 'ft';
+        htmlEl.setAttribute('data-theme', mode);
+        if (toggle) toggle.checked = (mode === 'wsj');
+        if (labelFt) labelFt.classList.toggle('active', mode === 'ft');
+        if (labelWsj) labelWsj.classList.toggle('active', mode === 'wsj');
+        try {{ localStorage.setItem('yc_theme', mode); }} catch (e) {{}}
+      }}
+      applyTheme(htmlEl.getAttribute('data-theme') || 'ft');
+      if (toggle) toggle.addEventListener('change', function () {{ applyTheme(toggle.checked ? 'wsj' : 'ft'); }});
+      if (labelFt) labelFt.addEventListener('click', function () {{ applyTheme('ft'); }});
+      if (labelWsj) labelWsj.addEventListener('click', function () {{ applyTheme('wsj'); }});
+    }})();
   </script>
 </body>
 </html>
