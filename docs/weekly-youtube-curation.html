@@ -16,6 +16,7 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet" />
@@ -1000,6 +1001,51 @@
     html[data-theme="wsj"] .authority-badge { background: transparent !important; color: #1A1A1A !important; border: 1px solid #1A1A1A !important; border-radius: 0 !important; }
     html[data-theme="wsj"] .theme-label.active { color: #FF6B6B !important; }
     html[data-theme="wsj"] .switch-track input:checked + .switch-thumb { background-color: #C00000 !important; }
+
+    /* Crisp wsj.com #FFFFFF + Cool Gray & Distinct FT (Gowun Batang) vs WSJ (Libre Baskerville + Noto Serif KR 900) */
+    html[data-theme="ft"] {
+      --font-display: 'Cormorant Garamond', 'Gowun Batang', Georgia, serif !important;
+      --font-serif: Georgia, 'Gowun Batang', 'Times New Roman', serif !important;
+      --font-sans: 'DM Sans', 'Noto Sans KR', -apple-system, sans-serif !important;
+    }
+    html[data-theme="wsj"] {
+      --ft-paper: #FFFFFF !important;
+      --ft-paper-light: #FFFFFF !important;
+      --ft-wheat: #F4F4F4 !important;
+      --ft-wheat-dark: #E6E6E6 !important;
+      --ft-ink: #111111 !important;
+      --ft-body: #222222 !important;
+      --ft-muted: #555555 !important;
+      --ft-rule: #D6D6D6 !important;
+      --ft-rule-dark: #111111 !important;
+      --ft-claret: #C00000 !important;
+      --ft-claret-soft: #F7EFEF !important;
+      --ft-oxford: #111111 !important;
+      --ft-oxford-soft: #F4F4F4 !important;
+      --ft-slate: #111111 !important;
+      --ft-gold: #555555 !important;
+      --font-display: 'Libre Baskerville', 'Noto Serif KR', Georgia, serif !important;
+      --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, serif !important;
+      --font-sans: 'Barlow Condensed', 'Gothic A1', sans-serif !important;
+    }
+    html[data-theme="wsj"] .edition-switcher { background-color: #111111 !important; border-bottom-color: #333333 !important; }
+    html[data-theme="wsj"] .edition-switcher-link.active { color: #FFFFFF !important; border-bottom-color: #C00000 !important; }
+    html[data-theme="wsj"] .top-bar { background-color: #F4F4F4 !important; color: #111111 !important; border-bottom: 1.5px solid #111111 !important; }
+    html[data-theme="wsj"] .pipeline-pill { background: #EAEAEA !important; color: #111111 !important; border: 1px solid #D6D6D6 !important; }
+    html[data-theme="wsj"] .section-nav,
+    html[data-theme="wsj"] .desk-nav,
+    html[data-theme="wsj"] .filter-bar,
+    html[data-theme="wsj"] .sticky-nav { background: rgba(255, 255, 255, 0.98) !important; border-color: #D6D6D6 !important; }
+    html[data-theme="wsj"] .article-card,
+    html[data-theme="wsj"] .brief-card,
+    html[data-theme="wsj"] .highlight-card,
+    html[data-theme="wsj"] .lead-card { background: #FFFFFF !important; border-top-color: #111111 !important; border-bottom-color: #D6D6D6 !important; border-right-color: #D6D6D6 !important; }
+    html[data-theme="wsj"] .editors-note,
+    html[data-theme="wsj"] .desk-brief,
+    html[data-theme="wsj"] .takeaway-box,
+    html[data-theme="wsj"] .key-point-box,
+    html[data-theme="wsj"] .summary-box,
+    html[data-theme="wsj"] .editor-comment { background: #F4F4F4 !important; border-color: #D6D6D6 !important; }
   </style>
 </head>
 <body>

@@ -171,7 +171,7 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet" />
   <style>
     :root,
     html[data-theme="ft"] {{
@@ -848,47 +848,53 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
       flex-wrap: wrap;
       gap: 8px;
     }}
-    html[data-theme="wsj"] {{
-      --ft-paper: #FCFBF7;
-      --ft-paper-light: #FCFBF7;
-      --ft-wheat: #F4F2EC;
-      --ft-wheat-dark: #E6E2D8;
-      --ft-ink: #1A1A1A;
-      --ft-body: #222222;
-      --ft-muted: #55524C;
-      --ft-rule: #D4D0C8;
-      --ft-rule-dark: #1A1A1A;
-      --ft-claret: #C00000;
-      --ft-claret-soft: #F7EFEF;
-      --ft-oxford: #1A1A1A;
-      --ft-oxford-soft: #F2F0EA;
-      --ft-slate: #1A1A1A;
-      --ft-gold: #55524C;
-      --font-display: 'Bodoni Moda', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
-      --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, serif;
-      --font-sans: 'Barlow Condensed', 'Noto Sans KR', sans-serif;
+    html[data-theme="ft"] {{
+      --font-display: 'Cormorant Garamond', 'Gowun Batang', Georgia, 'Times New Roman', serif;
+      --font-serif: Georgia, 'Gowun Batang', 'Times New Roman', serif;
+      --font-sans: 'DM Sans', 'Noto Sans KR', -apple-system, sans-serif;
     }}
 
-    html[data-theme="wsj"] body {{ line-height: 1.58; }}
-    html[data-theme="wsj"] .edition-switcher {{ background-color: #1A1A1A; border-bottom-color: #3A3834; }}
-    html[data-theme="wsj"] .edition-switcher-link.active {{ color: #FCFBF7; border-bottom-color: #C00000; background-color: rgba(192, 0, 0, 0.18); }}
-    html[data-theme="wsj"] .top-bar {{ background-color: #F4F2EC; color: #1A1A1A; border-bottom: 1.5px solid #1A1A1A; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }}
-    html[data-theme="wsj"] .pipeline-pill {{ background: #EAE6DC !important; color: #1A1A1A !important; border: 1px solid #D4D0C8; border-radius: 0 !important; }}
+    html[data-theme="wsj"] {{
+      --ft-paper: #FFFFFF;
+      --ft-paper-light: #FFFFFF;
+      --ft-wheat: #F4F4F4;
+      --ft-wheat-dark: #E6E6E6;
+      --ft-ink: #111111;
+      --ft-body: #222222;
+      --ft-muted: #555555;
+      --ft-rule: #D6D6D6;
+      --ft-rule-dark: #111111;
+      --ft-claret: #C00000;
+      --ft-claret-soft: #F7EFEF;
+      --ft-oxford: #111111;
+      --ft-oxford-soft: #F4F4F4;
+      --ft-slate: #111111;
+      --ft-gold: #555555;
+      --font-display: 'Libre Baskerville', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Barlow Condensed', 'Gothic A1', sans-serif;
+    }}
+
+    html[data-theme="wsj"] body {{ line-height: 1.56; }}
+    html[data-theme="wsj"] .edition-switcher {{ background-color: #111111; border-bottom-color: #333333; }}
+    html[data-theme="wsj"] .edition-switcher-link.active {{ color: #FFFFFF; border-bottom-color: #C00000; background-color: rgba(192, 0, 0, 0.18); }}
+    html[data-theme="wsj"] .top-bar {{ background-color: #F4F4F4; color: #111111; border-bottom: 1.5px solid #111111; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }}
+    html[data-theme="wsj"] .pipeline-pill {{ background: #EAEAEA !important; color: #111111 !important; border: 1px solid #D6D6D6; border-radius: 0 !important; }}
     html[data-theme="wsj"] .pipeline-pill strong {{ color: #C00000 !important; }}
-    html[data-theme="wsj"] .masthead {{ border-top: 2px solid #1A1A1A; border-bottom: 3px double #1A1A1A; padding-top: 16px; }}
-    html[data-theme="wsj"] .masthead-title {{ font-weight: 900; letter-spacing: 0.05em; }}
+    html[data-theme="wsj"] .masthead {{ border-top: 2px solid #111111; border-bottom: 3px double #111111; padding-top: 16px; }}
+    html[data-theme="wsj"] .masthead-title {{ font-weight: 700; letter-spacing: 0.04em; }}
     html[data-theme="wsj"] .desk-nav,
     html[data-theme="wsj"] .section-nav,
-    html[data-theme="wsj"] .sticky-nav {{ background: rgba(252, 251, 247, 0.97) !important; border-color: #D4D0C8; }}
+    html[data-theme="wsj"] .sticky-nav {{ background: rgba(255, 255, 255, 0.98) !important; border-color: #D6D6D6; }}
     html[data-theme="wsj"] .article-card,
     html[data-theme="wsj"] .highlight-card,
-    html[data-theme="wsj"] .lead-card {{ background: #FCFBF7 !important; border: none !important; border-top: 1.5px solid #1A1A1A !important; border-bottom: 1px solid #D4D0C8 !important; border-right: 1px solid #D4D0C8 !important; border-radius: 0 !important; }}
+    html[data-theme="wsj"] .lead-card {{ background: #FFFFFF !important; border: none !important; border-top: 1.5px solid #111111 !important; border-bottom: 1px solid #D6D6D6 !important; border-right: 1px solid #D6D6D6 !important; border-radius: 0 !important; }}
     html[data-theme="wsj"] .editors-note,
-    html[data-theme="wsj"] .desk-brief {{ background: #F4F2EC !important; border: 1px solid #D4D0C8 !important; border-top: 2px solid #C00000 !important; border-left: 1px solid #D4D0C8 !important; border-radius: 0 !important; }}
+    html[data-theme="wsj"] .desk-brief {{ background: #F4F4F4 !important; border: 1px solid #D6D6D6 !important; border-top: 2px solid #C00000 !important; border-left: 1px solid #D6D6D6 !important; border-radius: 0 !important; }}
     html[data-theme="wsj"] .takeaway-box,
-    html[data-theme="wsj"] .editor-comment {{ background: #F4F2EC !important; color: #1A1A1A !important; border-left: 2px solid #C00000 !important; border-radius: 0 !important; }}
+    html[data-theme="wsj"] .editor-comment {{ background: #F4F4F4 !important; color: #111111 !important; border-left: 2px solid #C00000 !important; border-radius: 0 !important; }}
     html[data-theme="wsj"] .tier-badge,
-    html[data-theme="wsj"] .authority-badge {{ background: transparent !important; color: #1A1A1A !important; border: 1px solid #1A1A1A !important; border-radius: 0 !important; }}
+    html[data-theme="wsj"] .authority-badge {{ background: transparent !important; color: #111111 !important; border: 1px solid #111111 !important; border-radius: 0 !important; }}
     html[data-theme="wsj"] .theme-label.active {{ color: #FF6B6B; }}
     html[data-theme="wsj"] .switch-track input:checked + .switch-thumb {{ background-color: #C00000; }}
 
