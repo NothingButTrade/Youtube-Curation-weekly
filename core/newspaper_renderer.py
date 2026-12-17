@@ -110,7 +110,7 @@ def render_weekly_newspaper_html(
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5,700;0,5..1200,87.5,900&display=swap" rel="stylesheet" />
   <style>
     :root,
     html[data-theme="ft"] {{
@@ -152,7 +152,7 @@ def render_weekly_newspaper_html(
       --ft-oxford-soft: #F4F4F4;
       --ft-slate: #111111;
       --ft-gold: #555555;
-      --font-display: 'Libre Baskerville', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-display: 'Playfair', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
       --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, serif;
       --font-sans: 'Barlow Condensed', 'Gothic A1', sans-serif;
     }}
@@ -163,7 +163,7 @@ def render_weekly_newspaper_html(
     html[data-theme="wsj"] .top-bar {{ background-color: #F4F4F4; color: #111111; border-bottom: 1.5px solid #111111; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }}
     html[data-theme="wsj"] .badge-live {{ background-color: #C00000; color: #FFFFFF; border-radius: 0; }}
     html[data-theme="wsj"] .masthead {{ border-top: 2px solid #111111; border-bottom: 3px double #111111; padding-top: 16px; }}
-    html[data-theme="wsj"] .masthead-title {{ font-weight: 700; letter-spacing: 0.04em; }}
+    html[data-theme="wsj"] .masthead-title {{ font-family: 'Playfair', 'Noto Serif KR', Georgia, serif; font-variation-settings: 'wdth' 87.5, 'opsz' 72; font-weight: 900; letter-spacing: 0.05em; transform: scaleY(1.08); display: inline-block; }}
     html[data-theme="wsj"] .section-nav,
     html[data-theme="wsj"] .filter-bar,
     html[data-theme="wsj"] .sticky-nav {{ background: rgba(255, 255, 255, 0.98) !important; border-color: #D6D6D6; }}

@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5,700;0,5..1200,87.5,900&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet" />
@@ -1046,6 +1047,24 @@
     html[data-theme="wsj"] .key-point-box,
     html[data-theme="wsj"] .summary-box,
     html[data-theme="wsj"] .editor-comment { background: #F4F4F4 !important; border-color: #D6D6D6 !important; }
+
+    html[data-theme="wsj"] {
+      --font-display: 'Playfair', 'Noto Serif KR', Georgia, serif !important;
+    }
+    html[data-theme="wsj"] .masthead-title {
+      font-family: 'Playfair', 'Noto Serif KR', Georgia, serif !important;
+      font-variation-settings: 'wdth' 87.5, 'opsz' 72 !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.05em !important;
+      transform: scaleY(1.08);
+      display: inline-block;
+    }
+    html[data-theme="wsj"] h1,
+    html[data-theme="wsj"] h2,
+    html[data-theme="wsj"] h3 {
+      font-variation-settings: 'wdth' 87.5, 'opsz' 48;
+      letter-spacing: -0.025em;
+    }
   </style>
 </head>
 <body>
