@@ -157,9 +157,20 @@ def render_weekly_newspaper_html(
 
     html[data-theme="wsj"] .edition-switcher {{ background-color: #111111; border-bottom-color: #333333; }}
     html[data-theme="wsj"] .edition-switcher-link.active {{ color: #FFFFFF; border-bottom-color: #0274B6; background-color: rgba(2, 116, 182, 0.22); }}
-    html[data-theme="wsj"] .top-bar {{ background-color: #F4F4F4; color: #333333; border-bottom: 2px solid #111111; }}
+    html[data-theme="wsj"] .top-bar {{ background-color: #F4F4F4; color: #222222; border-bottom: 2px solid #111111; }}
+    html[data-theme="wsj"] .badge-live {{ background-color: #111111; color: #FFFFFF; }}
     html[data-theme="wsj"] .masthead {{ border-top: 2px solid #111111; padding-top: 18px; }}
     html[data-theme="wsj"] .masthead-title {{ font-weight: 700; letter-spacing: 0.04em; }}
+    html[data-theme="wsj"] .section-nav,
+    html[data-theme="wsj"] .filter-bar,
+    html[data-theme="wsj"] .sticky-nav {{ background: rgba(255, 255, 255, 0.97) !important; border-color: #D9D9D9; }}
+    html[data-theme="wsj"] .article-card,
+    html[data-theme="wsj"] .brief-card,
+    html[data-theme="wsj"] .lead-card {{ background: #FFFFFF !important; border-color: #D9D9D9; border-top: 2px solid #111111; }}
+    html[data-theme="wsj"] .article-card:hover {{ background: #FAFAFA !important; border-color: #999999; }}
+    html[data-theme="wsj"] .takeaway-box,
+    html[data-theme="wsj"] .key-point-box,
+    html[data-theme="wsj"] .summary-box {{ background: #F4F7FA !important; border-left-color: #0274B6; }}
 
     .theme-switch {{
       display: inline-flex;
@@ -1486,15 +1497,23 @@ def render_weekly_newspaper_html(
       var toggle = document.getElementById('theme-toggle');
       var labelFt = document.getElementById('label-ft');
       var labelWsj = document.getElementById('label-wsj');
+      function syncLinks(mode) {{
+        document.querySelectorAll('.edition-switcher-link').forEach(function (a) {{
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?theme=' + mode);
+        }});
+      }}
       function applyTheme(t) {{
         var mode = t === 'wsj' ? 'wsj' : 'ft';
         htmlEl.setAttribute('data-theme', mode);
         if (toggle) toggle.checked = (mode === 'wsj');
         if (labelFt) labelFt.classList.toggle('active', mode === 'ft');
         if (labelWsj) labelWsj.classList.toggle('active', mode === 'wsj');
+        syncLinks(mode);
         try {{ localStorage.setItem('yc_theme', mode); }} catch (e) {{}}
       }}
-      applyTheme(htmlEl.getAttribute('data-theme') || 'ft');
+      var urlTheme = new URLSearchParams(window.location.search).get('theme');
+      applyTheme(urlTheme || htmlEl.getAttribute('data-theme') || 'ft');
       if (toggle) toggle.addEventListener('change', function () {{ applyTheme(toggle.checked ? 'wsj' : 'ft'); }});
       if (labelFt) labelFt.addEventListener('click', function () {{ applyTheme('ft'); }});
       if (labelWsj) labelWsj.addEventListener('click', function () {{ applyTheme('wsj'); }});

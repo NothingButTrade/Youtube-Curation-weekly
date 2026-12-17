@@ -934,6 +934,17 @@
     .switch-thumb::before { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background-color: #FFF1E5; border-radius: 50%; transition: transform 0.2s ease; }
     .switch-track input:checked + .switch-thumb { background-color: #0274B6; }
     .switch-track input:checked + .switch-thumb::before { transform: translateX(16px); background-color: #FFFFFF; }
+    html[data-theme="wsj"] .badge-live { background-color: #111111; color: #FFFFFF; }
+    html[data-theme="wsj"] .section-nav,
+    html[data-theme="wsj"] .filter-bar,
+    html[data-theme="wsj"] .sticky-nav { background: rgba(255, 255, 255, 0.97) !important; border-color: #D9D9D9; }
+    html[data-theme="wsj"] .article-card,
+    html[data-theme="wsj"] .brief-card,
+    html[data-theme="wsj"] .lead-card { background: #FFFFFF !important; border-color: #D9D9D9; border-top: 2px solid #111111; }
+    html[data-theme="wsj"] .article-card:hover { background: #FAFAFA !important; border-color: #999999; }
+    html[data-theme="wsj"] .takeaway-box,
+    html[data-theme="wsj"] .key-point-box,
+    html[data-theme="wsj"] .summary-box { background: #F4F7FA !important; border-left-color: #0274B6; }
   </style>
 </head>
 <body>
@@ -1379,15 +1390,23 @@
       var toggle = document.getElementById('theme-toggle');
       var labelFt = document.getElementById('label-ft');
       var labelWsj = document.getElementById('label-wsj');
+      function syncLinks(mode) {
+        document.querySelectorAll('.edition-switcher-link').forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?theme=' + mode);
+        });
+      }
       function applyTheme(t) {
         var mode = t === 'wsj' ? 'wsj' : 'ft';
         htmlEl.setAttribute('data-theme', mode);
         if (toggle) toggle.checked = (mode === 'wsj');
         if (labelFt) labelFt.classList.toggle('active', mode === 'ft');
         if (labelWsj) labelWsj.classList.toggle('active', mode === 'wsj');
+        syncLinks(mode);
         try { localStorage.setItem('yc_theme', mode); } catch (e) {}
       }
-      applyTheme(htmlEl.getAttribute('data-theme') || 'ft');
+      var urlTheme = new URLSearchParams(window.location.search).get('theme');
+      applyTheme(urlTheme || htmlEl.getAttribute('data-theme') || 'ft');
       if (toggle) toggle.addEventListener('change', function () { applyTheme(toggle.checked ? 'wsj' : 'ft'); });
       if (labelFt) labelFt.addEventListener('click', function () { applyTheme('ft'); });
       if (labelWsj) labelWsj.addEventListener('click', function () { applyTheme('wsj'); });
