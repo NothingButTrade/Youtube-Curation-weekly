@@ -125,6 +125,13 @@
       flex-wrap: wrap;
     }
 
+    .edition-switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
     .edition-switcher-brand {
       color: #CCC1B7;
       font-weight: 700;
@@ -384,24 +391,76 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    .font-scale-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #CCC1B7;
+      padding: 2px;
+      border-radius: 999px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      user-select: none;
+    }
+    html[data-theme="wsj"] .font-scale-ctrl,
+    html[data-theme="wsj"] .fs-btn { border-radius: 0; border-color: #D6D6D6; }
+    .fs-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #1A1A1A;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      width: 22px;
+      height: 20px;
+      line-height: 1;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fs-btn:hover:not(:disabled) { background: #990F3D; color: #FFFFFF; }
+    html[data-theme="wsj"] .fs-btn:hover:not(:disabled) { background: #111111; color: #FFFFFF; }
+    .fs-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .fs-val {
+      min-width: 36px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #33302E;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    @media print { .font-scale-ctrl { display: none !important; } }
   </style>
 </head>
 <body>
   <nav class="edition-switcher" aria-label="에디션 전환">
     <div class="edition-switcher-inner">
-      <span class="edition-switcher-brand">YouTube Curation Portal</span>
+      <div class="edition-switcher-left">
+        <div class="theme-switch" role="group" aria-label="디자인 테마 전환 (FT / WSJ)">
+          <span class="theme-label active" id="label-ft">FT</span>
+          <label class="switch-track" title="Financial Times ↔ Wall Street Journal 디자인 전환">
+            <input type="checkbox" id="theme-toggle" />
+            <span class="switch-thumb"></span>
+          </label>
+          <span class="theme-label" id="label-wsj">WSJ</span>
+        </div>
+        <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
+          <span class="fs-val" id="fs-val" title="클릭하여 100% 기본 크기로 복원">100%</span>
+          <button type="button" class="fs-btn" id="fs-inc" title="글자 크게" aria-label="글자 크게">+</button>
+        </div>
+        <span class="edition-switcher-brand">YouTube Curation Portal</span>
+      </div>
       <div class="edition-switcher-nav">
         <a class="edition-switcher-link active" href="index.html" aria-current="page">허브 홈</a>
         <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
         <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">에이전트 편집국 큐레이션</a>
-      </div>
-      <div class="theme-switch" role="group" aria-label="디자인 테마 전환 (FT / WSJ)">
-        <span class="theme-label active" id="label-ft">FT</span>
-        <label class="switch-track" title="Financial Times ↔ Wall Street Journal 디자인 전환">
-          <input type="checkbox" id="theme-toggle" />
-          <span class="switch-thumb"></span>
-        </label>
-        <span class="theme-label" id="label-wsj">WSJ</span>
       </div>
     </div>
   </nav>
@@ -409,7 +468,7 @@
   <div class="top-bar">
     <div class="top-bar-inner">
       <span>WEEKLY YOUTUBE RESEARCH PORTAL · ISO 2026-W51</span>
-      <span>매주 토요일 자동 발행 (GitHub Actions) · 허브 갱신: 2026.12.19 11:04 KST</span>
+      <span>매주 토요일 자동 발행 (GitHub Actions) · 허브 갱신: 2026.12.19 16:30 KST</span>
     </div>
   </div>
 
@@ -509,6 +568,28 @@
       if (toggle) toggle.addEventListener('change', function () { applyTheme(toggle.checked ? 'wsj' : 'ft'); });
       if (labelFt) labelFt.addEventListener('click', function () { applyTheme('ft'); });
       if (labelWsj) labelWsj.addEventListener('click', function () { applyTheme('wsj'); });
+
+      var fsDec = document.getElementById('fs-dec');
+      var fsInc = document.getElementById('fs-inc');
+      var fsVal = document.getElementById('fs-val');
+      var fsTarget = document.querySelector('.shell');
+      var FS_MIN = 80, FS_MAX = 150, FS_STEP = 10, currentFs = 100;
+      try {
+        var savedFs = parseInt(localStorage.getItem('yc_font_scale') || '100', 10);
+        if (!isNaN(savedFs) && savedFs >= FS_MIN && savedFs <= FS_MAX) currentFs = savedFs;
+      } catch (e) {}
+      function applyFontScale(pct) {
+        currentFs = Math.max(FS_MIN, Math.min(FS_MAX, Math.round(pct / FS_STEP) * FS_STEP));
+        if (fsTarget) fsTarget.style.zoom = (currentFs === 100) ? '' : (currentFs / 100).toFixed(2);
+        if (fsVal) fsVal.textContent = currentFs + '%';
+        if (fsDec) fsDec.disabled = (currentFs <= FS_MIN);
+        if (fsInc) fsInc.disabled = (currentFs >= FS_MAX);
+        try { localStorage.setItem('yc_font_scale', String(currentFs)); } catch (e) {}
+      }
+      applyFontScale(currentFs);
+      if (fsDec) fsDec.addEventListener('click', function () { applyFontScale(currentFs - FS_STEP); });
+      if (fsInc) fsInc.addEventListener('click', function () { applyFontScale(currentFs + FS_STEP); });
+      if (fsVal) fsVal.addEventListener('click', function () { applyFontScale(100); });
     })();
   </script>
 </body>
