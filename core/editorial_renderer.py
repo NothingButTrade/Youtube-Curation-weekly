@@ -244,6 +244,14 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
       flex-wrap: wrap;
     }}
 
+    .edition-switcher-right {{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }}
+
     .edition-switcher-nav {{
       display: flex;
       align-items: stretch;
@@ -977,6 +985,19 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
   <nav class="edition-switcher" aria-label="에디션 전환">
     <div class="edition-switcher-inner">
       <div class="edition-switcher-left">
+        <span class="edition-switcher-brand">YouTube Curation Portal</span>
+      </div>
+      <div class="edition-switcher-right">
+        <div class="edition-switcher-nav">
+          <a class="edition-switcher-link" href="index.html">허브 홈</a>
+          <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
+          <a class="edition-switcher-link active" href="weekly_youtube_curation_agent.html" aria-current="page">에이전트 편집국 큐레이션</a>
+        </div>
+        <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
+          <span class="fs-val" id="fs-val" title="클릭하여 100% 기본 크기로 복원">100%</span>
+          <button type="button" class="fs-btn" id="fs-inc" title="글자 크게" aria-label="글자 크게">+</button>
+        </div>
         <div class="theme-switch" role="group" aria-label="디자인 테마 전환 (FT / WSJ)">
           <span class="theme-label active" id="label-ft">FT</span>
           <label class="switch-track" title="Financial Times ↔ Wall Street Journal 디자인 전환">
@@ -985,17 +1006,6 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
           </label>
           <span class="theme-label" id="label-wsj">WSJ</span>
         </div>
-        <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
-          <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
-          <span class="fs-val" id="fs-val" title="클릭하여 100% 기본 크기로 복원">100%</span>
-          <button type="button" class="fs-btn" id="fs-inc" title="글자 크게" aria-label="글자 크게">+</button>
-        </div>
-        <span class="edition-switcher-brand">YouTube Curation Portal</span>
-      </div>
-      <div class="edition-switcher-nav">
-        <a class="edition-switcher-link" href="index.html">허브 홈</a>
-        <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
-        <a class="edition-switcher-link active" href="weekly_youtube_curation_agent.html" aria-current="page">에이전트 편집국 큐레이션</a>
       </div>
     </div>
   </nav>
