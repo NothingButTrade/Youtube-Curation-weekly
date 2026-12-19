@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="ft">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE WEEKLY EDITORIAL BRIEFING — 주간 멀티 에이전트 유튜브 신문</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yc_theme');
+        if (saved === 'wsj' || saved === 'ft') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5,700;0,5..1200,87.5,900&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    html[data-theme="ft"] {
+      --ft-paper: #FFF1E5;
+      --ft-paper-light: #FFF8F2;
+      --ft-wheat: #F2DFCE;
+      --ft-wheat-dark: #E6D0BC;
+      --ft-ink: #1A1816;
+      --ft-body: #33302E;
+      --ft-muted: #66605C;
+      --ft-rule: #CCC1B7;
+      --ft-rule-dark: #33302E;
+      --ft-claret: #990F3D;
+      --ft-claret-soft: #F7DFE6;
+      --ft-oxford: #0D7680;
+      --ft-oxford-soft: #DCEEEF;
+      --ft-slate: #262A33;
+      --ft-gold: #8A6518;
+      --ft-cobalt: #2E5A88;
+
+      --font-display: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
+      --font-serif: 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--ft-paper);
+      color: var(--ft-body);
+      font-family: var(--font-serif);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Edition Switcher Bar (shared across Hub & Editions) */
+    .edition-switcher {
+      background-color: #1A1D24;
+      border-bottom: 1px solid #3A3F4B;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 0 20px;
+    }
+
+    .edition-switcher-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .edition-switcher-brand {
+      color: #CCC1B7;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11px;
+      padding: 9px 0;
+    }
+
+    .edition-switcher-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .edition-switcher-link {
+      color: #D8CFC7;
+      text-decoration: none;
+      padding: 9px 14px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .edition-switcher-link:hover {
+      color: #FFF1E5;
+      background-color: rgba(255, 241, 229, 0.08);
+    }
+
+    .edition-switcher-link.active {
+      color: #FFF1E5;
+      font-weight: 700;
+      border-bottom-color: var(--ft-claret);
+      background-color: rgba(153, 15, 61, 0.22);
+    }
+
+    @media print {
+      .edition-switcher, .top-bar {
+        display: none !important;
+      }
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      background: var(--ft-slate);
+      color: #F2DFCE;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 8px 20px;
+      border-bottom: 2px solid var(--ft-claret);
+    }
+    .top-bar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pipeline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 241, 229, 0.12);
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .pipeline-pill strong { color: #FFF8F2; }
+
+    /* Masthead */
+    .masthead {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 26px 20px 18px;
+      text-align: center;
+      border-bottom: 4px double var(--ft-rule-dark);
+    }
+    .masthead-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ft-claret);
+      margin-bottom: 6px;
+    }
+    .masthead-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.2vw, 52px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--ft-ink);
+      line-height: 1.1;
+    }
+    .masthead-sub {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ft-muted);
+      margin-top: 8px;
+    }
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+    }
+    .edition-banner {
+      margin-top: 14px;
+      padding: 12px 18px;
+      background: var(--ft-wheat);
+      border-top: 1px solid var(--ft-rule-dark);
+      border-bottom: 1px solid var(--ft-rule-dark);
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 2.2vw, 25px);
+      font-weight: 900;
+      color: var(--ft-ink);
+    }
+
+    /* Sticky Section Nav + Filter Toolbar */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 241, 229, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--ft-rule);
+    }
+    .nav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-tab {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { border-color: var(--ft-ink); }
+    .nav-tab.active {
+      background: var(--ft-slate);
+      color: #FFF8F2;
+      border-color: var(--ft-slate);
+    }
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input, .sort-select {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 6px 10px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-ink);
+    }
+    .search-input { width: 220px; }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    /* Editor's Note Box */
+    .editorial-box {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-left: 5px solid var(--ft-claret);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .editorial-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .editorial-label {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ft-claret);
+    }
+    .editorial-text {
+      font-size: 15.5px;
+      color: var(--ft-ink);
+      line-height: 1.78;
+      margin-bottom: 12px;
+    }
+    .coordination-note {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-muted);
+      background: var(--ft-wheat);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+    }
+    .theme-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid var(--ft-rule-dark);
+      background: transparent;
+      color: var(--ft-ink);
+      cursor: pointer;
+    }
+    .theme-pill.active, .theme-pill:hover {
+      background: var(--ft-claret);
+      border-color: var(--ft-claret);
+      color: #FFF8F2;
+    }
+
+    /* Front Page Layout */
+    .front-page {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      padding-bottom: 30px;
+      margin-bottom: 34px;
+      border-bottom: 3px double var(--ft-rule-dark);
+    }
+    @media (max-width: 980px) {
+      .front-page { grid-template-columns: 1fr; }
+    }
+
+    .lead-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .badge-pill {
+      padding: 3px 8px;
+      color: #FFF8F2;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #1A1816;
+      border: 1px solid var(--ft-rule);
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .thumb-wrap:hover img { transform: scale(1.03); }
+    .duration-tag {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(26, 24, 22, 0.88);
+      color: #FFF8F2;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+    }
+    .lead-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--ft-ink);
+    }
+    .lead-headline:hover { color: var(--ft-claret); }
+    .subheadline {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ft-muted);
+      line-height: 1.5;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ft-wheat-dark);
+    }
+    .score-chip {
+      background: var(--ft-wheat);
+      color: var(--ft-ink);
+      font-weight: 700;
+      padding: 2px 7px;
+      border: 1px solid var(--ft-rule);
+    }
+    .summary-text {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--ft-body);
+    }
+    .takeaway-box {
+      background: var(--ft-wheat);
+      border-left: 3px solid var(--ft-oxford);
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ft-ink);
+    }
+    .editor-callout {
+      background: var(--ft-claret-soft);
+      border-left: 3px solid var(--ft-claret);
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: #4A0D22;
+    }
+    .agent-reason {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      padding-top: 6px;
+      border-top: 1px dashed var(--ft-rule);
+    }
+
+    /* Timestamp Topics */
+    .topics-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .topics-list li {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .ts-link {
+      flex-shrink: 0;
+      font-family: 'Consolas', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ft-oxford);
+      background: var(--ft-oxford-soft);
+      padding: 1px 6px;
+      border: 1px solid rgba(13, 118, 128, 0.25);
+    }
+    .ts-link:hover {
+      background: var(--ft-oxford);
+      color: #FFF8F2;
+    }
+
+    /* Front Page Highlights Column */
+    .highlights-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .highlights-header {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ft-ink);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--ft-ink);
+    }
+    .highlight-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .highlight-top {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 560px) {
+      .highlight-top { grid-template-columns: 1fr; }
+    }
+    .highlight-headline {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ft-ink);
+    }
+    .highlight-headline:hover { color: var(--ft-claret); }
+
+    /* Newspaper Sections */
+    .section-block {
+      margin-bottom: 42px;
+    }
+    .section-header {
+      border-top: 4px solid var(--ft-claret);
+      border-bottom: 1px solid var(--ft-rule-dark);
+      padding: 12px 0 10px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ft-ink);
+    }
+    .section-title-en {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ft-muted);
+    }
+    .section-funnel {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+    }
+    .desk-brief-box {
+      background: var(--ft-wheat);
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ft-ink);
+      border-left: 4px solid var(--ft-slate);
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .articles-grid { grid-template-columns: 1fr; }
+    }
+    .article-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .article-headline {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ft-ink);
+    }
+    .article-headline:hover { color: var(--ft-claret); }
+    .keywords-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .kw-tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 2px 8px;
+      background: var(--ft-wheat);
+      color: var(--ft-body);
+      border: 1px solid var(--ft-wheat-dark);
+    }
+    .reassigned-tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      background: #EFE3C8;
+      color: #6B4D0F;
+      border: 1px solid #D4B97B;
+    }
+
+    /* Editorial Board Report */
+    .board-section {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-top: 4px solid var(--ft-slate);
+      padding: 22px 24px;
+      margin-top: 24px;
+    }
+    .board-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      margin: 14px 0 22px;
+    }
+    .board-table th, .board-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--ft-rule);
+      text-align: left;
+    }
+    .board-table th {
+      background: var(--ft-wheat);
+      font-weight: 700;
+      color: var(--ft-ink);
+    }
+    .dropped-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .dropped-item {
+      padding: 10px 12px;
+      background: var(--ft-paper);
+      border: 1px solid var(--ft-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .drop-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: var(--ft-wheat-dark);
+      color: var(--ft-ink);
+      text-transform: uppercase;
+    }
+
+    .empty-state {
+      padding: 32px;
+      text-align: center;
+      font-family: var(--font-sans);
+      color: var(--ft-muted);
+      background: var(--ft-paper-light);
+      border: 1px dashed var(--ft-rule);
+    }
+
+    footer {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+      border-top: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    html[data-theme="ft"] {
+      --font-display: 'Cormorant Garamond', 'Gowun Batang', Georgia, 'Times New Roman', serif;
+      --font-serif: Georgia, 'Gowun Batang', 'Times New Roman', serif;
+      --font-sans: 'DM Sans', 'Noto Sans KR', -apple-system, sans-serif;
+    }
+
+    html[data-theme="wsj"] {
+      --ft-paper: #FFFFFF;
+      --ft-paper-light: #FFFFFF;
+      --ft-wheat: #F4F4F4;
+      --ft-wheat-dark: #E6E6E6;
+      --ft-ink: #111111;
+      --ft-body: #222222;
+      --ft-muted: #555555;
+      --ft-rule: #D6D6D6;
+      --ft-rule-dark: #111111;
+      --ft-claret: #C00000;
+      --ft-claret-soft: #F7EFEF;
+      --ft-oxford: #111111;
+      --ft-oxford-soft: #F4F4F4;
+      --ft-slate: #111111;
+      --ft-gold: #555555;
+      --font-display: 'Playfair', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Barlow Condensed', 'Gothic A1', sans-serif;
+    }
+
+    html[data-theme="wsj"] body { line-height: 1.56; }
+    html[data-theme="wsj"] .edition-switcher { background-color: #111111; border-bottom-color: #333333; }
+    html[data-theme="wsj"] .edition-switcher-link.active { color: #FFFFFF; border-bottom-color: #C00000; background-color: rgba(192, 0, 0, 0.18); }
+    html[data-theme="wsj"] .top-bar { background-color: #F4F4F4; color: #111111; border-bottom: 1.5px solid #111111; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    html[data-theme="wsj"] .pipeline-pill { background: #EAEAEA !important; color: #111111 !important; border: 1px solid #D6D6D6; border-radius: 0 !important; }
+    html[data-theme="wsj"] .pipeline-pill strong { color: #C00000 !important; }
+    html[data-theme="wsj"] .masthead { border-top: 2px solid #111111; border-bottom: 3px double #111111; padding-top: 16px; }
+    html[data-theme="wsj"] .masthead-title { font-family: 'Playfair', 'Noto Serif KR', Georgia, serif; font-variation-settings: 'wdth' 87.5, 'opsz' 72; font-weight: 900; letter-spacing: 0.05em; transform: scaleY(1.08); display: inline-block; }
+    html[data-theme="wsj"] .desk-nav,
+    html[data-theme="wsj"] .section-nav,
+    html[data-theme="wsj"] .sticky-nav { background: rgba(255, 255, 255, 0.98) !important; border-color: #D6D6D6; }
+    html[data-theme="wsj"] .article-card,
+    html[data-theme="wsj"] .highlight-card,
+    html[data-theme="wsj"] .lead-card { background: #FFFFFF !important; border: none !important; border-top: 1.5px solid #111111 !important; border-bottom: 1px solid #D6D6D6 !important; border-right: 1px solid #D6D6D6 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .editors-note,
+    html[data-theme="wsj"] .desk-brief { background: #F4F4F4 !important; border: 1px solid #D6D6D6 !important; border-top: 2px solid #C00000 !important; border-left: 1px solid #D6D6D6 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .takeaway-box,
+    html[data-theme="wsj"] .editor-comment { background: #F4F4F4 !important; color: #111111 !important; border-left: 2px solid #C00000 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .tier-badge,
+    html[data-theme="wsj"] .authority-badge { background: transparent !important; color: #111111 !important; border: 1px solid #111111 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .theme-label.active { color: #FF6B6B; }
+    html[data-theme="wsj"] .switch-track input:checked + .switch-thumb { background-color: #C00000; }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      user-select: none;
+    }
+    .theme-label { font-weight: 700; letter-spacing: 0.5px; color: #9EA3AE; cursor: pointer; transition: color 0.2s ease; }
+    .theme-label.active { color: #FFF1E5; }
+    html[data-theme="wsj"] .theme-label.active { color: #66C2FF; }
+    .switch-track { position: relative; display: inline-block; width: 34px; height: 18px; cursor: pointer; }
+    .switch-track input { opacity: 0; width: 0; height: 0; }
+    .switch-thumb { position: absolute; inset: 0; background-color: #990F3D; border-radius: 999px; transition: background-color 0.2s ease; }
+    .switch-thumb::before { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background-color: #FFF1E5; border-radius: 50%; transition: transform 0.2s ease; }
+    .switch-track input:checked + .switch-thumb { background-color: #0274B6; }
+    .switch-track input:checked + .switch-thumb::before { transform: translateX(16px); background-color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <nav class="edition-switcher" aria-label="에디션 전환">
+    <div class="edition-switcher-inner">
+      <span class="edition-switcher-brand">YouTube Curation Portal</span>
+      <div class="edition-switcher-nav">
+        <a class="edition-switcher-link" href="index.html">허브 홈</a>
+        <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
+        <a class="edition-switcher-link active" href="weekly_youtube_curation_agent.html" aria-current="page">에이전트 편집국 큐레이션</a>
+      </div>
+      <div class="theme-switch" role="group" aria-label="디자인 테마 전환 (FT / WSJ)">
+        <span class="theme-label active" id="label-ft">FT</span>
+        <label class="switch-track" title="Financial Times ↔ Wall Street Journal 디자인 전환">
+          <input type="checkbox" id="theme-toggle" />
+          <span class="switch-thumb"></span>
+        </label>
+        <span class="theme-label" id="label-wsj">WSJ</span>
+      </div>
+    </div>
+  </nav>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div>MULTI-AGENT NEWSROOM EDITION · ISSUE #51 · 2026년 12월 12일 — 2026년 12월 19일</div>
+      <div class="pipeline-pill">
+        <span>후보 탐색 <strong>59</strong></span>
+        <span>→</span>
+        <span>4개 데스크 선별 <strong>20</strong></span>
+        <span>→</span>
+        <span>편집장 최종 채택 <strong>16</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-kicker">AI MULTI-AGENT CURATED WEEKLY NEWSPAPER</div>
+    <h1 class="masthead-title" id="pub-title"></h1>
+    <p class="masthead-sub" id="pub-sub"></p>
+    <div class="edition-banner" id="edition-headline"></div>
+    <div class="masthead-meta">
+      <span>수집 기간: 2026년 12월 12일 — 2026년 12월 19일 (최근 7일)</span>
+      <span>편집국 구성: 금융·주식시장 / AI 기술 / 하이퍼스케일러 / 지정학 + 편집장 에이전트</span>
+      <span>생성 시각: 2026.12.19 11:02 KST</span>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-inner">
+      <div class="nav-tabs" id="nav-tabs"></div>
+      <div class="nav-controls">
+        <input id="search-input" class="search-input" type="search" placeholder="기사·채널·키워드 검색..." />
+        <select id="sort-select" class="sort-select">
+          <option value="rank">편집장 순위순</option>
+          <option value="editor_score">편집장 평점순</option>
+          <option value="views">조회수순</option>
+          <option value="newest">최신순</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="app-root"></main>
+
+  <footer>
+    <span>THE WEEKLY EDITORIAL BRIEFING — Multi-Agent Newsroom System</span>
+    <span>4 Section Reporter Agents + 1 Editor-in-Chief Agent · Generated 2026.12.19 11:02 KST</span>
+  </footer>
+
+  <script id="edition-data" type="application/json">{"publication_title": "THE WEEKLY EDITORIAL BRIEFING", "publication_subtitle": "권위 있는 글로벌 연사·기관의 1차 발언만 엄선한 AI 멀티 에이전트 주간 신문", "issue_number": 51, "date_range": "2026년 12월 12일 — 2026년 12월 19일", "generated_at": "2026.12.19 11:02 KST", "days": 7, "edition_headline": "AI와 지정학의 대전환: 글로벌 자본시장이 직면한 구조적 분수령", "editors_note": "이번 주는 4개 섹션 전반에 걸쳐 AI 기술의 비약적 발전과 이에 따른 인프라 투자, 그리고 지정학적 리스크가 어떻게 거대한 거시경제의 흐름으로 수렴하는지 명확히 드러났습니다. 금융시장에서는 AI 밸류에이션 리스크와 재정 적자 우려 속에서도 생산성 향상에 대한 강세장 기대가 공존하고 있으며, 빅테크와 하이퍼스케일러들은 데이터센터와 전력 인프라 확충을 위해 사모신용 등 새로운 자본 조달 모델을 적극 모색하고 있습니다. 동시에 미·중 패권 경쟁과 G-제로 질서 속에서 글로벌 공급망과 칩 디자인의 판도가 재편되는 만큼, 독자 여러분께서는 단순한 단기 변동성을 넘어 구조적인 패러다임 변화를 직시해야 합니다.", "cross_section_themes": ["AI 인프라 및 자본적 지출", "지정학적 공급망 재편", "거시경제 및 인플레이션 압력", "차세대 모델 아키텍처"], "coordination_summary": "모든 섹션 후보 중 비권위·2차 가공 채널을 철저히 배제하고, 골드만삭스, 앤스로픽, 엔비디아, CSIS 등 1티어 기관 및 최고 권위자의 1차 발언 영상만 엄선하여 최종 승인했습니다.", "stats": {"total_discovered": 59, "total_submitted": 20, "total_approved": 16, "total_dropped": 4}, "lead_article": {"video_id": "drOg1MMECHI", "section_id": "ai_tech", "section_name": "AI 기술", "section_name_en": "AI TECHNOLOGY", "accent_color": "#0D7680", "submitted_section_name": "AI 기술", "reassigned_from": null, "agent_name": "AI 기술 데스크 에이전트", "channel_name": "60 Minutes", "original_title": "Extended Interview: Anthropic CEO Dario Amodei", "url": "https://www.youtube.com/watch?v=drOg1MMECHI", "thumbnail": "https://i.ytimg.com/vi/drOg1MMECHI/hqdefault.jpg", "published_iso": "2026-12-14T09:35:49+09:00", "published_date": "2026.12.14", "published_short": "12월 14일", "duration_seconds": 4861, "duration_label": "1:21:01", "view_count": 2175132, "view_label": "217.5만회", "like_count": 21148, "discovery_source": "speaker_search", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Dario Amodei", "speaker_or_institution": "Dario Amodei (Anthropic)", "authority_tier": "S", "placement": "lead", "section_rank": 1, "impact_score": 98, "editor_score": 98, "selection_reason": "앤스로픽 최고경영자가 직접 출연해 AI 리스크와 구조적 가드레일을 심층적으로 논의한 확장 인터뷰 영상이다.", "editor_note": "앤스로픽 CEO가 직접 경고하는 AI의 폭발적 발전과 안전성 확보를 위한 가드레일의 중요성을 강조합니다.", "headline": "인공지능의 질주와 규제: 앤스로픽 CEO 다리오 아모데이 인터뷰", "subheadline": "급속도로 발전하는 AI 기술의 명암과 안전성 확보를 위한 글로벌 규제의 필요성을 조명한다.", "executive_summary": "앤스로픽의 CEO 다리오 아모데이가 60 Minutes 인터뷰에서 AI 기술의 경이로운 발전 속도와 그에 따른 치명적인 위험성을 경고했다. 그는 기술의 급격한 확장이 가져올 사회적 혼란을 막기 위해 인간 중심의 통제와 합리적인 글로벌 규제가 필수적임을 강조하며, AI 산업의 책임 있는 성장을 촉구했다.", "key_takeaway": "AI 기술의 비약적 발전에는 엄청난 잠재력과 함께 파괴적인 위험이 공존하므로, 선제적이고 체계적인 규제와 인간 중심의 통제가 필수적이다.", "key_topics": [{"timestamp": "05:00", "seconds": 300, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=300s", "topic": "어린 시절의 배경과 과학에 대한 초기 관심사"}, {"timestamp": "15:00", "seconds": 900, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=900s", "topic": "물리학 전공에서 AI 연구로 진화한 과정과 동기"}, {"timestamp": "42:00", "seconds": 2520, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=2520s", "topic": "AI 모델의 스케일링 법칙과 안전성 관리의 중요성"}, {"timestamp": "56:00", "seconds": 3360, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=3360s", "topic": "미·중 기술 경쟁과 글로벌 AI 거버넌스의 한계와 과제"}], "keywords": ["앤스로픽", "다리오아모데이", "AI안전성", "스케일링법칙"], "cross_themes": ["AI 안전성", "스케일링 법칙"]}, "front_highlights": [{"video_id": "Fs9VVTVB6cc", "section_id": "finance_markets", "section_name": "금융·주식시장", "section_name_en": "FINANCE & MARKETS", "accent_color": "#990F3D", "submitted_section_name": "금융·주식시장", "reassigned_from": null, "agent_name": "금융·주식시장 데스크 에이전트", "channel_name": "Goldman Sachs", "original_title": "Sizing Downside Risks to AI Earnings Boom in 2027", "url": "https://www.youtube.com/watch?v=Fs9VVTVB6cc", "thumbnail": "https://i.ytimg.com/vi/Fs9VVTVB6cc/hqdefault.jpg", "published_iso": "2026-12-17T19:30:36+09:00", "published_date": "2026.12.17", "published_short": "12월 17일", "duration_seconds": 1198, "duration_label": "19:58", "view_count": 13116, "view_label": "1.3만회", "like_count": 0, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Goldman Sachs Research", "speaker_or_institution": "Goldman Sachs Research", "authority_tier": "S", "placement": "front_highlight", "section_rank": 2, "impact_score": 92, "editor_score": 92, "selection_reason": "골드만삭스 리서치 헤드들이 직접 참여해 2027년 AI 수익 붐에 대한 과열 우려와 하방 리스크를 치밀하게 해부했습니다.", "editor_note": "골드만삭스 수석들이 진단한 2027년 AI 수익 붐의 명암과 연준의 통화정책 전환 리스크를 치밀하게 해부합니다.", "headline": "골드만삭스 수석들이 진단한 2027년 글로벌 시장 리스크와 AI 붐의 명암", "subheadline": "미 연준의 통화정책 전환과 인공지능 자본적 지출의 정점 통과가 내년 시장의 향방을 가를 핵심 변수로 부상하고 있다.", "executive_summary": "골드만삭스 글로벌 뱅킹 앤 마켓츠의 토니 파스콰렐로를 비롯한 전문가들이 한자리에 모여 지난 한 해의 거시경제적 충격을 되짚고 향후 시장을 전망했다. 연준의 매파적 기조 속에서도 경제가 보여준 이례적 회복력과 향후 인플레이션 둔화 경로를 진단하며, 특히 AI 관련 자본적 지출이 정점에 달하는 시점과 그 지속 가능성에 대한 심도 있는 분석을 제시했다.", "key_takeaway": "내년 글로벌 시장은 AI 자본적 지출의 정점 통과와 연준의 완화 속도에 따라 변동성이 확대될 전망이다.", "key_topics": [{"timestamp": "00:12", "seconds": 12, "url": "https://www.youtube.com/watch?v=Fs9VVTVB6cc&t=12s", "topic": "지난 한 해 글로벌 경제를 뒤흔든 에너지 충격과 경제의 놀라운 회복력 진단"}, {"timestamp": "02:53", "seconds": 173, "url": "https://www.youtube.com/watch?v=Fs9VVTVB6cc&t=173s", "topic": "연준의 긴축 장기화 속에서도 매력도가 높아진 미 국채 및 채권 시장 분석"}, {"timestamp": "07:53", "seconds": 473, "url": "https://www.youtube.com/watch?v=Fs9VVTVB6cc&t=473s", "topic": "인공지능(AI) 인프라 투자와 밸류에이션의 정점 도달 가능성에 대한 면밀한 검토"}, {"timestamp": "14:22", "seconds": 862, "url": "https://www.youtube.com/watch?v=Fs9VVTVB6cc&t=862s", "topic": "2027년 시장의 성격을 규정할 기업 실적 성장세와 잠재적 둔화 리스크 평가"}], "keywords": ["골드만삭스", "미국 연준", "인공지능 투자", "거시경제 전망"], "cross_themes": ["인공지능 투자", "거시경제 전망"]}, {"video_id": "_XFQiBUISpc", "section_id": "hyperscalers", "section_name": "하이퍼스케일러", "section_name_en": "HYPERSCALERS & INFRA", "accent_color": "#2E5A88", "submitted_section_name": "하이퍼스케일러", "reassigned_from": null, "agent_name": "하이퍼스케일러 데스크 에이전트", "channel_name": "Bloomberg Tech", "original_title": "Nvidia Eyes New Cloud Business Model as Scrutiny Mounts", "url": "https://www.youtube.com/watch?v=_XFQiBUISpc", "thumbnail": "https://i.ytimg.com/vi/_XFQiBUISpc/hqdefault.jpg", "published_iso": "2026-12-19T04:10:53+09:00", "published_date": "2026.12.19", "published_short": "12월 19일", "duration_seconds": 2648, "duration_label": "44:08", "view_count": 5582, "view_label": "5.6천회", "like_count": 98, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Bloomberg Technology", "speaker_or_institution": "Bloomberg Technology", "authority_tier": "S", "placement": "front_highlight", "section_rank": 1, "impact_score": 95, "editor_score": 95, "selection_reason": "엔비디아가 서버 소유권 확보 및 클라우드 매출 분배라는 새로운 해외 비즈니스 모델을 추진하는 배경과 규제 리스크를 심층 분석했습니다.", "editor_note": "엔비디아가 미국 외 지역에서 클라우드 수익 공유 모델을 추진하며 수출 통제에 대응하는 전략을 분석합니다.", "headline": "엔비디아, 클라우드 수익공유 모델 추진… 규제 대응 가속화", "subheadline": "해외 데이터센터 서버 소유권을 유지하며 클라우드 제공업체와 새로운 비즈니스 모델 모색", "executive_summary": "엔비디아가 미국 외 지역의 데이터센터 서버 소유권을 유지하면서 클라우드 제공업체들과 새로운 수익 공유형 비즈니스 모델을 추진하고 있다. 이는 미국 정부의 수출 통제 준수와 고객 검증 강화 및 다변화 방지를 위한 전략적 조치로 평가된다.", "key_takeaway": "엔비디아의 신규 비즈니스 모델은 글로벌 규제 환경 속에서 공급망 통제력과 수익성을 동시에 확보하려는 전략적 포석이다.", "key_topics": [{"timestamp": "01:08", "seconds": 68, "url": "https://www.youtube.com/watch?v=_XFQiBUISpc&t=68s", "topic": "엔비디아의 새로운 해외 데이터센터 수익 공유 비즈니스 모델 제안"}, {"timestamp": "04:08", "seconds": 248, "url": "https://www.youtube.com/watch?v=_XFQiBUISpc&t=248s", "topic": "네오클라우드 기업들의 AI 투자 수익성에 대한 시장의 우려와 주가 변동"}, {"timestamp": "09:51", "seconds": 591, "url": "https://www.youtube.com/watch?v=_XFQiBUISpc&t=591s", "topic": "미국 상무장관의 의회 청문회 증언과 엔비디아 칩 밀반출 관련 규제 논란"}, {"timestamp": "27:54", "seconds": 1674, "url": "https://www.youtube.com/watch?v=_XFQiBUISpc&t=1674s", "topic": "마이크론의 하반기 실적 부진 전망과 AI 메모리 시장 수요 전망 분석"}], "keywords": ["엔비디아", "클라우드", "수익공유", "수출통제"], "cross_themes": ["수출 통제", "클라우드"]}, {"video_id": "THDnM8w1aIY", "section_id": "geopolitics", "section_name": "지정학", "section_name_en": "GEOPOLITICS & TRADE", "accent_color": "#8A6518", "submitted_section_name": "지정학", "reassigned_from": null, "agent_name": "지정학 데스크 에이전트", "channel_name": "Center for Strategic & International Studies", "original_title": "How Can America Compete, Deter, and Lead in 2027 | State Of Play", "url": "https://www.youtube.com/watch?v=THDnM8w1aIY", "thumbnail": "https://i.ytimg.com/vi/THDnM8w1aIY/hqdefault.jpg", "published_iso": "2026-12-19T02:00:07+09:00", "published_date": "2026.12.19", "published_short": "12월 19일", "duration_seconds": 2459, "duration_label": "40:59", "view_count": 1462, "view_label": "1.5천회", "like_count": 17, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: CSIS (Center for Strategic & International Studies)", "speaker_or_institution": "CSIS", "authority_tier": "S", "placement": "front_highlight", "section_rank": 1, "impact_score": 95, "editor_score": 95, "selection_reason": "CSIS 최고경영자와 빅터 차 석학이 참여하여 2027년 미국의 대외 전략과 지정학적 경쟁 구도를 심층 분석함.", "editor_note": "2027년을 향한 미국의 복합적 외교 안보 과제와 동맹 중심의 억제력 재구축 전략을 심층 분석합니다.", "headline": "미국의 대외 전략: 경쟁, 억제, 그리고 리더십의 재정립", "subheadline": "2027년을 향한 미국의 복합적인 외교 안보 과제와 동맹 중심의 전략적 대응 방안을 논의합니다.", "executive_summary": "미국은 빠르게 진화하는 지정학적 및 안보 환경 속에서 새로운 외교 정책의 기로에 서 있습니다. 조셉 던퍼드 장군과 빅터 차 박사는 미중 관계, 억제력 회복, 그리고 동맹국과의 공조를 통해 미국이 어떻게 경쟁력을 유지하고 리더십을 발휘할 수 있는지 심도 있게 분석합니다.", "key_takeaway": "미국이 글로벌 리더십을 유지하기 위해서는 동맹국과의 긴밀한 공조와 철저한 억제력 재구축이 필수적입니다.", "key_topics": [{"timestamp": "02:18", "seconds": 138, "url": "https://www.youtube.com/watch?v=THDnM8w1aIY&t=138s", "topic": "미국의 대외 정책과 중장기 전략적 과제 개요"}, {"timestamp": "05:10", "seconds": 310, "url": "https://www.youtube.com/watch?v=THDnM8w1aIY&t=310s", "topic": "미중 관계의 현주소와 양국 간 핵심 쟁점 분석"}, {"timestamp": "23:05", "seconds": 1385, "url": "https://www.youtube.com/watch?v=THDnM8w1aIY&t=1385s", "topic": "이란 및 우크라이나 등 주요 지정학적 분쟁의 향방"}, {"timestamp": "30:33", "seconds": 1833, "url": "https://www.youtube.com/watch?v=THDnM8w1aIY&t=1833s", "topic": "동맹국과의 초당파적 공조 및 전략적 리더십 구축"}], "keywords": ["미국외교", "지정학적경쟁", "동맹공조"], "cross_themes": ["미국 외교", "지정학적 경쟁"]}], "sections": [{"section_id": "finance_markets", "section_name": "금융·주식시장", "section_name_en": "FINANCE & MARKETS", "accent_color": "#990F3D", "agent_name": "금융·주식시장 데스크 에이전트", "candidates_discovered": 18, "candidates_selected": 5, "final_approved": 4, "desk_brief": "이번 주 글로벌 금융시장 데스크에서는 주요 IB와 이코노미스트들의 심층 진단을 바탕으로 인공지능(AI) 밸류에이션 리스크와 거시경제 흐름을 집중 조명했습니다. 연준의 통화정책 기조와 빅테크 실적 지속 가능성에 대한 최고 전문가들의 통찰을 엄선하여 제공합니다.", "articles": [{"video_id": "79jWerjkY4c", "section_id": "finance_markets", "section_name": "금융·주식시장", "section_name_en": "FINANCE & MARKETS", "accent_color": "#990F3D", "submitted_section_name": "금융·주식시장", "reassigned_from": null, "agent_name": "금융·주식시장 데스크 에이전트", "channel_name": "Ed Yardeni", "original_title": "Not Time Yet To Kiss Roaring 2020s Goodbye", "url": "https://www.youtube.com/watch?v=79jWerjkY4c", "thumbnail": "https://i.ytimg.com/vi/79jWerjkY4c/hqdefault.jpg", "published_iso": "2026-12-18T22:01:55+09:00", "published_date": "2026.12.18", "published_short": "12월 18일", "duration_seconds": 2343, "duration_label": "39:03", "view_count": 4726, "view_label": "4.7천회", "like_count": 113, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Ed Yardeni (Yardeni Research)", "speaker_or_institution": "Ed Yardeni (Yardeni Research)", "authority_tier": "S", "placement": "section", "section_rank": 1, "impact_score": 95, "editor_score": 95, "selection_reason": "유명 전략가 에드 야르데니가 직접 출연하여 2020년대 강세장 시나리오와 경제적 회복력에 대한 심층적 전망을 제시합니다.", "editor_note": "에드 야데니의 통찰을 통해 AI 버블 우려 속에서도 견조한 실적과 생산성 붐이 강세장을 지탱할 근거를 제시합니다.", "headline": "‘로어링 2020s’는 아직 끝나지 않았다", "subheadline": "에드 야데니는 AI 과잉 우려 속에서도 견조한 실적과 생산성 붐이 강세장을 지탱할 것이라고 진단했다.", "executive_summary": "시장 일각의 AI 버블 및 급격한 긴축 우려에도 불구하고, 야데니 리서치는 견조한 기업 실적과 구조적 생산성 향상을 근거로 2020년대 호황 시나리오가 여전히 유효하다고 평가한다. 최근의 증시 변동성은 과도한 공포에 기인한 일시적 조정에 불과하며, 실물 경제와 인플레이션 압력이 안정세를 보임에 따라 글로벌 증시는 완만한 상승세를 이어갈 전망이다.", "key_takeaway": "AI와 연준 정책을 둘러싼 과도한 공포에서 벗어나, 강력한 기업 실적과 생산성 향상에 기반한 강세장 신뢰를 유지해야 한다.", "key_topics": [{"timestamp": "03:41", "seconds": 221, "url": "https://www.youtube.com/watch?v=79jWerjkY4c&t=221s", "topic": "AI 열풍과 2027년 기술 재앙설에 대한 비판적 고찰"}, {"timestamp": "09:17", "seconds": 557, "url": "https://www.youtube.com/watch?v=79jWerjkY4c&t=557s", "topic": "연준의 금리 인하 경로 및 인플레이션 압력 완화 분석"}, {"timestamp": "13:47", "seconds": 827, "url": "https://www.youtube.com/watch?v=79jWerjkY4c&t=827s", "topic": "유가 하락과 국채 금리 안정세가 주는 시장의 안도감"}, {"timestamp": "22:53", "seconds": 1373, "url": "https://www.youtube.com/watch?v=79jWerjkY4c&t=1373s", "topic": "S&P 500 기술적 차트 분석 및 밸류에이션 매력도 평가"}], "keywords": ["로어링2020s", "생산성붐", "실적장세", "인플레이션완화"], "cross_themes": ["거시경제", "생산성 붐"]}, {"video_id": "Fs9VVTVB6cc", "section_id": "finance_markets", "section_name": "금융·주식시장", "section_name_en": "FINANCE & MARKETS", "accent_color": "#990F3D", "submitted_section_name": "금융·주식시장", "reassigned_from": null, "agent_name": "금융·주식시장 데스크 에이전트", "channel_name": "Goldman Sachs", "original_title": "Sizing Downside Risks to AI Earnings Boom in 2027", "url": "https://www.youtube.com/watch?v=Fs9VVTVB6cc", "thumbnail": "https://i.ytimg.com/vi/Fs9VVTVB6cc/hqdefault.jpg", "published_iso": "2026-12-17T19:30:36+09:00", "published_date": "2026.12.17", "published_short": "12월 17일", "duration_seconds": 1198, "duration_label": "19:58", "view_count": 13116, "view_label": "1.3만회", "like_count": 0, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Goldman Sachs Research", "speaker_or_institution": "Goldman Sachs Research", "authority_tier": "S", "placement": "front_highlight", "section_rank": 2, "impact_score": 92, "editor_score": 92, "selection_reason": "골드만삭스 리서치 헤드들이 직접 참여해 2027년 AI 수익 붐에 대한 과열 우려와 하방 리스크를 치밀하게 해부했습니다.", "editor_note": "골드만삭스 수석들이 진단한 2027년 AI 수익 붐의 명암과 연준의 통화정책 전환 리스크를 치밀하게 해부합니다.", "headline": "골드만삭스 수석들이 진단한 2027년 글로벌 시장 리스크와 AI 붐의 명암", "subheadline": "미 연준의 통화정책 전환과 인공지능 자본적 지출의 정점 통과가 내년 시장의 향방을 가를 핵심 변수로 부상하고 있다.", "executive_summary": "골드만삭스 글로벌 뱅킹 앤 마켓츠의 토니 파스콰렐로를 비롯한 전문가들이 한자리에 모여 지난 한 해의 거시경제적 충격을 되짚고 향후 시장을 전망했다. 연준의 매파적 기조 속에서도 경제가 보여준 이례적 회복력과 향후 인플레이션 둔화 경로를 진단하며, 특히 AI 관련 자본적 지출이 정점에 달하는 시점과 그 지속 가능성에 대한 심도 있는 분석을 제시했다.", "key_takeaway": "내년 글로벌 시장은 AI 자본적 지출의 정점 통과와 연준의 완화 속도에 따라 변동성이 확대될 전망이다.", "key_topics": [{"timestamp": "00:12", "seconds": 12, "url": "https://www.youtube.com/watch?v=Fs9VVTVB6cc&t=12s", "topic": "지난 한 해 글로벌 경제를 뒤흔든 에너지 충격과 경제의 놀라운 회복력 진단"}, {"timestamp": "02:53", "seconds": 173, "url": "https://www.youtube.com/watch?v=Fs9VVTVB6cc&t=173s", "topic": "연준의 긴축 장기화 속에서도 매력도가 높아진 미 국채 및 채권 시장 분석"}, {"timestamp": "07:53", "seconds": 473, "url": "https://www.youtube.com/watch?v=Fs9VVTVB6cc&t=473s", "topic": "인공지능(AI) 인프라 투자와 밸류에이션의 정점 도달 가능성에 대한 면밀한 검토"}, {"timestamp": "14:22", "seconds": 862, "url": "https://www.youtube.com/watch?v=Fs9VVTVB6cc&t=862s", "topic": "2027년 시장의 성격을 규정할 기업 실적 성장세와 잠재적 둔화 리스크 평가"}], "keywords": ["골드만삭스", "미국 연준", "인공지능 투자", "거시경제 전망"], "cross_themes": ["인공지능 투자", "거시경제 전망"]}, {"video_id": "PPX1Fgz4FJ8", "section_id": "finance_markets", "section_name": "금융·주식시장", "section_name_en": "FINANCE & MARKETS", "accent_color": "#990F3D", "submitted_section_name": "금융·주식시장", "reassigned_from": null, "agent_name": "금융·주식시장 데스크 에이전트", "channel_name": "DoubleLine Capital", "original_title": "A Strong Year, a Sticky Problem | Tim Paulson", "url": "https://www.youtube.com/watch?v=PPX1Fgz4FJ8", "thumbnail": "https://i.ytimg.com/vi/PPX1Fgz4FJ8/hqdefault.jpg", "published_iso": "2026-12-17T05:53:39+09:00", "published_date": "2026.12.17", "published_short": "12월 17일", "duration_seconds": 1925, "duration_label": "32:05", "view_count": 1961, "view_label": "2.0천회", "like_count": 19, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Jeffrey Gundlach / DoubleLine Capital", "speaker_or_institution": "DoubleLine Capital", "authority_tier": "A", "placement": "section", "section_rank": 3, "impact_score": 90, "editor_score": 90, "selection_reason": "더블라인 캐피털에서 12월 연방준비제도 회의 이후의 금리 환경과 지속되는 인플레이션 압박을 전문적으로 분석했습니다.", "editor_note": "강한 성장세 이면에 잠재된 2조 달러 재정 적자와 스티키한 인플레이션 압박을 깊이 있게 분석합니다.", "headline": "견조한 경제 속 잠재한 인플레이션 압력", "subheadline": "강한 성장세와 고용 회복 속에서도 지속되는 인플레이션과 재정 적자의 복합적 리스크 분석.", "executive_summary": "올해 글로벌 경제와 미국 시장은 견조한 성장세와 낮은 실업률을 기록했으나, 2조 달러에 달하는 재정 적자와 AI 관련 투자 붐이 인플레이션을 자극하는 스티키한 문제로 작용하고 있다. 전문가들은 연준의 완화적 통화 정책 기대와 불확실성 속에서 신중한 자산 배분과 리스크 관리가 필수적이라고 진단한다.", "key_takeaway": "강한 경제 성장의 이면에 잠재된 인플레이션과 재정 적자 리스크를 고려한 유연한 자산 배분 전략이 필요하다.", "key_topics": [{"timestamp": "01:00", "seconds": 60, "url": "https://www.youtube.com/watch?v=PPX1Fgz4FJ8&t=60s", "topic": "FOMC 회의 결과 및 점도표 분석"}, {"timestamp": "01:40", "seconds": 100, "url": "https://www.youtube.com/watch?v=PPX1Fgz4FJ8&t=100s", "topic": "인플레이션 충격과 재정 적자 요인"}, {"timestamp": "05:00", "seconds": 300, "url": "https://www.youtube.com/watch?v=PPX1Fgz4FJ8&t=300s", "topic": "노동시장 동향 및 고용 지표의 함의"}, {"timestamp": "11:20", "seconds": 680, "url": "https://www.youtube.com/watch?v=PPX1Fgz4FJ8&t=680s", "topic": "AI 관련 투자가 시장과 밸류에이션에 미치는 영향"}, {"timestamp": "14:50", "seconds": 890, "url": "https://www.youtube.com/watch?v=PPX1Fgz4FJ8&t=890s", "topic": "크레딧 시장과 상업용 부동산 리스크 점검"}], "keywords": ["인플레이션", "재정적자", "연준", "자산배분"], "cross_themes": ["재정 적자", "인플레이션"]}, {"video_id": "kiAcqwtQPPM", "section_id": "finance_markets", "section_name": "금융·주식시장", "section_name_en": "FINANCE & MARKETS", "accent_color": "#990F3D", "submitted_section_name": "금융·주식시장", "reassigned_from": null, "agent_name": "금융·주식시장 데스크 에이전트", "channel_name": "Goldman Sachs", "original_title": "Oil, Gold, and Copper: The Impact of Geopolitics and AI", "url": "https://www.youtube.com/watch?v=kiAcqwtQPPM", "thumbnail": "https://i.ytimg.com/vi/kiAcqwtQPPM/hqdefault.jpg", "published_iso": "2026-12-18T20:00:01+09:00", "published_date": "2026.12.18", "published_short": "12월 18일", "duration_seconds": 741, "duration_label": "12:21", "view_count": 6180, "view_label": "6.2천회", "like_count": 0, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Goldman Sachs Research", "speaker_or_institution": "Goldman Sachs Research", "authority_tier": "A", "placement": "section", "section_rank": 4, "impact_score": 88, "editor_score": 88, "selection_reason": "골드만삭스 글로벌 원자재 전문가들이 지정학적 리스크와 AI 인프라 확충에 따른 원유·금·구리 시장의 가격 전망을 다룹니다.", "editor_note": "지정학적 리스크와 AI 인프라 확충이 원유·금·구리 등 글로벌 상품시장에 미치는 구조적 변화를 조명합니다.", "headline": "원유·금·구리, 지정학 리스크와 AI가 뒤흔드는 글로벌 상품시장", "subheadline": "골드만삭스 리서치가 진단한 2024년 원자재 시장의 구조적 변화와 매크로 전망", "executive_summary": "골드만삭스 글로벌 상품 세일즈 공동 책임자 세라 키어넌이 크리스 허스와 함께 2024년 원자재 시장을 전망했다. 공급망 복원력과 중국의 전기차 수요 덕분에 원유 가격은 예상보다 안정세를 보였으며, 지정학적 리스크와 AI 인프라 확충에 따른 구리·전력 수요가 주요 투자 변수로 떠올랐다.", "key_takeaway": "지정학적 불확실성과 AI 인프라 투자가 2024년 글로벌 상품시장의 핵심 동력으로 작용할 것이다.", "key_topics": [{"timestamp": "00:25", "seconds": 25, "url": "https://www.youtube.com/watch?v=kiAcqwtQPPM&t=25s", "topic": "지정학적 리스크 속 원유 시장의 공급 회복력과 가격 안정성 분석"}, {"timestamp": "03:44", "seconds": 224, "url": "https://www.youtube.com/watch?v=kiAcqwtQPPM&t=224s", "topic": "미국 LNG 생산 확대와 글로벌 천연가스 시장의 펀더멘털 진단"}, {"timestamp": "06:20", "seconds": 380, "url": "https://www.youtube.com/watch?v=kiAcqwtQPPM&t=380s", "topic": "중앙은행의 구조적 매수와 연준 금리 인하 기대가 금 가격에 미치는 영향"}, {"timestamp": "07:16", "seconds": 436, "url": "https://www.youtube.com/watch?v=kiAcqwtQPPM&t=436s", "topic": "AI 인프라 및 전력망 확충이 구리 등 산업용 금속 수요에 미치는 스필오버 효과"}], "keywords": ["원자재", "지정학", "AI인프라", "골드만삭스"], "cross_themes": ["원자재", "AI 인프라"]}]}, {"section_id": "ai_tech", "section_name": "AI 기술", "section_name_en": "AI TECHNOLOGY", "accent_color": "#0D7680", "agent_name": "AI 기술 데스크 에이전트", "candidates_discovered": 14, "candidates_selected": 5, "final_approved": 4, "desk_brief": "이번 주는 프론티어 AI 랩의 핵심 리더들과 최고 권위 기관들이 직접 참여한 1차 발표 및 심층 대담 영상들이 집중 조명되었습니다. 특히 모델 아키텍처의 진화와 AI 안전성 및 인프라적 과제를 다룬 최정예 영상들을 엄선하여 독자들에게 깊이 있는 통찰을 제공합니다.", "articles": [{"video_id": "drOg1MMECHI", "section_id": "ai_tech", "section_name": "AI 기술", "section_name_en": "AI TECHNOLOGY", "accent_color": "#0D7680", "submitted_section_name": "AI 기술", "reassigned_from": null, "agent_name": "AI 기술 데스크 에이전트", "channel_name": "60 Minutes", "original_title": "Extended Interview: Anthropic CEO Dario Amodei", "url": "https://www.youtube.com/watch?v=drOg1MMECHI", "thumbnail": "https://i.ytimg.com/vi/drOg1MMECHI/hqdefault.jpg", "published_iso": "2026-12-14T09:35:49+09:00", "published_date": "2026.12.14", "published_short": "12월 14일", "duration_seconds": 4861, "duration_label": "1:21:01", "view_count": 2175132, "view_label": "217.5만회", "like_count": 21148, "discovery_source": "speaker_search", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Dario Amodei", "speaker_or_institution": "Dario Amodei (Anthropic)", "authority_tier": "S", "placement": "lead", "section_rank": 1, "impact_score": 98, "editor_score": 98, "selection_reason": "앤스로픽 최고경영자가 직접 출연해 AI 리스크와 구조적 가드레일을 심층적으로 논의한 확장 인터뷰 영상이다.", "editor_note": "앤스로픽 CEO가 직접 경고하는 AI의 폭발적 발전과 안전성 확보를 위한 가드레일의 중요성을 강조합니다.", "headline": "인공지능의 질주와 규제: 앤스로픽 CEO 다리오 아모데이 인터뷰", "subheadline": "급속도로 발전하는 AI 기술의 명암과 안전성 확보를 위한 글로벌 규제의 필요성을 조명한다.", "executive_summary": "앤스로픽의 CEO 다리오 아모데이가 60 Minutes 인터뷰에서 AI 기술의 경이로운 발전 속도와 그에 따른 치명적인 위험성을 경고했다. 그는 기술의 급격한 확장이 가져올 사회적 혼란을 막기 위해 인간 중심의 통제와 합리적인 글로벌 규제가 필수적임을 강조하며, AI 산업의 책임 있는 성장을 촉구했다.", "key_takeaway": "AI 기술의 비약적 발전에는 엄청난 잠재력과 함께 파괴적인 위험이 공존하므로, 선제적이고 체계적인 규제와 인간 중심의 통제가 필수적이다.", "key_topics": [{"timestamp": "05:00", "seconds": 300, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=300s", "topic": "어린 시절의 배경과 과학에 대한 초기 관심사"}, {"timestamp": "15:00", "seconds": 900, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=900s", "topic": "물리학 전공에서 AI 연구로 진화한 과정과 동기"}, {"timestamp": "42:00", "seconds": 2520, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=2520s", "topic": "AI 모델의 스케일링 법칙과 안전성 관리의 중요성"}, {"timestamp": "56:00", "seconds": 3360, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=3360s", "topic": "미·중 기술 경쟁과 글로벌 AI 거버넌스의 한계와 과제"}], "keywords": ["앤스로픽", "다리오아모데이", "AI안전성", "스케일링법칙"], "cross_themes": ["AI 안전성", "스케일링 법칙"]}, {"video_id": "2Lx_Bgd7ILo", "section_id": "ai_tech", "section_name": "AI 기술", "section_name_en": "AI TECHNOLOGY", "accent_color": "#0D7680", "submitted_section_name": "AI 기술", "reassigned_from": null, "agent_name": "AI 기술 데스크 에이전트", "channel_name": "OpenAI", "original_title": "What’s new with GPT-6.3 Astra?", "url": "https://www.youtube.com/watch?v=2Lx_Bgd7ILo", "thumbnail": "https://i.ytimg.com/vi/2Lx_Bgd7ILo/hqdefault.jpg", "published_iso": "2026-12-19T08:37:19+09:00", "published_date": "2026.12.19", "published_short": "12월 19일", "duration_seconds": 246, "duration_label": "4:06", "view_count": 29606, "view_label": "3.0만회", "like_count": 1070, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: OpenAI Official", "speaker_or_institution": "OpenAI Official", "authority_tier": "S", "placement": "section", "section_rank": 2, "impact_score": 95, "editor_score": 95, "selection_reason": "오픈에이아이 공식 채널을 통해 최신 GPT-6.3 Astra 모델의 발전 사항과 멀티모달 처리 능력을 직접 공개했다.", "editor_note": "향상된 추론과 멀티모달 처리 능력을 갖춘 GPT-6.3 아스트라의 핵심 기술적 진전을 공개합니다.", "headline": "오픈에이아이, 향상된 추론과 디자인의 GPT-6.3 아스트라 공개", "subheadline": "코딩, 멀티모달 분석, 시각적 일관성이 대폭 강화된 차세대 AI 모델의 전격 출시", "executive_summary": "오픈에이아이가 더욱 강력한 이해력과 추론 능력을 갖춘 GPT-6.3 아스트라를 발표했다. 이번 신규 버전은 복잡한 다중 소스 데이터 분석, 사운드와 모션 직접 처리, 정교한 시각 디자인 및 장시간 실행이 가능한 지속 모드를 지원하여 개발자와 연구자들의 생산성을 혁신적으로 높여줄 것으로 기대된다.", "key_takeaway": "GPT-6.3 아스트라는 향상된 추론과 정교한 디자인 기능으로 복잡한 문제 해결 역량을 한 차원 높였다.", "key_topics": [{"timestamp": "00:14", "seconds": 14, "url": "https://www.youtube.com/watch?v=2Lx_Bgd7ILo&t=14s", "topic": "사용자 지시사항 이해도 및 대화 맥락 유지력 향상"}, {"timestamp": "00:46", "seconds": 46, "url": "https://www.youtube.com/watch?v=2Lx_Bgd7ILo&t=46s", "topic": "사운드와 모션 데이터를 직접 처리하는 멀티모달 기능 강화"}, {"timestamp": "00:58", "seconds": 58, "url": "https://www.youtube.com/watch?v=2Lx_Bgd7ILo&t=58s", "topic": "복잡한 과학 및 데이터 시뮬레이션 관련 고도화된 추론 능력"}, {"timestamp": "01:49", "seconds": 109, "url": "https://www.youtube.com/watch?v=2Lx_Bgd7ILo&t=109s", "topic": "프레젠테이션 및 웹사이트 제작을 위한 시각적 디자인 일관성 대폭 개선"}, {"timestamp": "03:11", "seconds": 191, "url": "https://www.youtube.com/watch?v=2Lx_Bgd7ILo&t=191s", "topic": "장기 실행 프로젝트를 위한 새로운 지속 모드 도입"}], "keywords": ["OpenAI", "GPT-6.3", "멀티모달", "AI추론"], "cross_themes": ["AI 추론", "멀티모달"]}, {"video_id": "l3FJZzTTXl0", "section_id": "ai_tech", "section_name": "AI 기술", "section_name_en": "AI TECHNOLOGY", "accent_color": "#0D7680", "submitted_section_name": "AI 기술", "reassigned_from": null, "agent_name": "AI 기술 데스크 에이전트", "channel_name": "Google DeepMind", "original_title": "A look back at AI in 2026 with Hannah Fry", "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0", "thumbnail": "https://i.ytimg.com/vi/l3FJZzTTXl0/hqdefault.jpg", "published_iso": "2026-12-18T03:00:28+09:00", "published_date": "2026.12.18", "published_short": "12월 18일", "duration_seconds": 1785, "duration_label": "29:45", "view_count": 100916, "view_label": "10.1만회", "like_count": 1440, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Google DeepMind Official", "speaker_or_institution": "Google DeepMind Official", "authority_tier": "S", "placement": "section", "section_rank": 3, "impact_score": 92, "editor_score": 92, "selection_reason": "구글 딥마인드가 한 해의 AI 연구 성과를 되돌아보고 추론 모델과 AGI의 미래를 조망한 연말 결산 영상이다.", "editor_note": "구글 딥마인드 연구진이 되돌아본 2026년 프론티어 AI의 성과와 모델 해석 가능성의 과제를 다룹니다.", "headline": "인공지능의 진화와 도전: 2026년 AI 생태계의 명과 암", "subheadline": "구글 딥마인드 연구진과 함께 짚어보는 프론티어 AI의 최전선과 기술적 과제.", "executive_summary": "구글 딥마인드의 한나 프라이 교수와 주요 연구진이 2026년 AI 기술의 발전 양상과 한계를 조명합니다. 자기 개선형 모델, 체인 오브 스톳의 해석 가능성, 그리고 생물학과 기상 예측 등 다양한 분야에서의 혁신을 심도 있게 다룹니다.", "key_takeaway": "AI 기술이 급속도로 발전함에 따라 모델의 해석 가능성과 에너지 효율성을 높이는 연구가 핵심 과제로 부각되고 있다.", "key_topics": [{"timestamp": "01:10", "seconds": 70, "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0&t=70s", "topic": "재귀적 자기 개선과 AGI를 향한 접근법"}, {"timestamp": "07:27", "seconds": 447, "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0&t=447s", "topic": "체인 오브 스톳의 해석 가능성과 모델의 한계"}, {"timestamp": "11:29", "seconds": 689, "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0&t=689s", "topic": "지속적 학습과 에너지 효율성 문제"}, {"timestamp": "14:13", "seconds": 853, "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0&t=853s", "topic": "인간 두뇌와 AI 모델의 연산 방식 비교"}, {"timestamp": "23:04", "seconds": 1384, "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0&t=1384s", "topic": "기상 예측 모델과 생물학적 영역으로의 확장"}], "keywords": ["AGI", "지속적학습", "해석가능성", "AI생태계"], "cross_themes": ["AGI", "해석 가능성"]}, {"video_id": "mY9lemOtqmU", "section_id": "ai_tech", "section_name": "AI 기술", "section_name_en": "AI TECHNOLOGY", "accent_color": "#0D7680", "submitted_section_name": "AI 기술", "reassigned_from": null, "agent_name": "AI 기술 데스크 에이전트", "channel_name": "Anthropic", "original_title": "The latest from our biology team", "url": "https://www.youtube.com/watch?v=mY9lemOtqmU", "thumbnail": "https://i.ytimg.com/vi/mY9lemOtqmU/hqdefault.jpg", "published_iso": "2026-12-18T02:24:23+09:00", "published_date": "2026.12.18", "published_short": "12월 18일", "duration_seconds": 580, "duration_label": "9:40", "view_count": 93160, "view_label": "9.3만회", "like_count": 1048, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Anthropic Official", "speaker_or_institution": "Anthropic Official", "authority_tier": "A", "placement": "section", "section_rank": 4, "impact_score": 89, "editor_score": 89, "selection_reason": "앤스로픽 생물학 연구팀이 직접 출연해 클로드 기반의 최신 생명과학 연구 성과와 발전 방향을 설명했다.", "editor_note": "클로드 기반의 자율 에이전트가 유전체 데이터를 분석하며 생명과학 연구 가설 검증을 가속화합니다.", "headline": "클로드의 생물학 연구 가속화, AI 에이전트가 연는 과학 혁신", "subheadline": "앤스로픽의 생물학 팀이 클로드를 활용해 방대한 유전체 데이터와 가설을 탐색하며 생명과학 연구의 새로운 지평을 열고 있다.", "executive_summary": "앤스로픽의 생물학 연구팀은 클로드(Claude) 기반의 자율 AI 에이전트를 투입해 방대한 유전체 데이터베이스를 24시간 분석하고 수백 가지의 가설을 도출하고 있습니다. 상어의 후각 수용체 메커니즘과 진핵세포 진화 기원 등 기초 생물학적 미스터리를 해결할 실마리를 찾아내며 과학계의 패러다임 전환을 예고하고 있습니다.", "key_takeaway": "클로드 기반의 자율 에이전트가 방대한 유전체 데이터를 분석하며 생명과학 연구의 가설 검증 속도를 극적으로 끌어올리고 있다.", "key_topics": [{"timestamp": "00:22", "seconds": 22, "url": "https://www.youtube.com/watch?v=mY9lemOtqmU&t=22s", "topic": "클로드를 활용한 생물학 연구팀의 최근 연구 가속화 상황 소개"}, {"timestamp": "02:22", "seconds": 142, "url": "https://www.youtube.com/watch?v=mY9lemOtqmU&t=142s", "topic": "클로드가 방대한 퍼블릭 유전체 데이터를 분석하고 가설을 생성하는 에이전트 시스템"}, {"timestamp": "04:48", "seconds": 288, "url": "https://www.youtube.com/watch?v=mY9lemOtqmU&t=288s", "topic": "상어의 후각 수용체와 진핵세포 진화 기원 등 클로드가 도출한 주요 가설 사례"}, {"timestamp": "07:00", "seconds": 420, "url": "https://www.youtube.com/watch?v=mY9lemOtqmU&t=420s", "topic": "연구 성과 검증을 위한 향후 실험실 테스트, 논문 발표 및 과학자 대상 연구 지원 계획"}], "keywords": ["앤스로픽", "생물학", "AI에이전트", "유전체분석"], "cross_themes": ["AI 에이전트", "유전체 분석"]}]}, {"section_id": "hyperscalers", "section_name": "하이퍼스케일러", "section_name_en": "HYPERSCALERS & INFRA", "accent_color": "#2E5A88", "agent_name": "하이퍼스케일러 데스크 에이전트", "candidates_discovered": 10, "candidates_selected": 5, "final_approved": 4, "desk_brief": "이번 주는 엔비디아의 새로운 해외 클라우드 비즈니스 모델과 시놉시스의 40주년 CEO 인터뷰를 통해 칩 디자인 및 인프라 전략의 변화를 조명했습니다. 또한 구글 클라우드와 AWS의 최신 AI 아키텍처 및 팩토리 경제학 분석을 통해 하이퍼스케일러들의 기술 고도화 동향을 파악했습니다.", "articles": [{"video_id": "_XFQiBUISpc", "section_id": "hyperscalers", "section_name": "하이퍼스케일러", "section_name_en": "HYPERSCALERS & INFRA", "accent_color": "#2E5A88", "submitted_section_name": "하이퍼스케일러", "reassigned_from": null, "agent_name": "하이퍼스케일러 데스크 에이전트", "channel_name": "Bloomberg Tech", "original_title": "Nvidia Eyes New Cloud Business Model as Scrutiny Mounts", "url": "https://www.youtube.com/watch?v=_XFQiBUISpc", "thumbnail": "https://i.ytimg.com/vi/_XFQiBUISpc/hqdefault.jpg", "published_iso": "2026-12-19T04:10:53+09:00", "published_date": "2026.12.19", "published_short": "12월 19일", "duration_seconds": 2648, "duration_label": "44:08", "view_count": 5582, "view_label": "5.6천회", "like_count": 98, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Bloomberg Technology", "speaker_or_institution": "Bloomberg Technology", "authority_tier": "S", "placement": "front_highlight", "section_rank": 1, "impact_score": 95, "editor_score": 95, "selection_reason": "엔비디아가 서버 소유권 확보 및 클라우드 매출 분배라는 새로운 해외 비즈니스 모델을 추진하는 배경과 규제 리스크를 심층 분석했습니다.", "editor_note": "엔비디아가 미국 외 지역에서 클라우드 수익 공유 모델을 추진하며 수출 통제에 대응하는 전략을 분석합니다.", "headline": "엔비디아, 클라우드 수익공유 모델 추진… 규제 대응 가속화", "subheadline": "해외 데이터센터 서버 소유권을 유지하며 클라우드 제공업체와 새로운 비즈니스 모델 모색", "executive_summary": "엔비디아가 미국 외 지역의 데이터센터 서버 소유권을 유지하면서 클라우드 제공업체들과 새로운 수익 공유형 비즈니스 모델을 추진하고 있다. 이는 미국 정부의 수출 통제 준수와 고객 검증 강화 및 다변화 방지를 위한 전략적 조치로 평가된다.", "key_takeaway": "엔비디아의 신규 비즈니스 모델은 글로벌 규제 환경 속에서 공급망 통제력과 수익성을 동시에 확보하려는 전략적 포석이다.", "key_topics": [{"timestamp": "01:08", "seconds": 68, "url": "https://www.youtube.com/watch?v=_XFQiBUISpc&t=68s", "topic": "엔비디아의 새로운 해외 데이터센터 수익 공유 비즈니스 모델 제안"}, {"timestamp": "04:08", "seconds": 248, "url": "https://www.youtube.com/watch?v=_XFQiBUISpc&t=248s", "topic": "네오클라우드 기업들의 AI 투자 수익성에 대한 시장의 우려와 주가 변동"}, {"timestamp": "09:51", "seconds": 591, "url": "https://www.youtube.com/watch?v=_XFQiBUISpc&t=591s", "topic": "미국 상무장관의 의회 청문회 증언과 엔비디아 칩 밀반출 관련 규제 논란"}, {"timestamp": "27:54", "seconds": 1674, "url": "https://www.youtube.com/watch?v=_XFQiBUISpc&t=1674s", "topic": "마이크론의 하반기 실적 부진 전망과 AI 메모리 시장 수요 전망 분석"}], "keywords": ["엔비디아", "클라우드", "수익공유", "수출통제"], "cross_themes": ["수출 통제", "클라우드"]}, {"video_id": "Q9ZrwdmCa8Q", "section_id": "hyperscalers", "section_name": "하이퍼스케일러", "section_name_en": "HYPERSCALERS & INFRA", "accent_color": "#2E5A88", "submitted_section_name": "하이퍼스케일러", "reassigned_from": null, "agent_name": "하이퍼스케일러 데스크 에이전트", "channel_name": "Bloomberg Tech", "original_title": "Synopsys Marks 40 Years as AI Reshapes Chip Design", "url": "https://www.youtube.com/watch?v=Q9ZrwdmCa8Q", "thumbnail": "https://i.ytimg.com/vi/Q9ZrwdmCa8Q/hqdefault.jpg", "published_iso": "2026-12-19T04:35:26+09:00", "published_date": "2026.12.19", "published_short": "12월 19일", "duration_seconds": 350, "duration_label": "5:50", "view_count": 989, "view_label": "989회", "like_count": 6, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Bloomberg Technology", "speaker_or_institution": "Synopsys / Bloomberg Tech", "authority_tier": "A", "placement": "section", "section_rank": 2, "impact_score": 90, "editor_score": 90, "selection_reason": "시놉시스 CEO가 40주년을 맞아 AI가 칩 디자인 소프트웨어 산업을 어떻게 재편하고 있는지 직접 통찰을 공유했습니다.", "editor_note": "창립 40주년을 맞은 시놉시스가 AI 기반 반도체 설계 자동화와 시뮬레이션의 미래 비전을 제시합니다.", "headline": "창립 40주년 시놉시스, AI 혁신 이끄는 반도체 설계의 핵심 주역", "subheadline": "반도체 설계 복잡성 해결과 AI 시뮬레이션을 선도해온 시놉시스의 40년 궤적과 미래 전략을 진단한다.", "executive_summary": "창립 40주년을 맞이한 시놉시스의 사시네 가지 CEO가 블룸버그와의 인터뷰에서 AI 시대 반도체 설계 소프트웨어의 중추적 역할을 강조했다. 전자 설계 자동화와 시뮬레이션 기술은 스페이스X, 테슬라 등 첨단 기업의 혁신을 뒷받침하며, 오픈AI와의 협력을 통해 AI 지능을 반도체 설계에 접목해 시장 리더십을 공고히 하고 있다.", "key_takeaway": "시놉시스는 첨단 반도체 설계와 AI 시뮬레이션의 핵심 인프라로서 차세대 기술 혁신을 뒷받침하고 있다.", "key_topics": [{"timestamp": "00:34", "seconds": 34, "url": "https://www.youtube.com/watch?v=Q9ZrwdmCa8Q&t=34s", "topic": "창립 40주년을 맞은 시놉시스의 역할 변화와 포트폴리오 진화 과정"}, {"timestamp": "01:26", "seconds": 86, "url": "https://www.youtube.com/watch?v=Q9ZrwdmCa8Q&t=86s", "topic": "전자 설계 자동화(EDA)와 시뮬레이션, 지적재산권으로 구성된 핵심 사업 구조"}, {"timestamp": "02:16", "seconds": 136, "url": "https://www.youtube.com/watch?v=Q9ZrwdmCa8Q&t=136s", "topic": "스페이스X와 테슬라 등 주요 고객사의 디지털 윈과 반도체 설계 협력 사례"}, {"timestamp": "04:03", "seconds": 243, "url": "https://www.youtube.com/watch?v=Q9ZrwdmCa8Q&t=243s", "topic": "오픈AI 등 AI 선도 기업과의 협력을 통한 반도체 설계 지능화 및 실효성 입증"}], "keywords": ["시놉시스", "반도체설계", "AI혁신", "EDA"], "cross_themes": ["반도체 설계", "EDA"]}, {"video_id": "KopRwfR2RJg", "section_id": "hyperscalers", "section_name": "하이퍼스케일러", "section_name_en": "HYPERSCALERS & INFRA", "accent_color": "#2E5A88", "submitted_section_name": "하이퍼스케일러", "reassigned_from": null, "agent_name": "하이퍼스케일러 데스크 에이전트", "channel_name": "NVIDIA", "original_title": "Building More Efficient AI Factories from Design to Production", "url": "https://www.youtube.com/watch?v=KopRwfR2RJg", "thumbnail": "https://i.ytimg.com/vi/KopRwfR2RJg/hqdefault.jpg", "published_iso": "2026-12-17T20:00:10+09:00", "published_date": "2026.12.17", "published_short": "12월 17일", "duration_seconds": 670, "duration_label": "11:10", "view_count": 5439, "view_label": "5.4천회", "like_count": 70, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Jensen Huang / NVIDIA Official", "speaker_or_institution": "NVIDIA Official", "authority_tier": "S", "placement": "section", "section_rank": 3, "impact_score": 88, "editor_score": 88, "selection_reason": "엔비디아 공식 채널을 통해 AI 팩토리의 경제학과 가상 시뮬레이션을 활용한 고효율 인프라 설계 전략을 상세히 다뤘습니다.", "editor_note": "가상 트윈과 가속 컴퓨팅을 결합하여 초고난도 AI 팩토리 인프라를 설계하는 혁신 전략을 다룹니다.", "headline": "AI 팩토리 구축, 디지털 트윈과 가속 컴퓨팅으로 혁신 가속화", "subheadline": "다쏘시스템과 네비우스가 밝히는 차세대 AI 인프라 설계와 가상 시뮬레이션의 미래", "executive_summary": "엔비디아 GTC 베를린에서 진행된 인터뷰에서 다쏘시스템과 네비우스의 임원진은 AI 팩토리가 원자력 발전소 수준의 초고난도 복잡한 자산이라고 진단했습니다. 양사는 가상 트윈 기술과 엔비디아의 가속 컴퓨팅을 결합하여 복잡한 인프라 설계를 시뮬레이션하고, 엔지니어링의 생산성과 효율성을 극대화하는 전략을 제시했습니다.", "key_takeaway": "초거대 AI 팩토리의 성공적인 구축은 철저한 가상 트윈 시뮬레이션과 가속 컴퓨팅의 결합에 달려 있다.", "key_topics": [{"timestamp": "00:43", "seconds": 43, "url": "https://www.youtube.com/watch?v=KopRwfR2RJg&t=43s", "topic": "AI 팩토리 구축의 극단적인 복잡성과 항공·우주 산업과의 유사성"}, {"timestamp": "03:06", "seconds": 186, "url": "https://www.youtube.com/watch?v=KopRwfR2RJg&t=186s", "topic": "가상 트윈(Virtual Twin)을 통한 AI 인프라 설계 및 사전 시뮬레이션의 중요성"}, {"timestamp": "05:35", "seconds": 335, "url": "https://www.youtube.com/watch?v=KopRwfR2RJg&t=335s", "topic": "다쏘시스템 플랫폼과 쿠다 가속 소프트웨어를 활용한 엔지니어링 생산성 혁신"}, {"timestamp": "08:13", "seconds": 493, "url": "https://www.youtube.com/watch?v=KopRwfR2RJg&t=493s", "topic": "버사루벤(Veracruz) 등 AI 에이전트와 물리 시뮬레이션을 결합한 컴패니언 워크로드"}], "keywords": ["AI 팩토리", "디지털 트윈", "다쏘시스템", "네비우스"], "cross_themes": ["AI 팩토리", "디지털 트윈"]}, {"video_id": "1yuWfJYXQdE", "section_id": "hyperscalers", "section_name": "하이퍼스케일러", "section_name_en": "HYPERSCALERS & INFRA", "accent_color": "#2E5A88", "submitted_section_name": "하이퍼스케일러", "reassigned_from": null, "agent_name": "하이퍼스케일러 데스크 에이전트", "channel_name": "Amazon Web Services", "original_title": "AI Models Take An Eye Exam. One FAILS.", "url": "https://www.youtube.com/watch?v=1yuWfJYXQdE", "thumbnail": "https://i.ytimg.com/vi/1yuWfJYXQdE/hqdefault.jpg", "published_iso": "2026-12-17T17:08:33+09:00", "published_date": "2026.12.17", "published_short": "12월 17일", "duration_seconds": 3656, "duration_label": "1:00:56", "view_count": 1986, "view_label": "2.0천회", "like_count": 6, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: AWS Official", "speaker_or_institution": "AWS Official", "authority_tier": "S", "placement": "section", "section_rank": 4, "impact_score": 85, "editor_score": 85, "selection_reason": "AWS Bedrock 기반 비전 모델들의 성능을 라이브로 비교하고 최신 re:Invent 주요 인프라 드랍을 소개했습니다.", "editor_note": "아마존 웹 서비스가 커스텀 실리콘과 엣지 AI를 결합하여 실시간 데이터 처리 효율성을 높입니다.", "headline": "AWS, 엣지 AI와 커스텀 실리콘의 결합 가속화", "subheadline": "아마존 웹 서비스가 엣지 디바이스 환경에서의 생성형 AI 모델 적용과 성능 최적화 전략을 공개했다.", "executive_summary": "AWS는 최근 라이브 방송을 통해 소형 디바이스와 엣지 환경에서 구동 가능한 생성형 AI 모델과 커스텀 실리콘 활용 방안을 집중 조명했다. 1조 개 이상의 파라미터를 가진 대형 모델부터 엣지 기기용 소형 모델까지 폭넓은 라인업을 구축하며 산업 현장의 실시간 데이터 처리와 AI 인프라 효율성을 극대화하고 있다.", "key_takeaway": "AWS는 엣지 디바이스와 커스텀 실리콘을 결합하여 산업 현장 전반의 AI 추론 효율성과 실시간성을 높이고 있다.", "key_topics": [{"timestamp": "00:35", "seconds": 35, "url": "https://www.youtube.com/watch?v=1yuWfJYXQdE&t=35s", "topic": "출연진 소개 및 방송 오프닝"}, {"timestamp": "02:14", "seconds": 134, "url": "https://www.youtube.com/watch?v=1yuWfJYXQdE&t=134s", "topic": "GenerAlly Speaking 프로그램 소개 및 AI 트렌드 개관"}, {"timestamp": "06:53", "seconds": 413, "url": "https://www.youtube.com/watch?v=1yuWfJYXQdE&t=413s", "topic": "오잔 치한기르(Ozan Cihangir) 게스트 소개 및 물리적 AI 개념 설명"}, {"timestamp": "15:16", "seconds": 916, "url": "https://www.youtube.com/watch?v=1yuWfJYXQdE&t=916s", "topic": "엣지 모델 스튜디오 데모 및 데이터 수집·학습 과정 시연"}, {"timestamp": "33:53", "seconds": 2033, "url": "https://www.youtube.com/watch?v=1yuWfJYXQdE&t=2033s", "topic": "앨리슨 프라이어(Allison Pryor) 게스트 소개 및 비전 AI 평가 하네스 발표"}], "keywords": ["AWS", "엣지AI", "커스텀실리콘", "AI인프라"], "cross_themes": ["엣지 AI", "커스텀 실리콘"]}]}, {"section_id": "geopolitics", "section_name": "지정학", "section_name_en": "GEOPOLITICS & TRADE", "accent_color": "#8A6518", "agent_name": "지정학 데스크 에이전트", "candidates_discovered": 17, "candidates_selected": 5, "final_approved": 4, "desk_brief": "이번 주 지정학 및 통상 섹션에서는 글로벌 싱크탱크와 석학들의 심도 있는 분석을 통해 미중 전략경쟁과 유럽의 경제 안보 과제를 집중 조명했습니다. 특히 공급망 리스크와 대외 정책 변화가 세계 경제에 미치는 구조적 함의를 면밀히 진단했습니다.", "articles": [{"video_id": "THDnM8w1aIY", "section_id": "geopolitics", "section_name": "지정학", "section_name_en": "GEOPOLITICS & TRADE", "accent_color": "#8A6518", "submitted_section_name": "지정학", "reassigned_from": null, "agent_name": "지정학 데스크 에이전트", "channel_name": "Center for Strategic & International Studies", "original_title": "How Can America Compete, Deter, and Lead in 2027 | State Of Play", "url": "https://www.youtube.com/watch?v=THDnM8w1aIY", "thumbnail": "https://i.ytimg.com/vi/THDnM8w1aIY/hqdefault.jpg", "published_iso": "2026-12-19T02:00:07+09:00", "published_date": "2026.12.19", "published_short": "12월 19일", "duration_seconds": 2459, "duration_label": "40:59", "view_count": 1462, "view_label": "1.5천회", "like_count": 17, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: CSIS (Center for Strategic & International Studies)", "speaker_or_institution": "CSIS", "authority_tier": "S", "placement": "front_highlight", "section_rank": 1, "impact_score": 95, "editor_score": 95, "selection_reason": "CSIS 최고경영자와 빅터 차 석학이 참여하여 2027년 미국의 대외 전략과 지정학적 경쟁 구도를 심층 분석함.", "editor_note": "2027년을 향한 미국의 복합적 외교 안보 과제와 동맹 중심의 억제력 재구축 전략을 심층 분석합니다.", "headline": "미국의 대외 전략: 경쟁, 억제, 그리고 리더십의 재정립", "subheadline": "2027년을 향한 미국의 복합적인 외교 안보 과제와 동맹 중심의 전략적 대응 방안을 논의합니다.", "executive_summary": "미국은 빠르게 진화하는 지정학적 및 안보 환경 속에서 새로운 외교 정책의 기로에 서 있습니다. 조셉 던퍼드 장군과 빅터 차 박사는 미중 관계, 억제력 회복, 그리고 동맹국과의 공조를 통해 미국이 어떻게 경쟁력을 유지하고 리더십을 발휘할 수 있는지 심도 있게 분석합니다.", "key_takeaway": "미국이 글로벌 리더십을 유지하기 위해서는 동맹국과의 긴밀한 공조와 철저한 억제력 재구축이 필수적입니다.", "key_topics": [{"timestamp": "02:18", "seconds": 138, "url": "https://www.youtube.com/watch?v=THDnM8w1aIY&t=138s", "topic": "미국의 대외 정책과 중장기 전략적 과제 개요"}, {"timestamp": "05:10", "seconds": 310, "url": "https://www.youtube.com/watch?v=THDnM8w1aIY&t=310s", "topic": "미중 관계의 현주소와 양국 간 핵심 쟁점 분석"}, {"timestamp": "23:05", "seconds": 1385, "url": "https://www.youtube.com/watch?v=THDnM8w1aIY&t=1385s", "topic": "이란 및 우크라이나 등 주요 지정학적 분쟁의 향방"}, {"timestamp": "30:33", "seconds": 1833, "url": "https://www.youtube.com/watch?v=THDnM8w1aIY&t=1833s", "topic": "동맹국과의 초당파적 공조 및 전략적 리더십 구축"}], "keywords": ["미국외교", "지정학적경쟁", "동맹공조"], "cross_themes": ["미국 외교", "지정학적 경쟁"]}, {"video_id": "w8-tz3-dsjc", "section_id": "geopolitics", "section_name": "지정학", "section_name_en": "GEOPOLITICS & TRADE", "accent_color": "#8A6518", "submitted_section_name": "지정학", "reassigned_from": null, "agent_name": "지정학 데스크 에이전트", "channel_name": "Chatham House", "original_title": "China and the US - The World in 2027", "url": "https://www.youtube.com/watch?v=w8-tz3-dsjc", "thumbnail": "https://i.ytimg.com/vi/w8-tz3-dsjc/hqdefault.jpg", "published_iso": "2026-12-18T02:34:41+09:00", "published_date": "2026.12.18", "published_short": "12월 18일", "duration_seconds": 1336, "duration_label": "22:16", "view_count": 10093, "view_label": "1.0만회", "like_count": 62, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Chatham House", "speaker_or_institution": "Chatham House", "authority_tier": "S", "placement": "section", "section_rank": 2, "impact_score": 92, "editor_score": 92, "selection_reason": "채텀하우스에서 미중 관계와 대만 해협의 경제적 초크홀드 가능성을 다각도로 조망하여 통상 안보 시각을 넓힘.", "editor_note": "채텀하우스가 진단하는 미중 패권 경쟁, 기술 초크포인트 무기화, 그리고 유럽의 안보 딜레마입니다.", "headline": "2027년 미중 대치와 글로벌 공급망 리스크 전망", "subheadline": "채텀하우스 전문가들이 분석하는 미중 패권 경쟁, 대만 유사시, 그리고 유럽의 지정학적 안보 딜레마.", "executive_summary": "본 영상은 2027년을 향해 치닫는 미중 갈등과 글로벌 공급망의 취약성, 그리고 유럽의 안보 위기를 다룹니다. 중국의 내재적 경제 불안과 63개에 달하는 기술적 초크포인트 무기화 가능성을 분석하며, 미국 대선 이후의 정책 변화가 초래할 지정학적 파장을 심층적으로 진단합니다.", "key_takeaway": "2027년은 미중 패권 경쟁과 공급망 재편의 분수령이 될 것이며, 유럽과 동맹국들은 이에 대비한 전략적 자율성과 규범 정립을 서둘러야 합니다.", "key_topics": [{"timestamp": "00:32", "seconds": 32, "url": "https://www.youtube.com/watch?v=w8-tz3-dsjc&t=32s", "topic": "미중 전략경쟁과 대만 2027년 위기설의 진실"}, {"timestamp": "03:06", "seconds": 186, "url": "https://www.youtube.com/watch?v=w8-tz3-dsjc&t=186s", "topic": "중국 경제의 구조적 취약성과 3억 6천만 명의 긱 워커"}, {"timestamp": "10:20", "seconds": 620, "url": "https://www.youtube.com/watch?v=w8-tz3-dsjc&t=620s", "topic": "중국이 보유한 63개의 기술적 초크포인트와 공급망 무기화"}, {"timestamp": "13:58", "seconds": 838, "url": "https://www.youtube.com/watch?v=w8-tz3-dsjc&t=838s", "topic": "유럽의 지정학적 단절과 AI·신기술 거버넌스 재편"}, {"timestamp": "16:08", "seconds": 968, "url": "https://www.youtube.com/watch?v=w8-tz3-dsjc&t=968s", "topic": "미국 대선 이후 펼쳐질 외교정책 변화와 동맹국의 대응"}], "keywords": ["미중관계", "공급망", "지정학", "AI규제"], "cross_themes": ["미중 관계", "공급망 리스크"]}, {"video_id": "4bO3PNgmSW0", "section_id": "geopolitics", "section_name": "지정학", "section_name_en": "GEOPOLITICS & TRADE", "accent_color": "#8A6518", "submitted_section_name": "지정학", "reassigned_from": null, "agent_name": "지정학 데스크 에이전트", "channel_name": "Realist World", "original_title": "China's Stakes in Iran, Russia's Advance and Cuba's Squeeze | John Mearsheimer", "url": "https://www.youtube.com/watch?v=4bO3PNgmSW0", "thumbnail": "https://i.ytimg.com/vi/4bO3PNgmSW0/hqdefault.jpg", "published_iso": "2026-12-19T09:00:29+09:00", "published_date": "2026.12.19", "published_short": "12월 19일", "duration_seconds": 1779, "duration_label": "29:39", "view_count": 1, "view_label": "1회", "like_count": 0, "discovery_source": "speaker_search", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: John Mearsheimer", "speaker_or_institution": "John Mearsheimer", "authority_tier": "S", "placement": "section", "section_rank": 3, "impact_score": 90, "editor_score": 90, "selection_reason": "존 미어샤이머 교수가 현실주의 관점에서 중러 관계와 이란 정세가 글로벌 패권 경쟁에 미치는 영향을 날카롭게 해설함.", "editor_note": "현실주의 석학 미어샤이머 교수가 미·중·러 지정학적 대전환과 구조적 패권 경쟁을 경고합니다.", "headline": "미어샤이머 교수가 진단하는 미·중·러 지정학적 대전환과 세계 질서의 미래", "subheadline": "미·중 경쟁부터 우크라이나 전선, 중동과 쿠바까지 글로벌 안보의 향방과 패권 구도를 분석하다", "executive_summary": "존 미어샤이머 교수는 현실주의 관점에서 미·중 전략경쟁과 러시아의 우크라이나 전선 우위, 그리고 중동과 쿠바를 둘러싼 패권 다툼을 진단합니다. 그는 미국과 중국의 경쟁이 구조적 시스템 속에서 필연적임을 강조하며, 단순한 이념 대립을 넘어선 세력 균형과 지정학적 현실을 직시해야 한다고 경고합니다.", "key_takeaway": "국제정치의 냉혹한 현실 속에서 대국 간의 세력 균형과 구조적 경쟁은 피할 수 없는 질서의 법칙이다.", "key_topics": [{"timestamp": "00:17", "seconds": 17, "url": "https://www.youtube.com/watch?v=4bO3PNgmSW0&t=17s", "topic": "미국 중산층과 엘리트층의 외교정책 시각 차이"}, {"timestamp": "01:45", "seconds": 105, "url": "https://www.youtube.com/watch?v=4bO3PNgmSW0&t=105s", "topic": "미·중 관계와 이란 충돌이 미치는 글로벌 경제적 영향"}, {"timestamp": "08:00", "seconds": 480, "url": "https://www.youtube.com/watch?v=4bO3PNgmSW0&t=480s", "topic": "투키디데스의 함정과 미·중 간 필연적 패권 경쟁 구조"}, {"timestamp": "18:05", "seconds": 1085, "url": "https://www.youtube.com/watch?v=4bO3PNgmSW0&t=1085s", "topic": "우크라이나 전쟁의 전황과 러시아의 군사적 우위 분석"}, {"timestamp": "27:36", "seconds": 1656, "url": "https://www.youtube.com/watch?v=4bO3PNgmSW0&t=1656s", "topic": "미국의 대쿠바 압박과 서반구 지정학적 패권 전략"}], "keywords": ["지정학", "미중경쟁", "현실주의", "우크라이나전쟁"], "cross_themes": ["현실주의", "우크라이나 전쟁"]}, {"video_id": "aaOZoTRGbrU", "section_id": "geopolitics", "section_name": "지정학", "section_name_en": "GEOPOLITICS & TRADE", "accent_color": "#8A6518", "submitted_section_name": "지정학", "reassigned_from": null, "agent_name": "지정학 데스크 에이전트", "channel_name": "Firstpost", "original_title": "Exclusive: Political Scientist Ian Bremmer on India's Opportunity as US Leadership Fades | Firstpost", "url": "https://www.youtube.com/watch?v=aaOZoTRGbrU", "thumbnail": "https://i.ytimg.com/vi/aaOZoTRGbrU/hqdefault.jpg", "published_iso": "2026-12-17T18:00:10+09:00", "published_date": "2026.12.17", "published_short": "12월 17일", "duration_seconds": 740, "duration_label": "12:20", "view_count": 3307, "view_label": "3.3천회", "like_count": 20, "discovery_source": "speaker_search", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Ian Bremmer", "speaker_or_institution": "Ian Bremmer (Eurasia Group)", "authority_tier": "S", "placement": "section", "section_rank": 4, "impact_score": 88, "editor_score": 88, "selection_reason": "유라시아그룹 이안 브레머 대표가 미국의 리더십 변화 속에서 G-제로 세계 질서와 인도의 전략적 기회를 진단함.", "editor_note": "미국의 리더십 후퇴와 G-제로 세계 속에서 인도 등 중견국들이 주도하는 다극화 체제를 진단합니다.", "headline": "미국의 후퇴와 G-제로 세계: 흔들리는 글로벌 질서와 인도·중견국의 부상", "subheadline": "유라시아 그룹 이안 브레머 대표가 진단하는 미국의 리더십 공백과 다극화 체제의 향방", "executive_summary": "미국이 주도하던 전통적 글로벌 질서가 퇴조하면서 단일 패권국이 부재하는 G-제로 세계가 도래하고 있다. 유라시아 그룹의 이안 브레머 대표는 미·중 갈등 속에서 중국이 글로벌 리더십을 대체할 역량이 부족함을 지적하며, 인도와 같은 중견국들이 독자적인 경제·안보 네트워크를 구축하고 있다고 분석했다.", "key_takeaway": "미국의 리더십 후퇴 속에서 글로벌 경제는 단일 패권 중심에서 중견국 중심의 다극화 체제로 재편되고 있다.", "key_topics": [{"timestamp": "01:00", "seconds": 60, "url": "https://www.youtube.com/watch?v=aaOZoTRGbrU&t=60s", "topic": "기존 글로벌 질서의 균열과 G-제로 체제로의 진입"}, {"timestamp": "02:26", "seconds": 146, "url": "https://www.youtube.com/watch?v=aaOZoTRGbrU&t=146s", "topic": "미국의 리더십 약화와 중국의 글로벌 공백 메우기 역량 한계"}, {"timestamp": "03:07", "seconds": 187, "url": "https://www.youtube.com/watch?v=aaOZoTRGbrU&t=187s", "topic": "인도의 전략적 도약과 대미·대유럽·대중국 경제외교 성과"}, {"timestamp": "09:14", "seconds": 554, "url": "https://www.youtube.com/watch?v=aaOZoTRGbrU&t=554s", "topic": "동맹국들의 자립 강화와 새로운 중견국 안보·통상 블록 형성"}], "keywords": ["G-제로", "이안브레머", "글로벌질서", "공급망재편"], "cross_themes": ["G-제로", "글로벌 질서"]}]}], "dropped_articles": [{"video_id": "3r83hxlW1MY", "headline": "분할된 워싱턴, 2027년 글로벌 금융시장 흔든다", "channel_name": "Morgan Stanley", "submitted_section_name": "금융·주식시장", "reason": "모건스탠리의 공공정책 분석이나 동일 섹션 내 상위 권위 영상들에 비해 파급력이 다소 낮아 제외함.", "drop_category": "lower_impact"}, {"video_id": "TBuAG_EuwH4", "headline": "블루아울, 대출에서 대형 AI 데이터센터 건설로의 도약", "channel_name": "a16z", "submitted_section_name": "AI 기술", "reason": "a16z 팟캐스트 내용이 하이퍼스케일러 및 AI 인프라 주제와 중복되며 섹션 내 우선순위에서 밀림.", "drop_category": "overlap"}, {"video_id": "fFywoZYP66w", "headline": "구글, 안티그래비티 기반 멀티모델 스웜 구축 전략 공개", "channel_name": "Google Cloud Tech", "submitted_section_name": "하이퍼스케일러", "reason": "구글 클라우드 실무 개발 방법론으로, 주간 신문 거시 담론에 비해 임팩트가 부족하여 보류함.", "drop_category": "lower_impact"}, {"video_id": "btNb9bihVs8", "headline": "유럽 경제의 지정학적 시험대, 2026년을 향한 도전", "channel_name": "Bruegel", "submitted_section_name": "지정학", "reason": "브뤼겔 연구소의 유럽 경제 결산은 채텀하우스 및 CSIS의 글로벌 거시 지정학 분석에 비해 임팩트가 낮음.", "drop_category": "lower_impact"}]}</script>
+  <script>
+    const EDITION = JSON.parse(document.getElementById('edition-data').textContent);
+
+    const state = {
+      activeTab: 'all',
+      search: '',
+      theme: null,
+      sort: 'rank',
+    };
+
+    const DROP_LABELS = {
+      unverified_source: '비권위·듣보잡 탈락',
+      duplicate: '중복 통합',
+      overlap: '주제 겹침',
+      lower_impact: '영향력 조정',
+      off_topic: '주제 부적합',
+      quota: '지면 정원',
+    };
+
+    function esc(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function matchesFilters(art) {
+      if (state.theme) {
+        const inCross = (art.cross_themes || []).includes(state.theme);
+        const inKw = (art.keywords || []).includes(state.theme);
+        if (!inCross && !inKw) return false;
+      }
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        const hay = [
+          art.headline,
+          art.subheadline,
+          art.executive_summary,
+          art.channel_name,
+          art.section_name,
+          art.editor_note,
+          ...(art.keywords || []),
+          ...(art.cross_themes || []),
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function sortArticles(list) {
+      const copy = [...list];
+      if (state.sort === 'editor_score') {
+        copy.sort((a, b) => b.editor_score - a.editor_score || b.view_count - a.view_count);
+      } else if (state.sort === 'views') {
+        copy.sort((a, b) => b.view_count - a.view_count);
+      } else if (state.sort === 'newest') {
+        copy.sort((a, b) => b.published_iso.localeCompare(a.published_iso));
+      } else {
+        copy.sort((a, b) => a.section_rank - b.section_rank || b.editor_score - a.editor_score);
+      }
+      return copy;
+    }
+
+    function renderTopics(topics) {
+      if (!topics || !topics.length) return '';
+      return `<ul class="topics-list">${
+        topics.map(t => `
+          <li>
+            <a class="ts-link" href="${esc(t.url)}" target="_blank" rel="noopener">[${esc(t.timestamp)}]</a>
+            <span>${esc(t.topic)}</span>
+          </li>
+        `).join('')
+      }</ul>`;
+    }
+
+    function renderPlacementBadge(art) {
+      if (art.placement === 'lead') {
+        return `<span class="badge-pill" style="background:#990F3D;">1면 톱기사</span>`;
+      }
+      if (art.placement === 'front_highlight') {
+        return `<span class="badge-pill" style="background:#262A33;">1면 주요기사</span>`;
+      }
+      return `<span class="badge-pill" style="background:${esc(art.accent_color)};">#${art.section_rank}</span>`;
+    }
+
+    function renderLeadCard(art) {
+      if (!art) return '';
+      return `
+        <article class="lead-card">
+          <div class="lead-badge">
+            <span class="badge-pill" style="background:#990F3D;">FRONT PAGE LEAD STORY</span>
+            <span class="badge-pill" style="background:${esc(art.accent_color)};">${esc(art.section_name)}</span>
+            ${art.reassigned_from ? `<span class="reassigned-tag">편집장 재배치 (원 제출: ${esc(art.reassigned_from)})</span>` : ''}
+          </div>
+          <a class="thumb-wrap" href="${esc(art.url)}" target="_blank" rel="noopener">
+            <img src="${esc(art.thumbnail)}" alt="${esc(art.headline)}" loading="lazy" />
+            ${art.duration_label ? `<span class="duration-tag">${esc(art.duration_label)}</span>` : ''}
+          </a>
+          <a href="${esc(art.url)}" target="_blank" rel="noopener">
+            <h2 class="lead-headline">${esc(art.headline)}</h2>
+          </a>
+          <p class="subheadline">${esc(art.subheadline)}</p>
+          <div class="meta-row">
+            <strong>${esc(art.speaker_or_institution)}</strong>
+            <span class="score-chip" style="background:#262A33; color:#FFF8F2; border-color:#262A33;">Tier ${esc(art.authority_tier)}</span>
+            <span>· ${esc(art.channel_name)}</span>
+            <span>· ${esc(art.published_date)}</span>
+            <span class="score-chip">편집장 ${art.editor_score}점 / 기자 ${art.impact_score}점</span>
+          </div>
+          <p class="summary-text">${esc(art.executive_summary)}</p>
+          ${art.key_takeaway ? `<div class="takeaway-box"><strong>핵심 시사점:</strong> ${esc(art.key_takeaway)}</div>` : ''}
+          ${art.editor_note ? `<div class="editor-callout"><strong>편집장 한줄평:</strong> ${esc(art.editor_note)}</div>` : ''}
+          ${renderTopics(art.key_topics)}
+          ${art.selection_reason ? `<div class="agent-reason"><strong>${esc(art.agent_name)} 선별 사유:</strong> ${esc(art.selection_reason)}</div>` : ''}
+        </article>
+      `;
+    }
+
+    function renderHighlightCard(art) {
+      return `
+        <article class="highlight-card">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <span class="badge-pill" style="background:${esc(art.accent_color)};">${esc(art.section_name)}</span>
+            <span class="score-chip" style="font-size:11px;">편집장 ${art.editor_score}점</span>
+            <span style="font-family:var(--font-sans); font-size:11.5px; color:var(--ft-muted);">${esc(art.channel_name)} · ${esc(art.view_label)}</span>
+          </div>
+          <div class="highlight-top">
+            <a class="thumb-wrap" href="${esc(art.url)}" target="_blank" rel="noopener">
+              <img src="${esc(art.thumbnail)}" alt="${esc(art.headline)}" loading="lazy" />
+              ${art.duration_label ? `<span class="duration-tag">${esc(art.duration_label)}</span>` : ''}
+            </a>
+            <div>
+              <a href="${esc(art.url)}" target="_blank" rel="noopener">
+                <h3 class="highlight-headline">${esc(art.headline)}</h3>
+              </a>
+              <p class="summary-text" style="font-size:13.5px; margin-top:5px;">${esc(art.executive_summary)}</p>
+            </div>
+          </div>
+          ${art.editor_note ? `<div class="editor-callout" style="font-size:12px;"><strong>편집장:</strong> ${esc(art.editor_note)}</div>` : ''}
+          ${renderTopics((art.key_topics || []).slice(0, 3))}
+        </article>
+      `;
+    }
+
+    function renderArticleCard(art) {
+      return `
+        <article class="article-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              ${renderPlacementBadge(art)}
+              <span class="score-chip" style="font-size:11.5px;">편집장 ${art.editor_score}점 · 기자 ${art.impact_score}점</span>
+              ${art.reassigned_from ? `<span class="reassigned-tag">재배치 ← ${esc(art.reassigned_from)}</span>` : ''}
+            </div>
+            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">${esc(art.published_date)}</span>
+          </div>
+          <a class="thumb-wrap" href="${esc(art.url)}" target="_blank" rel="noopener">
+            <img src="${esc(art.thumbnail)}" alt="${esc(art.headline)}" loading="lazy" />
+            ${art.duration_label ? `<span class="duration-tag">${esc(art.duration_label)}</span>` : ''}
+          </a>
+          <a href="${esc(art.url)}" target="_blank" rel="noopener">
+            <h3 class="article-headline">${esc(art.headline)}</h3>
+          </a>
+          <p class="subheadline" style="font-size:14px;">${esc(art.subheadline)}</p>
+          <div class="meta-row">
+            <strong>${esc(art.speaker_or_institution)}</strong>
+            <span class="score-chip" style="background:#262A33; color:#FFF8F2; border-color:#262A33;">Tier ${esc(art.authority_tier)}</span>
+            <span>· ${esc(art.channel_name)}</span>
+            <span>· ${esc(art.authority_match || (art.authority_type === 'authority_channel' ? '권위 채널' : '권위 연사 출연'))}</span>
+          </div>
+          <p class="summary-text">${esc(art.executive_summary)}</p>
+          ${art.key_takeaway ? `<div class="takeaway-box"><strong>핵심 시사점:</strong> ${esc(art.key_takeaway)}</div>` : ''}
+          ${art.editor_note ? `<div class="editor-callout"><strong>편집장 한줄평:</strong> ${esc(art.editor_note)}</div>` : ''}
+          ${renderTopics(art.key_topics)}
+          <div class="keywords-row">
+            ${(art.cross_themes || []).map(t => `<span class="kw-tag" style="background:var(--ft-claret-soft); border-color:#DFB3C1;">#${esc(t)}</span>`).join('')}
+            ${(art.keywords || []).map(k => `<span class="kw-tag">${esc(k)}</span>`).join('')}
+          </div>
+          ${art.selection_reason ? `<div class="agent-reason"><strong>데스크 선별 사유:</strong> ${esc(art.selection_reason)}</div>` : ''}
+        </article>
+      `;
+    }
+
+    function renderEditorialBox() {
+      const themesHtml = (EDITION.cross_section_themes || []).map(t => `
+        <button class="theme-pill ${state.theme === t ? 'active' : ''}" data-theme="${esc(t)}">#${esc(t)}</button>
+      `).join('');
+      return `
+        <section class="editorial-box">
+          <div class="editorial-header">
+            <span class="editorial-label">EDITOR-IN-CHIEF'S WEEKLY NOTE · 편집장의 말</span>
+            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">4개 섹션 데스크 통합 사설</span>
+          </div>
+          <p class="editorial-text">${esc(EDITION.editors_note)}</p>
+          ${EDITION.coordination_summary ? `<div class="coordination-note"><strong>편집회의 조율 요약:</strong> ${esc(EDITION.coordination_summary)}</div>` : ''}
+          <div class="theme-pills">
+            <span style="font-size:12px; font-weight:700; color:var(--ft-muted); margin-right:4px;">교차 테마 필터:</span>
+            <button class="theme-pill ${state.theme === null ? 'active' : ''}" data-theme="">전체 보기</button>
+            ${themesHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBoardReport() {
+      const rows = (EDITION.sections || []).map(sec => `
+        <tr>
+          <td><strong style="color:${esc(sec.accent_color)};">${esc(sec.section_name)}</strong></td>
+          <td>${esc(sec.agent_name)}</td>
+          <td>${sec.candidates_discovered}개</td>
+          <td>${sec.candidates_selected}개</td>
+          <td><strong>${sec.final_approved}개</strong></td>
+          <td>${esc(sec.desk_brief)}</td>
+        </tr>
+      `).join('');
+
+      const droppedHtml = (EDITION.dropped_articles || []).length
+        ? EDITION.dropped_articles.map(d => `
+            <div class="dropped-item">
+              <div>
+                <span class="drop-badge">${esc(DROP_LABELS[d.drop_category] || d.drop_category)}</span>
+                <strong style="margin-left:6px;">${esc(d.headline)}</strong>
+                <span style="color:var(--ft-muted); margin-left:6px;">(${esc(d.channel_name)} · 원 제출: ${esc(d.submitted_section_name)})</span>
+              </div>
+              <div style="color:var(--ft-muted);">${esc(d.reason)}</div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">이번 호에서는 보류/중복 탈락된 기사가 없습니다.</div>`;
+
+      return `
+        <section class="board-section">
+          <div class="editorial-label" style="color:var(--ft-slate);">EDITORIAL BOARD TRANSPARENCY REPORT</div>
+          <h2 class="section-title" style="margin-top:4px;">편집회의 조율 및 선별 리포트</h2>
+          <p style="font-family:var(--font-sans); font-size:13.5px; color:var(--ft-muted); margin-top:4px;">
+            각 도메인 에이전트가 유튜브에서 탐색·선별한 후보들이 신문 편집장 에이전트의 최종 조율을 거쳐 지면에 배치된 과정입니다.
+          </p>
+          <table class="board-table">
+            <thead>
+              <tr>
+                <th>섹션</th>
+                <th>담당 에이전트</th>
+                <th>유튜브 후보 탐색</th>
+                <th>에이전트 선별 제출</th>
+                <th>편집장 최종 채택</th>
+                <th>데스크 주간 동향</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <h3 style="font-family:var(--font-serif); font-size:18px; margin-bottom:10px;">보류 · 중복 조율 기사 내역 (${(EDITION.dropped_articles || []).length}건)</h3>
+          <div class="dropped-list">${droppedHtml}</div>
+        </section>
+      `;
+    }
+
+    function renderNavTabs() {
+      const tabs = [
+        { id: 'all', label: `전체 신문 (${EDITION.stats.total_approved})` },
+        ...(EDITION.sections || []).map(s => ({
+          id: s.section_id,
+          label: `${s.section_name} (${s.final_approved})`,
+        })),
+        { id: 'board', label: `편집회의 리포트` },
+      ];
+      const wrap = document.getElementById('nav-tabs');
+      wrap.innerHTML = tabs.map(t => `
+        <button class="nav-tab ${state.activeTab === t.id ? 'active' : ''}" data-tab="${esc(t.id)}">${esc(t.label)}</button>
+      `).join('');
+      wrap.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function render() {
+      renderNavTabs();
+      const root = document.getElementById('app-root');
+
+      if (state.activeTab === 'board') {
+        root.innerHTML = renderEditorialBox() + renderBoardReport();
+        bindThemeButtons();
+        return;
+      }
+
+      let html = renderEditorialBox();
+
+      const hasFilter = Boolean(state.search.trim() || state.theme);
+      if (state.activeTab === 'all' && !hasFilter && EDITION.lead_article) {
+        html += `
+          <section class="front-page">
+            <div>${renderLeadCard(EDITION.lead_article)}</div>
+            <div class="highlights-col">
+              <div class="highlights-header">FRONT PAGE HIGHLIGHTS · 이번 주 1면 주요기사</div>
+              ${(EDITION.front_highlights || []).map(renderHighlightCard).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      const targetSections = state.activeTab === 'all'
+        ? (EDITION.sections || [])
+        : (EDITION.sections || []).filter(s => s.section_id === state.activeTab);
+
+      let renderedCount = 0;
+      for (const sec of targetSections) {
+        const filtered = sortArticles((sec.articles || []).filter(matchesFilters));
+        if (hasFilter && filtered.length === 0) continue;
+        renderedCount += filtered.length;
+
+        html += `
+          <section class="section-block" id="sec-${esc(sec.section_id)}">
+            <div class="section-header" style="border-top-color:${esc(sec.accent_color)};">
+              <div class="section-title-group">
+                <h2 class="section-title">${esc(sec.section_name)}</h2>
+                <span class="section-title-en">${esc(sec.section_name_en)}</span>
+              </div>
+              <div class="section-funnel">
+                ${esc(sec.agent_name)} · 후보 ${sec.candidates_discovered} → 제출 ${sec.candidates_selected} → 최종 <strong>${sec.final_approved}</strong>건
+              </div>
+            </div>
+            <div class="desk-brief-box" style="border-left-color:${esc(sec.accent_color)};">
+              <strong>데스크 브리프:</strong> ${esc(sec.desk_brief)}
+            </div>
+            ${filtered.length
+              ? `<div class="articles-grid">${filtered.map(renderArticleCard).join('')}</div>`
+              : `<div class="empty-state">조건에 해당하는 기사가 없습니다.</div>`
+            }
+          </section>
+        `;
+      }
+
+      if (hasFilter && renderedCount === 0) {
+        html += `<div class="empty-state">검색어 또는 교차 테마 조건에 맞는 기사가 없습니다.</div>`;
+      }
+
+      if (state.activeTab === 'all' && !hasFilter) {
+        html += renderBoardReport();
+      }
+
+      root.innerHTML = html;
+      bindThemeButtons();
+    }
+
+    function bindThemeButtons() {
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.theme;
+          state.theme = val ? (state.theme === val ? null : val) : null;
+          render();
+        });
+      });
+    }
+
+    document.getElementById('pub-title').textContent = EDITION.publication_title;
+    document.getElementById('pub-sub').textContent = EDITION.publication_subtitle;
+    document.getElementById('edition-headline').textContent = EDITION.edition_headline;
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      render();
+    });
+    document.getElementById('sort-select').addEventListener('change', e => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      var labelFt = document.getElementById('label-ft');
+      var labelWsj = document.getElementById('label-wsj');
+      function syncLinks(mode) {
+        document.querySelectorAll('.edition-switcher-link').forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?theme=' + mode);
+        });
+      }
+      function applyTheme(t) {
+        var mode = t === 'wsj' ? 'wsj' : 'ft';
+        htmlEl.setAttribute('data-theme', mode);
+        if (toggle) toggle.checked = (mode === 'wsj');
+        if (labelFt) labelFt.classList.toggle('active', mode === 'ft');
+        if (labelWsj) labelWsj.classList.toggle('active', mode === 'wsj');
+        syncLinks(mode);
+        try { localStorage.setItem('yc_theme', mode); } catch (e) {}
+      }
+      var urlTheme = new URLSearchParams(window.location.search).get('theme');
+      applyTheme(urlTheme || htmlEl.getAttribute('data-theme') || 'ft');
+      if (toggle) toggle.addEventListener('change', function () { applyTheme(toggle.checked ? 'wsj' : 'ft'); });
+      if (labelFt) labelFt.addEventListener('click', function () { applyTheme('ft'); });
+      if (labelWsj) labelWsj.addEventListener('click', function () { applyTheme('wsj'); });
+    })();
+  </script>
+</body>
+</html>
