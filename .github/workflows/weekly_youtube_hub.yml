@@ -16,6 +16,7 @@ on:
           - "all"
           - "channels_only"
           - "agent_only"
+          - "ai_tech_only"
       since_last_saturday:
         description: "Collect from previous Saturday 10:00 KST (--since-last-saturday)"
         required: false
@@ -137,10 +138,55 @@ jobs:
             output/weekly_youtube_curation_agent_*.eml
           if-no-files-found: error
 
+  # Stage 1C: Standalone Weekly AI Technology Brief (Videos + Papers, runs in parallel)
+  curation-ai-tech:
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'ai_tech_only' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Weekly AI Technology Brief (Videos + Papers)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          DAYS="${{ github.event.inputs.days || '7' }}"
+          ARGS="--days $DAYS --output output/weekly_ai_tech_brief.html"
+          if [ "${{ github.event.inputs.since_last_saturday || 'true' }}" = "true" ]; then
+            ARGS="$ARGS --since-last-saturday"
+          fi
+          if [ "${{ github.event.inputs.refresh }}" = "true" ]; then
+            ARGS="$ARGS --refresh"
+          fi
+          python weekly_ai_tech_brief.py $ARGS
+
+      - name: Upload AI Tech Brief Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: edition-ai-tech
+          path: |
+            output/weekly_ai_tech_brief.html
+            output/weekly_ai_tech_brief_*.html
+          if-no-files-found: error
+
   # Stage 2 (Fan-in): Build unified docs/index.html ONCE and push ONCE (zero race conditions!)
   publish-hub:
-    needs: [curation-channels, curation-agent]
-    if: ${{ always() && (needs.curation-channels.result == 'success' || needs.curation-agent.result == 'success') }}
+    needs: [curation-channels, curation-agent, curation-ai-tech]
+    if: ${{ always() && (needs.curation-channels.result == 'success' || needs.curation-agent.result == 'success' || needs.curation-ai-tech.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -165,6 +211,13 @@ jobs:
           name: edition-agent
           path: output
 
+      - name: Download AI Tech Brief Artifact
+        if: ${{ needs.curation-ai-tech.result == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: edition-ai-tech
+          path: output
+
       - name: Sync docs/ and build unified Hub index.html
         run: |
           mkdir -p docs
@@ -173,6 +226,9 @@ jobs:
           fi
           if [ -f output/weekly_youtube_curation_agent.html ]; then
             cp output/weekly_youtube_curation_agent.html docs/weekly_youtube_curation_agent.html
+          fi
+          if [ -f output/weekly_ai_tech_brief.html ]; then
+            cp output/weekly_ai_tech_brief.html docs/weekly_ai_tech_brief.html
           fi
           python build_hub_index.py --dir docs
 

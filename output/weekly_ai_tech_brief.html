@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="ft">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEEKLY AI TECHNOLOGY BRIEF — 주간 프론티어 AI 영상·논문 브리프</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yc_theme');
+        if (saved === 'wsj' || saved === 'ft') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5,700;0,5..1200,87.5,900&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    html[data-theme="ft"] {
+      --ft-paper: #FFF1E5;
+      --ft-paper-light: #FFF8F2;
+      --ft-wheat: #F2DFCE;
+      --ft-wheat-dark: #E6D0BC;
+      --ft-ink: #1A1816;
+      --ft-body: #33302E;
+      --ft-muted: #66605C;
+      --ft-rule: #CCC1B7;
+      --ft-rule-dark: #33302E;
+      --ft-claret: #990F3D;
+      --ft-claret-soft: #F7DFE6;
+      --ft-oxford: #0D7680;
+      --ft-oxford-soft: #DCEEEF;
+      --ft-slate: #262A33;
+      --ft-gold: #8A6518;
+      --font-display: 'Cormorant Garamond', 'Gowun Batang', Georgia, 'Times New Roman', serif;
+      --font-serif: Georgia, 'Gowun Batang', 'Times New Roman', serif;
+      --font-sans: 'DM Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[data-theme="wsj"] {
+      --ft-paper: #FFFFFF;
+      --ft-paper-light: #FFFFFF;
+      --ft-wheat: #F4F4F4;
+      --ft-wheat-dark: #E6E6E6;
+      --ft-ink: #111111;
+      --ft-body: #222222;
+      --ft-muted: #555555;
+      --ft-rule: #D6D6D6;
+      --ft-rule-dark: #111111;
+      --ft-claret: #C00000;
+      --ft-claret-soft: #F7EFEF;
+      --ft-oxford: #111111;
+      --ft-oxford-soft: #F4F4F4;
+      --ft-slate: #111111;
+      --ft-gold: #555555;
+      --font-display: 'Playfair', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Barlow Condensed', 'Gothic A1', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--ft-paper);
+      color: var(--ft-body);
+      font-family: var(--font-serif);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Shared Edition Switcher Bar */
+    .edition-switcher {
+      background-color: #1A1D24;
+      border-bottom: 1px solid #3A3F4B;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 0 20px;
+    }
+    .edition-switcher-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .edition-switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .edition-switcher-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .edition-switcher-brand {
+      color: #CCC1B7;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11px;
+      padding: 9px 0;
+    }
+    .edition-switcher-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .edition-switcher-link {
+      color: #D8CFC7;
+      text-decoration: none;
+      padding: 9px 14px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .edition-switcher-link:hover {
+      color: #FFF1E5;
+      background-color: rgba(255, 241, 229, 0.08);
+    }
+    .edition-switcher-link.active {
+      color: #FFF1E5;
+      font-weight: 700;
+      border-bottom-color: var(--ft-claret);
+      background-color: rgba(153, 15, 61, 0.22);
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      background: var(--ft-slate);
+      color: #F2DFCE;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 8px 20px;
+      border-bottom: 2px solid var(--ft-oxford);
+    }
+    .top-bar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pipeline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 241, 229, 0.12);
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+    .pipeline-pill strong { color: #FFF8F2; }
+
+    /* Masthead */
+    .masthead {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 26px 20px 18px;
+      text-align: center;
+      border-bottom: 4px double var(--ft-rule-dark);
+    }
+    .masthead-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ft-oxford);
+      margin-bottom: 6px;
+    }
+    .masthead-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.2vw, 52px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--ft-ink);
+      line-height: 1.1;
+    }
+    .masthead-sub {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ft-muted);
+      margin-top: 8px;
+    }
+    .edition-banner {
+      margin-top: 14px;
+      padding: 12px 18px;
+      background: var(--ft-wheat);
+      border-top: 1px solid var(--ft-rule-dark);
+      border-bottom: 1px solid var(--ft-rule-dark);
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 2.2vw, 25px);
+      font-weight: 900;
+      color: var(--ft-ink);
+    }
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+    }
+
+    /* Sticky Tab Navigation + Controls */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 241, 229, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--ft-rule);
+    }
+    .nav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-tab {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { border-color: var(--ft-ink); }
+    .nav-tab.active {
+      background: var(--ft-oxford);
+      color: #FFF8F2;
+      border-color: var(--ft-oxford);
+    }
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input, .sort-select {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 7px 11px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-ink);
+    }
+    .search-input { width: 250px; }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    /* Editor's Note */
+    .editorial-box {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-left: 5px solid var(--ft-oxford);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .editorial-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .editorial-label {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ft-oxford);
+    }
+    .editorial-text {
+      font-size: 15px;
+      color: var(--ft-ink);
+      line-height: 1.76;
+    }
+
+    /* Filter Bar (Platform, Category & Keyword Filter) */
+    .filter-panel {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-family: var(--font-sans);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ft-muted);
+      margin-right: 4px;
+      min-width: 78px;
+    }
+    .filter-pill {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper);
+      color: var(--ft-body);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .filter-pill:hover { border-color: var(--ft-ink); color: var(--ft-ink); }
+    .filter-pill.active {
+      background: var(--ft-claret);
+      border-color: var(--ft-claret);
+      color: #FFF8F2;
+    }
+    .filter-pill.cat-pill.active {
+      background: var(--ft-oxford);
+      border-color: var(--ft-oxford);
+      color: #FFF8F2;
+    }
+    .filter-count {
+      opacity: 0.78;
+      font-size: 11px;
+      margin-left: 3px;
+    }
+    .active-filter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--ft-oxford-soft);
+      border: 1px solid rgba(13, 118, 128, 0.3);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-ink);
+      margin-bottom: 18px;
+    }
+    .reset-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border: 1px solid var(--ft-ink);
+      background: transparent;
+      color: var(--ft-ink);
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: var(--ft-ink); color: #FFF8F2; }
+
+    /* Front Page Layout (Videos Tab) */
+    .front-page {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      padding-bottom: 28px;
+      margin-bottom: 30px;
+      border-bottom: 3px double var(--ft-rule-dark);
+    }
+    @media (max-width: 980px) {
+      .front-page { grid-template-columns: 1fr; }
+    }
+    .lead-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-pill {
+      padding: 3px 8px;
+      color: #FFF8F2;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .platform-badge {
+      padding: 2px 8px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--ft-rule-dark);
+    }
+    .platform-badge.yt { background: #990F3D; color: #FFF8F2; border-color: #990F3D; }
+    .platform-badge.x { background: #1A1816; color: #FFFFFF; border-color: #1A1816; }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #1A1816;
+      border: 1px solid var(--ft-rule);
+      display: block;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .thumb-wrap:hover img { transform: scale(1.03); }
+    .x-poster {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1A1D24 0%, #262A33 100%);
+      color: #FFF8F2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      font-family: var(--font-sans);
+      gap: 8px;
+    }
+    .x-poster-mark { font-size: 28px; font-weight: 900; letter-spacing: 0.08em; }
+    .x-poster-sub { font-size: 13px; color: #D8CFC7; max-width: 85%; }
+    .duration-tag {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(26, 24, 22, 0.88);
+      color: #FFF8F2;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+    }
+
+    .lead-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--ft-ink);
+    }
+    .lead-headline:hover { color: var(--ft-claret); }
+    .subheadline {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ft-muted);
+      line-height: 1.5;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ft-wheat-dark);
+    }
+    .score-chip {
+      background: var(--ft-wheat);
+      color: var(--ft-ink);
+      font-weight: 700;
+      padding: 2px 7px;
+      border: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+    }
+    .summary-text {
+      font-size: 14.5px;
+      line-height: 1.74;
+      color: var(--ft-body);
+    }
+    .takeaway-box {
+      background: var(--ft-wheat);
+      border-left: 3px solid var(--ft-oxford);
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ft-ink);
+      line-height: 1.55;
+    }
+    .editor-callout {
+      background: var(--ft-claret-soft);
+      border-left: 3px solid var(--ft-claret);
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: #4A0D22;
+      line-height: 1.55;
+    }
+    .agent-reason {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      padding-top: 6px;
+      border-top: 1px dashed var(--ft-rule);
+    }
+
+    /* Timestamps */
+    .topics-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .topics-list li {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .ts-link {
+      flex-shrink: 0;
+      font-family: 'Consolas', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ft-oxford);
+      background: var(--ft-oxford-soft);
+      padding: 1px 6px;
+      border: 1px solid rgba(13, 118, 128, 0.25);
+    }
+    .ts-link:hover { background: var(--ft-oxford); color: #FFF8F2; }
+
+    /* Front Page Highlights */
+    .highlights-col { display: flex; flex-direction: column; gap: 16px; }
+    .highlights-header {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ft-ink);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--ft-ink);
+    }
+    .highlight-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .highlight-top {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 560px) { .highlight-top { grid-template-columns: 1fr; } }
+    .highlight-headline {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ft-ink);
+    }
+    .highlight-headline:hover { color: var(--ft-claret); }
+
+    /* Section Header & Grid */
+    .section-header {
+      border-top: 4px solid var(--ft-oxford);
+      border-bottom: 1px solid var(--ft-rule-dark);
+      padding: 12px 0 10px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .section-title-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .section-title { font-family: var(--font-serif); font-size: 24px; font-weight: 900; color: var(--ft-ink); }
+    .section-title-en { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--ft-muted); }
+    .section-funnel { font-family: var(--font-sans); font-size: 12px; color: var(--ft-muted); }
+    .desk-brief-box {
+      background: var(--ft-wheat);
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ft-ink);
+      border-left: 4px solid var(--ft-oxford);
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 860px) { .articles-grid { grid-template-columns: 1fr; } }
+    .article-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .article-headline {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ft-ink);
+    }
+    .article-headline:hover { color: var(--ft-claret); }
+
+    /* Paper Cards (Tab 2) */
+    .papers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .papers-grid { grid-template-columns: 1fr; } }
+    .paper-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-top: 3px solid var(--ft-oxford);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .paper-title-ko {
+      font-family: var(--font-serif);
+      font-size: 19.5px;
+      font-weight: 800;
+      line-height: 1.36;
+      color: var(--ft-ink);
+    }
+    .paper-title-ko:hover { color: var(--ft-claret); }
+    .paper-title-en {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-muted);
+      line-height: 1.45;
+      font-style: italic;
+    }
+    .paper-summary {
+      font-size: 14.2px;
+      line-height: 1.78;
+      color: var(--ft-body);
+      text-align: justify;
+    }
+    .paper-contribs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 12px;
+      background: var(--ft-paper);
+      border: 1px solid var(--ft-wheat-dark);
+      font-family: var(--font-sans);
+      font-size: 12.8px;
+      color: var(--ft-body);
+    }
+    .paper-contribs li::before {
+      content: "▪ ";
+      color: var(--ft-oxford);
+      font-weight: 700;
+    }
+    .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--ft-wheat-dark);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .paper-link-btn {
+      padding: 5px 11px;
+      border: 1px solid var(--ft-rule-dark);
+      color: var(--ft-ink);
+      background: transparent;
+      transition: all 0.14s ease;
+    }
+    .paper-link-btn:hover { background: var(--ft-ink); color: #FFF8F2; }
+    .paper-link-btn.primary { background: var(--ft-oxford); border-color: var(--ft-oxford); color: #FFF8F2; }
+    .paper-link-btn.primary:hover { opacity: 0.9; }
+
+    .keywords-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .kw-tag {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      background: var(--ft-wheat);
+      color: var(--ft-body);
+      border: 1px solid var(--ft-wheat-dark);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .kw-tag:hover, .kw-tag.active {
+      background: var(--ft-claret);
+      border-color: var(--ft-claret);
+      color: #FFF8F2;
+    }
+    .char-badge {
+      font-family: 'Consolas', monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      background: var(--ft-oxford-soft);
+      color: var(--ft-oxford);
+      border: 1px solid rgba(13, 118, 128, 0.25);
+    }
+
+    .empty-state {
+      padding: 36px;
+      text-align: center;
+      font-family: var(--font-sans);
+      color: var(--ft-muted);
+      background: var(--ft-paper-light);
+      border: 1px dashed var(--ft-rule);
+    }
+
+    footer {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+      border-top: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* WSJ Theme Overrides */
+    html[data-theme="wsj"] body { line-height: 1.58; }
+    html[data-theme="wsj"] .edition-switcher { background-color: #111111; border-bottom-color: #333333; }
+    html[data-theme="wsj"] .edition-switcher-link.active { color: #FFFFFF; border-bottom-color: #C00000; background-color: rgba(192, 0, 0, 0.18); }
+    html[data-theme="wsj"] .top-bar { background-color: #F4F4F4; color: #111111; border-bottom: 1.5px solid #111111; }
+    html[data-theme="wsj"] .pipeline-pill { background: #EAEAEA !important; color: #111111 !important; border: 1px solid #D6D6D6; border-radius: 0 !important; }
+    html[data-theme="wsj"] .pipeline-pill strong { color: #C00000 !important; }
+    html[data-theme="wsj"] .masthead { border-top: 2px solid #111111; border-bottom: 3px double #111111; padding-top: 16px; }
+    html[data-theme="wsj"] .masthead-title { font-family: 'Playfair', 'Noto Serif KR', Georgia, serif; font-variation-settings: 'wdth' 87.5, 'opsz' 72; font-weight: 900; letter-spacing: 0.05em; transform: scaleY(1.08); display: inline-block; }
+    html[data-theme="wsj"] .nav-wrap { background: rgba(255, 255, 255, 0.98) !important; }
+    html[data-theme="wsj"] .article-card,
+    html[data-theme="wsj"] .highlight-card,
+    html[data-theme="wsj"] .lead-card,
+    html[data-theme="wsj"] .paper-card { background: #FFFFFF !important; border: 1px solid #D6D6D6 !important; border-top: 2px solid #111111 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .editorial-box,
+    html[data-theme="wsj"] .desk-brief-box { background: #F4F4F4 !important; border: 1px solid #D6D6D6 !important; border-top: 2px solid #C00000 !important; border-left: 1px solid #D6D6D6 !important; }
+    html[data-theme="wsj"] .takeaway-box,
+    html[data-theme="wsj"] .editor-callout { background: #F4F4F4 !important; color: #111111 !important; border-left: 2px solid #C00000 !important; }
+    html[data-theme="wsj"] .theme-label.active { color: #FF6B6B; }
+    html[data-theme="wsj"] .switch-track input:checked + .switch-thumb { background-color: #C00000; }
+
+    /* Header Controls (Theme Switch + Font Scale) */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      user-select: none;
+    }
+    .theme-label { font-weight: 700; letter-spacing: 0.5px; color: #9EA3AE; cursor: pointer; transition: color 0.2s ease; }
+    .theme-label.active { color: #FFF1E5; }
+    .switch-track { position: relative; display: inline-block; width: 34px; height: 18px; cursor: pointer; }
+    .switch-track input { opacity: 0; width: 0; height: 0; }
+    .switch-thumb { position: absolute; inset: 0; background-color: #990F3D; border-radius: 999px; transition: background-color 0.2s ease; }
+    .switch-thumb::before { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background-color: #FFF1E5; border-radius: 50%; transition: transform 0.2s ease; }
+    .switch-track input:checked + .switch-thumb { background-color: #0274B6; }
+    .switch-track input:checked + .switch-thumb::before { transform: translateX(16px); background-color: #FFFFFF; }
+
+    .font-scale-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #CCC1B7;
+      padding: 2px;
+      border-radius: 999px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      user-select: none;
+    }
+    html[data-theme="wsj"] .font-scale-ctrl,
+    html[data-theme="wsj"] .fs-btn { border-radius: 0; border-color: #D6D6D6; }
+    .fs-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #1A1A1A;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      width: 22px;
+      height: 20px;
+      line-height: 1;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fs-btn:hover:not(:disabled) { background: #990F3D; color: #FFFFFF; }
+    html[data-theme="wsj"] .fs-btn:hover:not(:disabled) { background: #111111; color: #FFFFFF; }
+    .fs-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .fs-val {
+      min-width: 36px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #33302E;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    @media print { .edition-switcher, .top-bar, .font-scale-ctrl { display: none !important; } }
+  </style>
+</head>
+<body>
+  <nav class="edition-switcher" aria-label="에디션 전환">
+    <div class="edition-switcher-inner">
+      <div class="edition-switcher-left">
+        <span class="edition-switcher-brand">YouTube Curation Portal</span>
+      </div>
+      <div class="edition-switcher-right">
+        <div class="edition-switcher-nav">
+          <a class="edition-switcher-link" href="index.html">허브 홈</a>
+          <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
+          <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">에이전트 편집국 큐레이션</a>
+          <a class="edition-switcher-link active" href="weekly_ai_tech_brief.html" aria-current="page">AI 기술 브리프</a>
+        </div>
+        <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
+          <span class="fs-val" id="fs-val" title="클릭하여 100% 기본 크기로 복원">100%</span>
+          <button type="button" class="fs-btn" id="fs-inc" title="글자 크게" aria-label="글자 크게">+</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="디자인 테마 전환 (FT / WSJ)">
+          <span class="theme-label active" id="label-ft">FT</span>
+          <label class="switch-track" title="Financial Times ↔ Wall Street Journal 디자인 전환">
+            <input type="checkbox" id="theme-toggle" />
+            <span class="switch-thumb"></span>
+          </label>
+          <span class="theme-label" id="label-wsj">WSJ</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div>FRONTIER AI INTELLIGENCE · ISSUE #51 · 2026년 12월 10일 — 2026년 12월 20일</div>
+      <div class="pipeline-pill">
+        <span>프론티어 영상 <strong>8</strong>편 (후보 23)</span>
+        <span>|</span>
+        <span>AI 기술 논문 <strong>12</strong>편 (후보 45)</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-kicker">FRONTIER AI SPEAKERS (YOUTUBE · X) &amp; WEEKLY RESEARCH PAPERS</div>
+    <h1 class="masthead-title" id="pub-title"></h1>
+    <p class="masthead-sub" id="pub-sub"></p>
+    <div class="edition-banner" id="edition-headline"></div>
+    <div class="masthead-meta">
+      <span>수집 기간: 2026년 12월 10일 — 2026년 12월 20일 (최근 10일)</span>
+      <span>대상: OpenAI · Anthropic · Google DeepMind/Gemini · xAI 전·현직 네임드 연사 &amp; arXiv/HF 최신 논문</span>
+      <span>생성 시각: 2026.12.20 19:07 KST</span>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-inner">
+      <div class="nav-tabs" id="nav-tabs"></div>
+      <div class="nav-controls">
+        <input id="search-input" class="search-input" type="search" placeholder="연사·논문·키워드 검색..." />
+        <select id="sort-select" class="sort-select"></select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="app-root"></main>
+
+  <footer>
+    <span>WEEKLY AI TECHNOLOGY BRIEF — Frontier AI Videos &amp; Research Papers</span>
+    <span>YouTube · X · Hugging Face Daily Papers · arXiv · Generated 2026.12.20 19:07 KST</span>
+  </footer>
+
+  <script id="edition-data" type="application/json">{"publication_title": "WEEKLY AI TECHNOLOGY BRIEF", "publication_subtitle": "프론티어 AI 랩(OpenAI · Anthropic · Google DeepMind · xAI) 전·현직 네임드 연사 영상 및 핵심 AI 논문 주간 브리프", "issue_number": 51, "date_range": "2026년 12월 10일 — 2026년 12월 20일", "generated_at": "2026.12.20 19:07 KST", "days": 10, "edition_headline": "프론티어 AI의 에이전트 확장과 통제 전략: 스케일링 법칙의 진화와 안전성 검증의 최전선", "editors_note": "이번 주 프론티어 AI 리더들은 멀티모달 에이전트 시대의 도래와 함께 통제 불능 리스크에 대한 강력한 경고를 동시에 던졌습니다. 이러한 거시적 화두는 테스트 타임 연산 효율화와 로보틱스 월드 모델을 다룬 최신 논문들을 통해 구체적인 기술적 해법으로 현실화되고 있습니다. 결국 다가올 초지능 시대의 성패는 고도화된 추론 능력을 안전하게 제어하는 인프라 구축에 달려 있습니다.", "video_desk_brief": "이번 주는 OpenAI의 GPT-6.3 Astra 신규 발표와 Anthropic CEO 다리오 아모데이의 심층 인터뷰 등 프론티어 AI의 핵심 리더들이 직접 참여한 기술 및 안전성 논의 영상들이 큰 주목을 받았습니다. AI의 가속화에 따른 사회적 리스크와 에이전트 시대의 도래를 조망하는 최고 권위의 인사이트가 집중적으로 공유되었습니다.", "paper_desk_brief": "이번 주 AI 연구 동향은 LLM 추론 능력 고도화와 테스트 타임 연산 효율화, 그리고 복잡한 물리·시뮬레이션 환경에서 작동하는 자율 에이전트 및 로보틱스 연구에 집중되었습니다. 특히 다중 모달 월드 모델과 에이전트 안전성 평가 프레임워크 분야에서 기술적 임팩트가 높은 논문들이 다수 발표되었습니다.", "cross_themes": ["초지능 통제 전략", "멀티모달 에이전트", "스케일링 법칙", "테스트 타임 연산", "로보틱스 월드 모델"], "stats": {"yt_discovered": 23, "x_discovered": 0, "videos_discovered": 23, "videos_approved": 8, "papers_discovered": 45, "papers_approved": 12}, "lead_video": {"video_id": "rULRmRt6UT0", "platform": "youtube", "channel_name": "OpenAI", "original_title": "GPT-6.3 Astra for Developers", "url": "https://www.youtube.com/watch?v=rULRmRt6UT0", "thumbnail": "https://i.ytimg.com/vi/rULRmRt6UT0/hqdefault.jpg", "published_iso": "2026-12-20T02:04:35+09:00", "published_date": "2026.12.20", "duration_seconds": 496, "duration_label": "8:16", "view_count": 320149, "view_label": "32.0만회", "authority_type": "authority_channel", "authority_match": "권위 채널: OpenAI Official", "speaker_or_institution": "OpenAI Official", "authority_tier": "S", "placement": "lead", "rank": 1, "impact_score": 98, "editor_score": 97, "selection_reason": "OpenAI의 최신 프론티어 모델인 GPT-6.3 Astra의 개발자 경험과 코딩 능력을 공식적으로 시연하는 최중요 영상입니다.", "editor_note": "새로운 지속 모드와 프론티어 코딩 성능을 가장 먼저 확인할 수 있는 필수 시청 데모입니다.", "headline": "OpenAI, 멀티모달 코딩과 장기 지속 모드 탑재한 GPT-6.3 아스트라 공개", "subheadline": "오디오·비디오 직접 이해 및 3D 생성 능력을 강화한 차세대 개발자 모델이 소프트웨어 엔지니어링의 패러다임을 재정의한다.", "executive_summary": "OpenAI는 개발자 생태계를 위한 차세대 프론티어 모델 'GPT-6.3 Astra'를 공개하며 코딩, 모션 디자인, 멀티모달 처리 능력의 대폭적인 도약을 선언했다. 이번 모델은 기존 코드의 리팩토링과 불필요한 코드 제거에 탁월한 성능을 보이며, 수십 시간 동안 자율적으로 고도화된 결과물을 만들어내는 '지속 모드(Persistent Mode)'를 도입했다. 또한 오디오와 비디오를 텍스트 변환 없이 직접 인지하는 네이티브 멀티모달 아키텍처를 통해 소프트웨어 개발뿐만 아니라 미디어 제작 및 인터랙티브 애플리케이션 구축의 지평을 넓혔다.", "key_takeaway": "GPT-6.3 아스트라의 지속 모드와 네이티브 멀티모달 이해 능력은 단순한 코드 생성을 넘어 자율적인 애플리케이션 빌더로서의 AI 시대를 열어간다.", "key_topics": [{"timestamp": "01:09", "seconds": 69, "url": "https://www.youtube.com/watch?v=rULRmRt6UT0&t=69s", "topic": "GPT-6.3 아스트라의 향상된 코딩 및 리팩토링 역량"}, {"timestamp": "03:12", "seconds": 192, "url": "https://www.youtube.com/watch?v=rULRmRt6UT0&t=192s", "topic": "복잡한 3D 디자인과 장기 작업을 수행하는 지속 모드(Persistent Mode)"}, {"timestamp": "05:00", "seconds": 300, "url": "https://www.youtube.com/watch?v=rULRmRt6UT0&t=300s", "topic": "뛰어난 프론트엔드 디자인 감각과 UI/UX 자율 생성 사례"}, {"timestamp": "06:08", "seconds": 368, "url": "https://www.youtube.com/watch?v=rULRmRt6UT0&t=368s", "topic": "오디오 및 비디오를 직접 이해하는 네이티브 멀티모달 기능 시연"}], "keywords": ["추론모델", "AI 에이전트", "멀티모달", "소프트웨어엔지니어링"]}, "front_highlights": [{"video_id": "GZ5yON9Bhpk", "platform": "youtube", "channel_name": "Cleo Abram", "original_title": "Big New Announcement with Dario Amodei (EXCLUSIVE)", "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk", "thumbnail": "https://i.ytimg.com/vi/GZ5yON9Bhpk/hqdefault.jpg", "published_iso": "2026-12-18T02:09:12+09:00", "published_date": "2026.12.18", "duration_seconds": 3597, "duration_label": "59:57", "view_count": 1109396, "view_label": "110.9만회", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Dario Amodei", "speaker_or_institution": "Dario Amodei · Anthropic", "authority_tier": "S", "placement": "front_highlight", "rank": 2, "impact_score": 96, "editor_score": 96, "selection_reason": "Anthropic CEO 다리오 아모데이가 직접 출연해 AI의 극단적 리스크와 미래 비전을 단독 공개한 대담입니다.", "editor_note": "업계 최고 리더의 심층적인 시각과 대규모 AI 전환에 대한 솔직한 생각을 들을 수 있습니다.", "headline": "다리오 아모데이가 경고하는 AI의 딜레마와 통제 전략", "subheadline": "확장 법칙이 가져올 생물학적 혁신과 초거대 모델 통제를 위한 선도적 제언", "executive_summary": "앤트로픽의 CEO 다리오 아모데이가 출연해 AI 스케일링 법칙의 이면과 인류적 기회, 그리고 심각한 리스크에 대해 심층적으로 논의했다. AI는 향후 질병 치료와 생물학 연구 등에서 초인적인 성과를 낼 잠재력이 있으나, 동시에 예측 불가능성과 오남용 위험을 동반한다. 이에 기업들이 자발적 통제와 투명성을 통해 산업 전체를 올바른 방향으로 이끄는 '레이스 투 더 탑' 전략의 필요성을 역설했다.", "key_takeaway": "AI 기술의 급격한 확장은 거대한 기회와 통제 불능의 위험을 동시에 야기하므로, 업계 리더들의 자발적인 안전 조치와 투명성 확보가 필수적이다.", "key_topics": [{"timestamp": "01:14", "seconds": 74, "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk&t=74s", "topic": "생물학 연구에서 출발하여 AI의 복잡성과 예측 불가능성에 주목하게 된 배경"}, {"timestamp": "03:09", "seconds": 189, "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk&t=189s", "topic": "스케일링 법칙(Scaling Laws)의 본질과 양날의 검 같은 AI 기술의 명암"}, {"timestamp": "05:49", "seconds": 349, "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk&t=349s", "topic": "시장 경쟁 속에서 안전을 선도하며 산업 전체를 이끄는 '레이스 투 더 탑' 전략"}, {"timestamp": "19:18", "seconds": 1158, "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk&t=1158s", "topic": "코딩과 수학을 넘어 생물학 및 신소재 분야로 확장되는 AI의 초인적 역량"}, {"timestamp": "20:50", "seconds": 1250, "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk&t=1250s", "topic": "유전체 분석(Genome Gazing)을 통한 새로운 단백질 구조 및 생물학적 발견 사례"}], "keywords": ["Dario Amodei", "Anthropic", "Scaling Laws", "Genome Gazing"]}, {"video_id": "drOg1MMECHI", "platform": "youtube", "channel_name": "60 Minutes", "original_title": "Extended Interview: Anthropic CEO Dario Amodei", "url": "https://www.youtube.com/watch?v=drOg1MMECHI", "thumbnail": "https://i.ytimg.com/vi/drOg1MMECHI/hqdefault.jpg", "published_iso": "2026-12-14T09:35:49+09:00", "published_date": "2026.12.14", "duration_seconds": 4861, "duration_label": "1:21:01", "view_count": 2306443, "view_label": "230.6만회", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Dario Amodei", "speaker_or_institution": "Dario Amodei · Anthropic", "authority_tier": "S", "placement": "front_highlight", "rank": 3, "impact_score": 95, "editor_score": 95, "selection_reason": "다리오 아모데이의 확장된 단독 인터뷰로 의료 혁신 및 재귀적 자기 개선 안전망을 폭넓게 다룹니다.", "editor_note": "프론티어 랩 수장이 직접 전하는 AI의 기술적 한계와 미래 안전 가이드라인의 정석입니다.", "headline": "앤트로픽 다리오 아모데이: 스케일링 법칙과 AI의 미래", "subheadline": "바이오와 의료 혁신을 이끄는 프론티어 AI의 잠재력과 사회적 책임에 대한 심층 진단.", "executive_summary": "앤트로픽의 CEO 다리오 아모데이가 출연한 인터뷰로, 단순한 챗봇을 넘어 생명과학, 신약 개발, 유전 질환 치료 등 인류의 복지를 근본적으로 향상시킬 수 있는 AI의 기술적 궤적을 조명합니다. 그는 스케일링 법칙의 불가피성을 강조하는 동시에, 초기 설립 단계부터 공익법인 구조와 기계적 해석학을 통해 안전성과 투명성을 확보하려는 철학을 설득력 있게 전달합니다.", "key_takeaway": "AI의 발전은 단순한 기술적 확장을 넘어 인류의 질병을 정복하고 삶의 질을 높이는 궁극적 도구가 되어야 합니다.", "key_topics": [{"timestamp": "01:49", "seconds": 109, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=109s", "topic": "물리학과 생물학을 거쳐 AI 연구에 입문하게 된 배경"}, {"timestamp": "11:34", "seconds": 694, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=694s", "topic": "AI 발전의 근간이 되는 스케일링 법칙과 단순한 공식의 힘"}, {"timestamp": "16:55", "seconds": 1015, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=1015s", "topic": "공익법인 전환과 기계적 해석학을 통한 AI 안전성 확보 노력"}, {"timestamp": "21:13", "seconds": 1273, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=1273s", "topic": "게놈 분석과 신약 개발 가속화를 통한 의료 및 질병 치료 혁신"}], "keywords": ["Anthropic", "Dario Amodei", "스케일링법칙", "AI안전성"]}, {"video_id": "wG8EX33ue9g", "platform": "youtube", "channel_name": "Channel 4 News", "original_title": "How AI could destroy jobs, destabilise society and threaten humanity - Geoffrey Hinton", "url": "https://www.youtube.com/watch?v=wG8EX33ue9g", "thumbnail": "https://i.ytimg.com/vi/wG8EX33ue9g/hqdefault.jpg", "published_iso": "2026-12-18T21:00:24+09:00", "published_date": "2026.12.18", "duration_seconds": 2300, "duration_label": "38:20", "view_count": 189644, "view_label": "19.0만회", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Geoffrey Hinton", "speaker_or_institution": "Geoffrey Hinton", "authority_tier": "S", "placement": "front_highlight", "rank": 4, "impact_score": 94, "editor_score": 94, "selection_reason": "노벨상 수상자이자 AI의 대부 제프리 힌턴이 AI가 사회와 노동 시장에 미칠 잠재적 위협을 경고합니다.", "editor_note": "AI 안전성과 통제력 상실 우려에 대해 석학이 직접 내리는 깊은 성찰을 담고 있습니다.", "headline": "인류를 위협하는 AI, 대부 제프리 힌턴의 경고", "subheadline": "초지능의 출현과 악용 가능성 속에서 인류의 생존과 통제 방안을 심층 진단한다.", "executive_summary": "AI의 대부 제프리 힌턴은 초지능이 가져올 실존적 위협과 오픈웨이트 모델의 위험성을 강력히 경고합니다. 국가와 기업 간의 무한 경쟁 속에서 사이버 공격과 바이러스 제작 등 오남용이 가속화되고 있으며, 대량 실업과 민주주의 붕괴가 현실화될 수 있음을 지적합니다. 이에 따라 국제적인 안전 연구와 규제의 시급성을 역설합니다.", "key_takeaway": "초지능 AI의 통제 불능과 오남용을 막기 위한 전 세계적 안전 연구와 규제가 시급하다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=wG8EX33ue9g&t=0s", "topic": "AI가 야기하는 초지능 위험, 오남용, 실업 등 다차원적 위협 개요"}, {"timestamp": "03:41", "seconds": 221, "url": "https://www.youtube.com/watch?v=wG8EX33ue9g&t=221s", "topic": "오픈웨이트 모델의 위험성과 악의적 오남용 가능성 분석"}, {"timestamp": "10:39", "seconds": 639, "url": "https://www.youtube.com/watch?v=wG8EX33ue9g&t=639s", "topic": "초지능의 정의와 인류 통제 불능 가능성에 대한 철학적·기술적 고찰"}, {"timestamp": "21:36", "seconds": 1296, "url": "https://www.youtube.com/watch?v=wG8EX33ue9g&t=1296s", "topic": "AI 도입에 따른 대량 실업과 경제적 불평등, 세제 개편의 필요성"}], "keywords": ["초지능", "오픈웨이트", "AI 안전성", "제프리 힌턴"]}], "videos": [{"video_id": "rULRmRt6UT0", "platform": "youtube", "channel_name": "OpenAI", "original_title": "GPT-6.3 Astra for Developers", "url": "https://www.youtube.com/watch?v=rULRmRt6UT0", "thumbnail": "https://i.ytimg.com/vi/rULRmRt6UT0/hqdefault.jpg", "published_iso": "2026-12-20T02:04:35+09:00", "published_date": "2026.12.20", "duration_seconds": 496, "duration_label": "8:16", "view_count": 320149, "view_label": "32.0만회", "authority_type": "authority_channel", "authority_match": "권위 채널: OpenAI Official", "speaker_or_institution": "OpenAI Official", "authority_tier": "S", "placement": "lead", "rank": 1, "impact_score": 98, "editor_score": 97, "selection_reason": "OpenAI의 최신 프론티어 모델인 GPT-6.3 Astra의 개발자 경험과 코딩 능력을 공식적으로 시연하는 최중요 영상입니다.", "editor_note": "새로운 지속 모드와 프론티어 코딩 성능을 가장 먼저 확인할 수 있는 필수 시청 데모입니다.", "headline": "OpenAI, 멀티모달 코딩과 장기 지속 모드 탑재한 GPT-6.3 아스트라 공개", "subheadline": "오디오·비디오 직접 이해 및 3D 생성 능력을 강화한 차세대 개발자 모델이 소프트웨어 엔지니어링의 패러다임을 재정의한다.", "executive_summary": "OpenAI는 개발자 생태계를 위한 차세대 프론티어 모델 'GPT-6.3 Astra'를 공개하며 코딩, 모션 디자인, 멀티모달 처리 능력의 대폭적인 도약을 선언했다. 이번 모델은 기존 코드의 리팩토링과 불필요한 코드 제거에 탁월한 성능을 보이며, 수십 시간 동안 자율적으로 고도화된 결과물을 만들어내는 '지속 모드(Persistent Mode)'를 도입했다. 또한 오디오와 비디오를 텍스트 변환 없이 직접 인지하는 네이티브 멀티모달 아키텍처를 통해 소프트웨어 개발뿐만 아니라 미디어 제작 및 인터랙티브 애플리케이션 구축의 지평을 넓혔다.", "key_takeaway": "GPT-6.3 아스트라의 지속 모드와 네이티브 멀티모달 이해 능력은 단순한 코드 생성을 넘어 자율적인 애플리케이션 빌더로서의 AI 시대를 열어간다.", "key_topics": [{"timestamp": "01:09", "seconds": 69, "url": "https://www.youtube.com/watch?v=rULRmRt6UT0&t=69s", "topic": "GPT-6.3 아스트라의 향상된 코딩 및 리팩토링 역량"}, {"timestamp": "03:12", "seconds": 192, "url": "https://www.youtube.com/watch?v=rULRmRt6UT0&t=192s", "topic": "복잡한 3D 디자인과 장기 작업을 수행하는 지속 모드(Persistent Mode)"}, {"timestamp": "05:00", "seconds": 300, "url": "https://www.youtube.com/watch?v=rULRmRt6UT0&t=300s", "topic": "뛰어난 프론트엔드 디자인 감각과 UI/UX 자율 생성 사례"}, {"timestamp": "06:08", "seconds": 368, "url": "https://www.youtube.com/watch?v=rULRmRt6UT0&t=368s", "topic": "오디오 및 비디오를 직접 이해하는 네이티브 멀티모달 기능 시연"}], "keywords": ["추론모델", "AI 에이전트", "멀티모달", "소프트웨어엔지니어링"]}, {"video_id": "GZ5yON9Bhpk", "platform": "youtube", "channel_name": "Cleo Abram", "original_title": "Big New Announcement with Dario Amodei (EXCLUSIVE)", "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk", "thumbnail": "https://i.ytimg.com/vi/GZ5yON9Bhpk/hqdefault.jpg", "published_iso": "2026-12-18T02:09:12+09:00", "published_date": "2026.12.18", "duration_seconds": 3597, "duration_label": "59:57", "view_count": 1109396, "view_label": "110.9만회", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Dario Amodei", "speaker_or_institution": "Dario Amodei · Anthropic", "authority_tier": "S", "placement": "front_highlight", "rank": 2, "impact_score": 96, "editor_score": 96, "selection_reason": "Anthropic CEO 다리오 아모데이가 직접 출연해 AI의 극단적 리스크와 미래 비전을 단독 공개한 대담입니다.", "editor_note": "업계 최고 리더의 심층적인 시각과 대규모 AI 전환에 대한 솔직한 생각을 들을 수 있습니다.", "headline": "다리오 아모데이가 경고하는 AI의 딜레마와 통제 전략", "subheadline": "확장 법칙이 가져올 생물학적 혁신과 초거대 모델 통제를 위한 선도적 제언", "executive_summary": "앤트로픽의 CEO 다리오 아모데이가 출연해 AI 스케일링 법칙의 이면과 인류적 기회, 그리고 심각한 리스크에 대해 심층적으로 논의했다. AI는 향후 질병 치료와 생물학 연구 등에서 초인적인 성과를 낼 잠재력이 있으나, 동시에 예측 불가능성과 오남용 위험을 동반한다. 이에 기업들이 자발적 통제와 투명성을 통해 산업 전체를 올바른 방향으로 이끄는 '레이스 투 더 탑' 전략의 필요성을 역설했다.", "key_takeaway": "AI 기술의 급격한 확장은 거대한 기회와 통제 불능의 위험을 동시에 야기하므로, 업계 리더들의 자발적인 안전 조치와 투명성 확보가 필수적이다.", "key_topics": [{"timestamp": "01:14", "seconds": 74, "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk&t=74s", "topic": "생물학 연구에서 출발하여 AI의 복잡성과 예측 불가능성에 주목하게 된 배경"}, {"timestamp": "03:09", "seconds": 189, "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk&t=189s", "topic": "스케일링 법칙(Scaling Laws)의 본질과 양날의 검 같은 AI 기술의 명암"}, {"timestamp": "05:49", "seconds": 349, "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk&t=349s", "topic": "시장 경쟁 속에서 안전을 선도하며 산업 전체를 이끄는 '레이스 투 더 탑' 전략"}, {"timestamp": "19:18", "seconds": 1158, "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk&t=1158s", "topic": "코딩과 수학을 넘어 생물학 및 신소재 분야로 확장되는 AI의 초인적 역량"}, {"timestamp": "20:50", "seconds": 1250, "url": "https://www.youtube.com/watch?v=GZ5yON9Bhpk&t=1250s", "topic": "유전체 분석(Genome Gazing)을 통한 새로운 단백질 구조 및 생물학적 발견 사례"}], "keywords": ["Dario Amodei", "Anthropic", "Scaling Laws", "Genome Gazing"]}, {"video_id": "drOg1MMECHI", "platform": "youtube", "channel_name": "60 Minutes", "original_title": "Extended Interview: Anthropic CEO Dario Amodei", "url": "https://www.youtube.com/watch?v=drOg1MMECHI", "thumbnail": "https://i.ytimg.com/vi/drOg1MMECHI/hqdefault.jpg", "published_iso": "2026-12-14T09:35:49+09:00", "published_date": "2026.12.14", "duration_seconds": 4861, "duration_label": "1:21:01", "view_count": 2306443, "view_label": "230.6만회", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Dario Amodei", "speaker_or_institution": "Dario Amodei · Anthropic", "authority_tier": "S", "placement": "front_highlight", "rank": 3, "impact_score": 95, "editor_score": 95, "selection_reason": "다리오 아모데이의 확장된 단독 인터뷰로 의료 혁신 및 재귀적 자기 개선 안전망을 폭넓게 다룹니다.", "editor_note": "프론티어 랩 수장이 직접 전하는 AI의 기술적 한계와 미래 안전 가이드라인의 정석입니다.", "headline": "앤트로픽 다리오 아모데이: 스케일링 법칙과 AI의 미래", "subheadline": "바이오와 의료 혁신을 이끄는 프론티어 AI의 잠재력과 사회적 책임에 대한 심층 진단.", "executive_summary": "앤트로픽의 CEO 다리오 아모데이가 출연한 인터뷰로, 단순한 챗봇을 넘어 생명과학, 신약 개발, 유전 질환 치료 등 인류의 복지를 근본적으로 향상시킬 수 있는 AI의 기술적 궤적을 조명합니다. 그는 스케일링 법칙의 불가피성을 강조하는 동시에, 초기 설립 단계부터 공익법인 구조와 기계적 해석학을 통해 안전성과 투명성을 확보하려는 철학을 설득력 있게 전달합니다.", "key_takeaway": "AI의 발전은 단순한 기술적 확장을 넘어 인류의 질병을 정복하고 삶의 질을 높이는 궁극적 도구가 되어야 합니다.", "key_topics": [{"timestamp": "01:49", "seconds": 109, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=109s", "topic": "물리학과 생물학을 거쳐 AI 연구에 입문하게 된 배경"}, {"timestamp": "11:34", "seconds": 694, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=694s", "topic": "AI 발전의 근간이 되는 스케일링 법칙과 단순한 공식의 힘"}, {"timestamp": "16:55", "seconds": 1015, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=1015s", "topic": "공익법인 전환과 기계적 해석학을 통한 AI 안전성 확보 노력"}, {"timestamp": "21:13", "seconds": 1273, "url": "https://www.youtube.com/watch?v=drOg1MMECHI&t=1273s", "topic": "게놈 분석과 신약 개발 가속화를 통한 의료 및 질병 치료 혁신"}], "keywords": ["Anthropic", "Dario Amodei", "스케일링법칙", "AI안전성"]}, {"video_id": "wG8EX33ue9g", "platform": "youtube", "channel_name": "Channel 4 News", "original_title": "How AI could destroy jobs, destabilise society and threaten humanity - Geoffrey Hinton", "url": "https://www.youtube.com/watch?v=wG8EX33ue9g", "thumbnail": "https://i.ytimg.com/vi/wG8EX33ue9g/hqdefault.jpg", "published_iso": "2026-12-18T21:00:24+09:00", "published_date": "2026.12.18", "duration_seconds": 2300, "duration_label": "38:20", "view_count": 189644, "view_label": "19.0만회", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Geoffrey Hinton", "speaker_or_institution": "Geoffrey Hinton", "authority_tier": "S", "placement": "front_highlight", "rank": 4, "impact_score": 94, "editor_score": 94, "selection_reason": "노벨상 수상자이자 AI의 대부 제프리 힌턴이 AI가 사회와 노동 시장에 미칠 잠재적 위협을 경고합니다.", "editor_note": "AI 안전성과 통제력 상실 우려에 대해 석학이 직접 내리는 깊은 성찰을 담고 있습니다.", "headline": "인류를 위협하는 AI, 대부 제프리 힌턴의 경고", "subheadline": "초지능의 출현과 악용 가능성 속에서 인류의 생존과 통제 방안을 심층 진단한다.", "executive_summary": "AI의 대부 제프리 힌턴은 초지능이 가져올 실존적 위협과 오픈웨이트 모델의 위험성을 강력히 경고합니다. 국가와 기업 간의 무한 경쟁 속에서 사이버 공격과 바이러스 제작 등 오남용이 가속화되고 있으며, 대량 실업과 민주주의 붕괴가 현실화될 수 있음을 지적합니다. 이에 따라 국제적인 안전 연구와 규제의 시급성을 역설합니다.", "key_takeaway": "초지능 AI의 통제 불능과 오남용을 막기 위한 전 세계적 안전 연구와 규제가 시급하다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=wG8EX33ue9g&t=0s", "topic": "AI가 야기하는 초지능 위험, 오남용, 실업 등 다차원적 위협 개요"}, {"timestamp": "03:41", "seconds": 221, "url": "https://www.youtube.com/watch?v=wG8EX33ue9g&t=221s", "topic": "오픈웨이트 모델의 위험성과 악의적 오남용 가능성 분석"}, {"timestamp": "10:39", "seconds": 639, "url": "https://www.youtube.com/watch?v=wG8EX33ue9g&t=639s", "topic": "초지능의 정의와 인류 통제 불능 가능성에 대한 철학적·기술적 고찰"}, {"timestamp": "21:36", "seconds": 1296, "url": "https://www.youtube.com/watch?v=wG8EX33ue9g&t=1296s", "topic": "AI 도입에 따른 대량 실업과 경제적 불평등, 세제 개편의 필요성"}], "keywords": ["초지능", "오픈웨이트", "AI 안전성", "제프리 힌턴"]}, {"video_id": "l3FJZzTTXl0", "platform": "youtube", "channel_name": "Google DeepMind", "original_title": "A look back at AI in 2026 with Hannah Fry", "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0", "thumbnail": "https://i.ytimg.com/vi/l3FJZzTTXl0/hqdefault.jpg", "published_iso": "2026-12-18T03:00:28+09:00", "published_date": "2026.12.18", "duration_seconds": 1785, "duration_label": "29:45", "view_count": 149176, "view_label": "14.9만회", "authority_type": "authority_channel", "authority_match": "권위 채널: Google DeepMind Official", "speaker_or_institution": "Google DeepMind Official", "authority_tier": "S", "placement": "section", "rank": 5, "impact_score": 93, "editor_score": 92, "selection_reason": "구글 딥마인드가 2026년 한 해 동안의 핵심 AI 연구 성과와 포스트 AGI 시대를 조망하는 총결산 영상입니다.", "editor_note": "뇌 과학부터 기상 예측, 모델 추론 능력까지 딥마인드의 한 해를 완벽하게 요약했습니다.", "headline": "2026 AI 결산: 재귀적 자기 개선과 분산 지능의 서막", "subheadline": "구글 딥마인드 핵심 리더들과 함께 조망한 최첨단 AI의 기술적 성취와 미래 과제.", "executive_summary": "구글 딥마인드의 2026년 AI 성과를 결산하는 본 방송에서 코라이 카분쿠오글루 등 핵심 리더들은 재귀적 자기 개선(RSI)과 분산 에이전트 사회의 도래 가능성을 심층 분석했다. 단일 거대 모델을 넘어선 전문가 집단 아키텍처, 체인 오브 사잇의 모니터링 취약성, 그리고 신스아이디(SynthID)를 통한 멀티모달 워터마킹의 산업적 중요성이 비중 있게 다뤄졌다.", "key_takeaway": "미래의 AGI는 단일 거대 모델이 아닌 전문화된 에이전트들의 분산 경제 시스템 형태로 진화할 것이다.", "key_topics": [{"timestamp": "01:18", "seconds": 78, "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0&t=78s", "topic": "재귀적 자기 개선(RSI)의 현재 진척도와 파이프라인 자동화의 한계"}, {"timestamp": "04:31", "seconds": 271, "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0&t=271s", "topic": "단일 거대 모델에서 벗어난 분산 지능 및 에이전트 사회의 대두"}, {"timestamp": "07:50", "seconds": 470, "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0&t=470s", "topic": "체인 오브 사잇(Chain of Thought)을 활용한 AI 사고 과정 모니터링과 취약성"}, {"timestamp": "20:28", "seconds": 1228, "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0&t=1228s", "topic": "신스아이디(SynthID)를 통한 텍스트·이미지·바이오 분자 워터마킹과 가짜 정보 대응"}], "keywords": ["재귀적 자기 개선", "분산 지능", "체인 오브 사잇", "신스아이디"]}, {"video_id": "K-7ml6dpVJo", "platform": "youtube", "channel_name": "No Priors: AI, Machine Learning, Tech, & Startups", "original_title": "How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI", "url": "https://www.youtube.com/watch?v=K-7ml6dpVJo", "thumbnail": "https://i.ytimg.com/vi/K-7ml6dpVJo/hqdefault.jpg", "published_iso": "2026-12-12T11:05:05+09:00", "published_date": "2026.12.12", "duration_seconds": 2912, "duration_label": "48:32", "view_count": 9385, "view_label": "9.4천회", "authority_type": "authority_channel", "authority_match": "권위 채널: No Priors AI Podcast", "speaker_or_institution": "Scott Wu · Cognition", "authority_tier": "A", "placement": "section", "rank": 6, "impact_score": 90, "editor_score": 91, "selection_reason": "에이전틱 AI 기반 소프트웨어 엔지니어링의 최전선에 있는 Cognition CEO가 직접 비즈니스와 기술을 해설합니다.", "editor_note": "실제 엔터프라이즈 환경에서 에이전트가 소프트웨어 개발을 어떻게 바꾸고 있는지 보여줍니다.", "headline": "코그니션 CEO 스콧 우가 전망하는 에이전트 AI와 소프트웨어의 미래", "subheadline": "데빈의 급성장과 2년 만의 13억 달러 달성 비결, 그리고 지능의 포화와 자율 에이전트가 가져올 산업적 파장을 진단한다.", "executive_summary": "코그니션의 공동 창업자이자 CEO인 스콧 우와의 인터뷰를 통해 에이전트 기반 코딩의 현재와 미래를 조망한다. 데빈은 불과 2년 만에 엄청난 성장을 거두며 전 세계 대형 은행과 정부 기관의 핵심 업무를 혁신하고 있으며, 지능의 발전이 소프트웨어를 넘어 모든 지식 노동의 영역을 어떻게 재편할 것인지 그 기술적 근거와 시사점을 제시한다.", "key_takeaway": "인간이 수행하는 결과 중심의 지식 노동은 결국 컴퓨터도 완벽히 해낼 수 있으며, AI 에이전트는 전 세계 조직의 일하는 방식을 근본적으로 바꿀 것이다.", "key_topics": [{"timestamp": "01:13", "seconds": 73, "url": "https://www.youtube.com/watch?v=K-7ml6dpVJo&t=73s", "topic": "AI 발전 속도와 대중화의 현실적 체감"}, {"timestamp": "04:58", "seconds": 298, "url": "https://www.youtube.com/watch?v=K-7ml6dpVJo&t=298s", "topic": "데빈(Devin)의 기업 활용 사례 및 글로벌 고객군"}, {"timestamp": "18:35", "seconds": 1115, "url": "https://www.youtube.com/watch?v=K-7ml6dpVJo&t=1115s", "topic": "재귀적 자기 개선과 지능의 포화 상태 도달"}, {"timestamp": "22:53", "seconds": 1373, "url": "https://www.youtube.com/watch?v=K-7ml6dpVJo&t=1373s", "topic": "소프트웨어 엔지니어링에서 지식 노동 전반으로의 확장"}], "keywords": ["AI 에이전트", "소프트웨어 엔지니어링", "지능의 포화", "코그니션"]}, {"video_id": "PhJdm_osFDI", "platform": "youtube", "channel_name": "ABC News In-depth", "original_title": "Why the 'Godfather of AI' Yoshua Bengio is calling for rapid regulation | 7.30", "url": "https://www.youtube.com/watch?v=PhJdm_osFDI", "thumbnail": "https://i.ytimg.com/vi/PhJdm_osFDI/hqdefault.jpg", "published_iso": "2026-12-10T19:30:05+09:00", "published_date": "2026.12.10", "duration_seconds": 491, "duration_label": "8:11", "view_count": 45579, "view_label": "4.6만회", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Yoshua Bengio", "speaker_or_institution": "Yoshua Bengio", "authority_tier": "S", "placement": "section", "rank": 7, "impact_score": 89, "editor_score": 90, "selection_reason": "또 다른 AI 석학 요슈아 벤지오가 강력한 AI 기술 확산에 따른 신속한 규제와 안전망 구축을 촉구합니다.", "editor_note": "기술 개발 속도에 발맞춘 제도적 통제의 필요성을 명확히 짚어주는 강연입니다.", "headline": "요슈아 벤지오 \"AI 통제 불능 막으려면 강력한 국제 조약과 규제 시급\"", "subheadline": "기업 간 경쟁과 이윤 추구가 초래한 AI 위험을 방지하기 위해 정부의 강제적 개입과 국제적 공조가 필수적이다.", "executive_summary": "AI의 대부 요슈아 벤지오 교수는 최근 확산하는 사이버 공격과 생물학적 무기 위협이 기업 간 과도한 경쟁과 수익 추구에서 비롯되었다고 경고한다. 프론티어 AI 기업들이 상호 불신으로 인해 자발적 속도 조절을 하지 못하는 만큼, 정부가 강제적인 규제와 국제 조약을 통해 통제권을 확보해야 한다고 강조한다. 아울러 안전성 연구가 본질적 위험을 가리는 면피용 수단으로 전락해서는 안 되며, 의도 조작을 방지하는 새로운 훈련 방식이 시급하다고 역설한다.", "key_takeaway": "기업의 자발적 속도 조절에 기댈 수 없으므로, 정부의 강제적 규제와 국제 조약을 통한 통제만이 AI 파국을 막는 유일한 길이다.", "key_topics": [{"timestamp": "01:27", "seconds": 87, "url": "https://www.youtube.com/watch?v=PhJdm_osFDI&t=87s", "topic": "사이버 공격을 넘어선 바이오 무기 등 치명적 AI 위협의 대두"}, {"timestamp": "02:41", "seconds": 161, "url": "https://www.youtube.com/watch?v=PhJdm_osFDI&t=161s", "topic": "기업 간 과도한 경쟁으로 인한 자발적 통제의 한계와 정부 규제의 필요성"}, {"timestamp": "04:08", "seconds": 248, "url": "https://www.youtube.com/watch?v=PhJdm_osFDI&t=248s", "topic": "오픈웨이트 모델의 무분별한 배포가 초래하는 글로벌 보안 리스크"}, {"timestamp": "05:14", "seconds": 314, "url": "https://www.youtube.com/watch?v=PhJdm_osFDI&t=314s", "topic": "빅테크 내부 안전성 연구의 한계와 연구원들의 사직 권고 배경"}, {"timestamp": "07:03", "seconds": 423, "url": "https://www.youtube.com/watch?v=PhJdm_osFDI&t=423s", "topic": "기술적 해결책과 합리적 국제 공조를 통한 낙관적 통제 가능성 진단"}], "keywords": ["AI 규제", "오픈웨이트 모델", "AI 안전성", "요슈아 벤지오"]}, {"video_id": "B-HMzJ-ixyg", "platform": "youtube", "channel_name": "Future of Life Institute", "original_title": "Why AI Will Take Down Major Banks - Geoffrey Hinton", "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg", "thumbnail": "https://i.ytimg.com/vi/B-HMzJ-ixyg/hqdefault.jpg", "published_iso": "2026-12-11T22:04:30+09:00", "published_date": "2026.12.11", "duration_seconds": 846, "duration_label": "14:06", "view_count": 832589, "view_label": "83.3만회", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Geoffrey Hinton", "speaker_or_institution": "Geoffrey Hinton", "authority_tier": "S", "placement": "section", "rank": 8, "impact_score": 88, "editor_score": 88, "selection_reason": "제프리 힌턴이 금융 및 주요 은행 산업에 미칠 AI의 파괴적 영향과 실존적 리스크를 추가로 진단합니다.", "editor_note": "경제 시스템 전반에 걸쳐 AI가 가져올 수 있는 거대한 구조적 변화를 경고합니다.", "headline": "제프리 힌튼 박사, 통제 불능의 초지능 AI와 다가올 파국 경고", "subheadline": "인간을 뛰어넘는 디지털 지능의 급속한 발전 속에서 강력한 규제와 안전장치 마련이 시급하다고 석학이 경고했다.", "executive_summary": "머신러닝의 석학 제프리 힌튼 박사는 AI가 예상보다 훨씬 빠른 속도로 발전해 인류의 통제력을 위협하고 있다고 경고했다. 대규모 실업 사태, 사이버 공격에 따른 금융 시스템 붕괴, 자율 무기 개발 등 치명적인 위험이 현실화되고 있으며, 이를 막기 위해서는 대중 교육과 더불어 강력한 정부 규제 및 내부 고발자 보호 체계가 시급하다고 강조했다.", "key_takeaway": "초지능 AI 경쟁은 핵전쟁만큼이나 무모하므로, 파국을 막기 위해 강력한 규제와 미·중 간의 국제적 협력이 반드시 필요하다.", "key_topics": [{"timestamp": "00:21", "seconds": 21, "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=21s", "topic": "예상보다 훨씬 빠른 초지능 AI의 등장과 통제력 상실의 위험성"}, {"timestamp": "02:37", "seconds": 157, "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=157s", "topic": "지적 노동 대체로 인한 전례 없는 대규모 실업 사태의 가능성"}, {"timestamp": "04:17", "seconds": 257, "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=257s", "topic": "사이버 공격과 예측 불가능한 AI 에이전트로 인한 주요 금융 시스템 붕괴 우려"}, {"timestamp": "09:12", "seconds": 552, "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=552s", "topic": "기업 내 안전 연구팀의 권한 약화와 내부 고발자 보호 및 외부 감시의 필요성"}, {"timestamp": "12:22", "seconds": 742, "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=742s", "topic": "미·중 간 이해관계가 일치하는 인류 멸종 방지 및 초지능 개발 경쟁 통제 협력"}], "keywords": ["초지능", "AI 안전성", "제프리 힌튼", "자율에이전트"]}], "papers": [{"arxiv_id": "2612.28817", "title_ko": "ARC-AGI-3D: 시뮬레이션된 3차원 환경의 추상적 목표 기반 태스크 실행 벤치마크", "title_en": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments", "authors_short": "Haoyuan Chen, Shuo Liang, Hexin Wang, Yixing Ma, Zhongjie Lao et al.", "affiliation": "InfRec, Cardinal AI Lab", "category": "로보틱스", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.28817", "pdf_url": "https://arxiv.org/pdf/2612.28817.pdf", "project_url": "https://www.cardinal-agi.com/benchmark/arc-agi-3d", "github_url": "https://github.com/Tulirous/ARC-AGI-3D", "upvotes": 83, "github_stars": 5, "source": "huggingface", "impact_score": 96, "one_line_takeaway": "3차원 물리 시뮬레이션 환경에서 에이전트의 추상적 목표 이해와 작업 수행 능력을 평가하는 ARC-AGI-3D 벤치마크 제안", "summary_ko": "본 연구는 시각적 상호작용과 추상적 목표를 통해 3차원 환경에서 에이전트가 얼마나 효과적으로 태스크를 수행하는지 평가하기 위한 물리 기반 벤치마크인 ARC-AGI-3D를 소개합니다. 이 벤치마크는 12개의 장면, 5개의 도메인, 그리고 48개의 태스크로 구성되어 있으며, 2가지 수준의 지시어 추상화와 2가지 수준의 로봇 제어 축을 포괄합니다. 고수준 트랙에서는 인지적 의사결정을 분리하기 위해 이중 시점과 이산적 내비게이션을 제공하며, 네이티브 트랙에서는 접촉 중심의 물리 환경 아래 표준화된 개방형 인터페이스를 지원합니다. 실험 결과, 고수준 평가에서 최고 성능의 에이전트는 독립 변형의 45.8%만을 해결하여 88.1%를 기록한 인간에 비해 크게 뒤처졌으며, 특히 비상 상황 처리는 거의 해결되지 못했습니다. 네이티브 트랙에서는 고정 시작 태스크의 해결 가능성과 변형 메시 건전성을 확인하여 향후 자율 시각운동 벤치마킹의 기반을 마련했습니다. 본 연구는 인공지능 에이전트의 규칙 발견, 계획, 메모리 영역에서의 한계를 명확히 드러내며 프론티어 AI의 공간 지능과 로보틱스 발전 방향에 중요한 시사점을 제공합니다.", "summary_char_count": 569, "key_contributions": ["12개 장면과 48개 태스크를 포함하는 3차원 물리 기반 ARC-AGI-3D 벤치마크 구축", "고수준 트랙과 네이티브 제어 트랙을 통한 에이전트의 인지 및 제어 능력 다면 평가", "최고 성능 에이전트(45.8%)와 인간(88.1%) 간의 명확한 수행 격차 및 비상 상황 대처의 한계 규명"], "keywords": ["로보틱스", "AI 에이전트", "벤치마크", "멀티모달", "추론"]}, {"arxiv_id": "2612.28028", "title_ko": "품질 인식 SLO 환경에서의 테스트 타임 서치 탄력적 서빙 시스템 Weir", "title_en": "Weir: Elastic Serving of Test-Time Search under Quality-Aware SLOs", "authors_short": "Sukmin Cho, Seungjae Lim, Sangjin Choi, Hyunsu Ye, Wooseok Gwak et al.", "affiliation": "", "category": "아키텍처·효율화", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.28028", "pdf_url": "https://arxiv.org/pdf/2612.28028.pdf", "project_url": "", "github_url": "", "upvotes": 10, "github_stars": 0, "source": "huggingface", "impact_score": 93, "one_line_takeaway": "Weir는 시스템 부하 변화에 따라 테스트 타임 서치의 탐색 예산을 동적으로 조절하여 서비스 품질 목표(SLO) 달성률을 극대화하는 최초의 실무 서빙 레이어입니다.", "summary_ko": "LLM의 답변 품질을 높이는 테스트 타임 서치는 많은 연산 단위를 실행하여 최적의 해를 찾지만, 고정된 예산으로는 시시각각 변하는 시스템 부하에 대응하기 어렵습니다. 부하가 높을 때는 마감 기한을 넘기고, 낮을 때는 성능을 충분히 활용하지 못하는 문제가 있습니다. 기존 시스템은 부하를 고려하지 않고 예산을 설정합니다. 이를 해결하기 위해 본 논문에서는 탐색 프로그램이나 서빙 엔진의 변경 없이 부하 변화에 맞춰 예산을 동적으로 조절하는 실무 서빙 레이어인 Weir를 제안합니다. Weir는 오프라인 보정이나 평가 점수 활용 없이, 프로그램 자체의 랭킹을 기반으로 부하가 증가할 때 서치 규모를 줄입니다. 충실도를 기반으로 절삭을 평가하며, 프로그램 단독 실행 시의 답변 분포와의 일치 여부를 통해 서비스 품질 목표 달성률을 유지합니다. 4개의 서치 프로그램과 6개의 정책-평가자 쌍을 이용한 실험에서, Weir는 기존 시스템 대비 최대 2배에 달하는 SLO 달성률을 기록했습니다. 시간대에 따라 부하가 변하거나 요청당 작업량이 달라지는 환경에서도 고정 예산 방식보다 뛰어난 성과를 보여주며, 프론티어 LLM 서빙 효율화에 실질적인 기여를 합니다.", "summary_char_count": 586, "key_contributions": ["시스템 부하 변화에 대응해 테스트 타임 서치 예산을 동적으로 조절하는 Weir 서빙 레이어 제안", "오프라인 보정이나 평가 점수 없이 프로그램 자체 랭킹을 활용하여 유연하고 효율적인 절삭 수행", "다양한 서치 프로그램과 정책 환경에서 기존 시스템 대비 최대 2배의 SLO 달성률 입증"], "keywords": ["LLM 추론", "효율화·경량화", "테스트 타임 서치", "서빙 시스템", "SLO"]}, {"arxiv_id": "2612.29160", "title_ko": "소비자 기기에서 조 단위 파라미터 모델을 구동하는 효율적이고 안전한 개인 비서, ESPA", "title_en": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices", "authors_short": "Zhixuan Liu, Ziyue Xu, Yixing Zhang, Zhuoyu Wu, Yufan Deng et al.", "affiliation": "DAGroup-PKU", "category": "아키텍처·효율화", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.29160", "pdf_url": "https://arxiv.org/pdf/2612.29160.pdf", "project_url": "https://dagroup-pku.github.io/ESPAxLUMI.github.io/", "github_url": "https://github.com/DAGroup-PKU/ESPA", "upvotes": 67, "github_stars": 26, "source": "huggingface", "impact_score": 90, "one_line_takeaway": "개인용 기기에서 클라우드 없이 프론티어 규모의 조 단위 파라미터 AI 모델을 안전하고 효율적으로 구동하는 온디바이스 비서 프레임워크", "summary_ko": "개인용 AI 비서는 생산성을 높이지만 클라우드 추론은 심각한 프라이버시 우려를 낳는다. 그러나 기존 소비자용 노트북과 스마트폰에서 프론티어 모델을 로컬로 구동하는 것은 메모리 용량 한계로 인해 여전히 큰 도전 과제이다. 본 연구는 입력 토큰을 청킹하고 전체 메모리 계층에 걸쳐 모델 가중치를 분산함으로써 로컬 기기의 유효 추론 용량을 대폭 확장할 수 있다는 통찰에서 출발한다. 이를 구현하기 위해 제안된 ESPA는 세 가지 혁신 기술을 통합한다. 첫째, 네이티브 기기 메모리 용량을 초과하는 모델에 대해 비트 정확도 추론을 지원하는 계층형 전문가 캐싱 엔진 LUMI이다. 둘째, 점진적 캐시 재사용을 통해 중복 컨텍스트 처리를 제거하는 Log-Structured Context이다. 셋째, 다중 라운드 정보 검색을 단일 연산으로 통합하여 데이터 이동을 줄이는 FusedSearch이다. 실험 결과, ESPA는 24GB GPU 탑재 노트북에서 1.6T 파라미터 모델을, 12GB 메모리 스마트폰에서 748B 파라미터 모델을 구동하여 이전 로컬 시스템 대비 각각 2.1배, 16배 더 큰 모델을 지원했다. 또한 oMLX 대비 최대 15배 빠른 디코딩 성능을 달성하고, 후속 첫 토큰 생성 시간을 3초에서 0.1초 미만으로 단축했으며, 모델에 반환되는 검색 텍스트 양을 6.3배 줄였다. 본 연구는 사용자가 자신의 데이터를 완벽히 통제하면서도 대규모 개인용 AI를 로컬에서 구동할 수 있는 실질적인 가능성을 입증했다.", "summary_char_count": 734, "key_contributions": ["메모리 계층 분산과 캐싱을 통해 기기 용량을 초과하는 1.6T 파라미터 모델 로컬 구동", "계층형 캐싱, 로그 구조화 컨텍스트, 통합 검색 기법을 통한 추론 속도 대폭 향상", "샌드박스 실행을 통해 사용자 승인된 민감 데이터 접근을 보장하여 보안성 강화"], "keywords": ["효율화·경량화", "LLM 추론", "메모리", "안전성·정렬", "AI 에이전트"]}, {"arxiv_id": "2612.25628", "title_ko": "과학 실험 에이전트의 안정성과 역량 검증을 위한 최초의 벤치마크 FEAL", "title_en": "FEAL: The First Exam for Agentic Laboratories", "authors_short": "Renxiong Wang, Jingxuan Fan, Xueying Ding, Harish Adsule, Summer Eunhyung Ann et al.", "affiliation": "Scale AI", "category": "AI 에이전트", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.25628", "pdf_url": "https://arxiv.org/pdf/2612.25628.pdf", "project_url": "https://labs.scale.com/lab-first-exam", "github_url": "", "upvotes": 52, "github_stars": 0, "source": "huggingface", "impact_score": 88, "one_line_takeaway": "과학 실험 자동화 AI 에이전트의 측정 오류 탐지 및 안전성 검증을 위한 최초의 벤치마크 FEAL 소개", "summary_ko": "최근 AI 에이전트가 가설 생성, 실험 설계 및 데이터 해석 등을 통해 과학적 발견을 주도하고 있으나, 측정 실패를 인지하고 대처하는 자율성 검증은 부족했다. 이를 해결하기 위해 본 연구는 과학 실험 에이전트의 일반적 과학 및 안전 역량을 평가하는 최초의 벤치마크인 FEAL(The First Exam for Agentic Laboratories)을 제안한다. FEAL은 실제 실험실에서 기여한 측정 기록과 기기 설정을 바탕으로 구축된 가상 실험을 통해, 에이전트가 정보성 측정을 선택하고 손상된 데이터를 감지하며 안전하게 중단하는지 평가한다. 9개 분야 90개 실험 패밀리를 대상으로 12개 모델을 테스트한 결과, 최고 성능을 보인 모델도 소수의 작업에서만 완전한 통과율을 기록했다. 특히 전체 실패의 절반 이상이 측정값 오독이나 아티팩트를 신호로 오인하는 등 근거 부족한 결론 도출에서 기인했으며, 일부 실행에서는 안전 위반 사례도 관찰되었다. 본 벤치마크는 향후 자율형 과학 실험 시스템의 신뢰성과 안전성을 높이는 데 중요한 기준을 제공한다.", "summary_char_count": 530, "key_contributions": ["과학 실험 에이전트의 안정성과 역량을 평가하는 최초의 벤치마크 FEAL 소개", "실제 실험실 데이터를 기반으로 구성된 9개 분야 90개의 가상 실험 패밀리 구축", "모델 실패의 주원인이 측정값 오독 및 불충분한 증거에 기반한 결론 도출임을 규명"], "keywords": ["AI 에이전트", "벤치마크", "안전성·정렬", "멀티모달"]}, {"arxiv_id": "2612.28290", "title_ko": "정책 유도형 태스크 합성을 통한 자체 개선 검색 에이전트 훈련", "title_en": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis", "authors_short": "Siqi Miao, Xuehan Xiong, Youbao Tang, Bo Wu, Pan Li et al.", "affiliation": "Google", "category": "AI 에이전트", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.28290", "pdf_url": "https://arxiv.org/pdf/2612.28290.pdf", "project_url": "https://cirrus-agents.github.io/cirrus-search/", "github_url": "https://github.com/cirrus-agents/cirrus-search", "upvotes": 12, "github_stars": 81, "source": "huggingface", "impact_score": 87, "one_line_takeaway": "자체 검색 결과와 로컬 환경을 활용해 난이도별 질문을 합성하고, 강화학습을 통해 성능을 극대화한 35B 검색 에이전트 모델을 제안합니다.", "summary_ko": "검색 에이전트는 학습 데이터를 넘어 정보를 조사하고 여러 페이지의 증거를 결합할 수 있지만, 이를 위한 반복적인 검색은 비용이 많이 들고 에이전트의 발전에 따라 도전적인 질문을 유지하기 어렵다는 문제가 있습니다. 본 연구에서는 Qwen3.5-35B-A3B를 기반으로 한 'Cirrus-Search-35B'를 제안하며, 에이전트 자신의 검색 결과를 활용해 다음 학습 질문을 정제합니다. 비용 절감을 위해 6억 4,500만 개의 문서를 근사하는 로컬 환경을 구축하여 라이브 검색으로 일반화할 수 있도록 하였습니다. 위키피디아 하이퍼링크 기반의 증거 그래프로 질문 초안을 만들고, 로컬 검색으로 난이도를 측정하여 두 가지 합성 루프를 적용했습니다. 첫 번째 고처리량 루프를 통해 쉬운 질문으로 SFT 콜드 스타트를 진행하고, 이후 더 어려운 질문으로 비동기 강화학습(RL)을 수행합니다. 결과 게이트 보상 방식을 통해 정답만을 신용하며, 내부 평가 세트에서 첫 번째 RL 라운드는 정확도를 46.8%에서 69.6%로 끌어올렸고, 두 번째 RL 라운드에서는 73.1%까지 달성했습니다. Cirrus-Search-35B는 35B 이하의 매개변수를 가진 선도적인 검색 에이전트 중 하나로 자리매김하며, 다중 에이전트 구성 시 프론티어 모델들과 경쟁할 수 있는 뛰어난 성능을 보여줍니다.", "summary_char_count": 657, "key_contributions": ["로컬 검색 환경과 증거 그래프를 활용한 정책 유도형 질문 합성 루프 제안", "결과 게이트 보상을 적용한 비동기 강화학습을 통해 에이전트의 검색 및 추론 성능 대폭 향상", "BrowseComp 및 DeepSearchQA 등 주요 벤치마크에서 35B 이하 모델 중 최상위권 성능 달성"], "keywords": ["AI 에이전트", "LLM 추론", "강화학습(RL)", "웹 검색", "벤치마크"]}, {"arxiv_id": "2612.29238", "title_ko": "월드 지능을 향한 통합 대규모 벤치마크, WorldAtlas", "title_en": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence", "authors_short": "Juanxi Tian, Jiadong Hou, Xin Lin, Baiang Li, Boxue Yang et al.", "affiliation": "OpenEnvision", "category": "멀티모달", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.29238", "pdf_url": "https://arxiv.org/pdf/2612.29238.pdf", "project_url": "https://openenvision.org/WorldAtlas", "github_url": "https://github.com/OpenEnvision/WorldAtlas", "upvotes": 58, "github_stars": 177, "source": "huggingface", "impact_score": 85, "one_line_takeaway": "WorldAtlas는 다양한 월드 생성 모델의 시각적 품질과 물리적·시간적 일관성을 종합적으로 평가하는 최초의 통합 벤치마크입니다.", "summary_ko": "기존의 월드 생성 연구는 비디오 합성, 3D·4D 생성, 인터랙티브 월드 모델 등 각기 다른 작업과 평가 지표를 사용하여 시각적 품질과 일관성 여부를 파악하기 어려웠습니다. 이에 본 논문에서는 5,000개의 핵심 이미지 조건부 사양과 960개의 장기 기억 입력, 4,961개의 평가자 측 레퍼런스 비디오를 포함한 통합 벤치마크 WorldAtlas를 제안합니다. 제안된 공통 차세대 상태 프로토콜을 통해 각 모델의 네이티브 인터페이스로 사양을 매핑하고, 모든 출력을 비디오로 평가하여 패러다임 간 역량 비교를 가능하게 합니다. 44개 모델과 113개의 리더보드 실행을 통한 실험 결과, 시각적 충실도와 월드 일관성 사이에 상충 관계가 존재함을 발견했습니다. 뛰어난 화질을 보이는 모델도 카메라 제어가 약하거나 물리적 역학이 부자연스러운 경우가 많았습니다. 특히 19개 모델 중 30초와 60초 모두에서 평가된 경우, 18개 모델에서 엄격한 행동 정확도가 감소하고 17개 모델에서 렌더링 복구 능력이 저하되었습니다. 본 연구는 월드 지능을 향한 발전을 개방형 생성과 지속적인 세계의 물리적·인과적 제약 간의 조화로 재정의합니다.", "summary_char_count": 573, "key_contributions": ["5,000개의 이미지 사양과 메모리 입력을 갖춘 통합 월드 생성 벤치마크 WorldAtlas 구축", "공통 프로토콜을 도입하여 다양한 패러다임의 모델 출력을 비디오 기반으로 일관되게 평가", "44개 모델 실험을 통해 시각적 충실도와 월드 일관성 간의 상충 관계 및 장기 일관성 한계 규명"], "keywords": ["멀티모달", "월드모델", "벤치마크", "비디오 생성", "메모리"]}, {"arxiv_id": "2612.28590", "title_ko": "다양한 로봇과 인간 데이터를 통합한 스트리밍 액션 조건부 월드 모델 'RoboForcing'", "title_en": "RoboForcing: Streaming Action-Conditioned World Models across Embodiments", "authors_short": "Runjia Qian, Yunhan Zhou, Fan Wu, Jiaxing Li, Fan Xie et al.", "affiliation": "Riemann Dynamics", "category": "로보틱스", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.28590", "pdf_url": "https://arxiv.org/pdf/2612.28590.pdf", "project_url": "https://unia0735.github.io/roboforcing/", "github_url": "https://github.com/UNIA0735/roboforcing-code", "upvotes": 22, "github_stars": 0, "source": "huggingface", "impact_score": 84, "one_line_takeaway": "인간과 로봇의 상호작용 비디오를 통합 학습하고 일관성 증류를 통해 실시간 스트리밍 제어가 가능한 30B 규모의 월드 모델 RoboForcing", "summary_ko": "체화된 인공지능(Embodied AI) 분야에서 물리적 상호작용을 시뮬레이션하기 위한 액션 조건부 비디오 월드 모델의 필요성이 커지고 있다. 그러나 다양한 데이터 소스는 각기 다른 액션 공간과 카메라 설정을 가지므로 통합 학습이 어렵다는 한계가 있었다. 이를 해결하기 위해 본 논문에서는 인간과 로봇의 상호작용 비디오를 공동으로 학습하는 스트리밍 액션 조건부 비디오 월드 모델인 RoboForcing을 제안한다. 연구팀은 카메라 포즈를 이용해 손과 그리퍼의 키포인트를 이미지 평면에 2D 궤적으로 투영하여 이기종 액션 공간을 단일하게 표현했다. 이를 바탕으로 총 7,227시간 분량의 비디오 데이터로 30B 파라미터(활성 2.9B) 규모의 혼합 전문가(MoE) 확산 트랜스포머 모델을 학습시켰다. 또한 효율적인 스트리밍 생성을 위해 블록 인과 학습과 일관성 증류를 결합했으며, 고충실도 양방향 모델을 타겟 분포로 사용하여 롤아웃을 추가 최적화했다. 실험 결과, 4단계 증류 생성기는 40단계의 교사 모델보다 PSNR에서 중앙값 기준 0.45 dB 향상된 성능을 보였으며, 에고센트릭 인간 비디오 벤치마크에서는 기존 모델 대비 손 키포인트 오차를 60% 이상 대폭 줄이며 우수한 액션 제어 능력을 입증했다.", "summary_char_count": 618, "key_contributions": ["인간과 로봇의 상호작용 비디오를 통합 학습하는 30B 규모의 MoE 확산 트랜스포머 모델 개발", "키포인트 투영 방식을 활용해 서로 다른 액션 공간과 카메라 설정을 통일하여 학습 효율성 극대화", "블록 인과 학습과 일관성 증류를 적용하여 4단계 생성만으로 고품질의 실시간 스트리밍 비디오 예측 달성"], "keywords": ["로보틱스", "월드모델", "멀티모달", "효율화·경량화", "벤치마크"]}, {"arxiv_id": "2612.29072", "title_ko": "PEAR-Go: 로봇 제어 에이전트의 효율적 학습과 추론 최적화", "title_en": "PEAR-Go: Learning to Use Robots Efficiently", "authors_short": "Zigeng Chen, Zhenxiong Tan, Ruonan Yu, Xinchao Wang", "affiliation": "National University of Singapore", "category": "로보틱스", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.29072", "pdf_url": "https://arxiv.org/pdf/2612.29072.pdf", "project_url": "https://czg1225.github.io/PEAR-Go-Project-Page/", "github_url": "https://github.com/czg1225/PEAR-Go", "upvotes": 47, "github_stars": 60, "source": "huggingface", "impact_score": 82, "one_line_takeaway": "이진 보상의 한계를 극복하는 PEAR-Go를 통해 로봇 제어 에이전트의 학습 및 추론 비용을 대폭 절감하고 성능을 향상시켰습니다.", "summary_ko": "범용 추론 모델로 로봇을 제어하는 로봇 제어 에이전트는 기존에 이진 성공 보상을 활용한 강화학습으로 학습되어 왔으나 높은 비용이 문제였다. 이 비용은 진전이 없는 실패와 거의 성공할 뻔한 실패를 구분하지 못하고, 추론 과정의 길이에 따른 성공의 차이를 반영하지 못하는 이진 보상의 두 가지 한계에서 기인한다. 이를 해결하고자 본 연구에서는 학습 비용을 대폭 줄이면서 에이전트 능력을 향상시키는 효율적인 후학습 방법인 PEAR-Go를 제안한다. 핵심 방법론으로 시연을 짧고 검증 가능한 태스크로 분할하는 '원자 태스크 학습'과 턴당 허용량을 초과한 추론에 대해 보상을 할인하는 '사고 허용 보상'을 도입했다. 또한 추론 시 완료된 서브태스크의 추론 과정과 이미지를 제거하여 컨텍스트를 짧게 유지하는 '액션 인지 컨텍스트 드롭'을 적용했다. LIBERO 벤치마크 실험 결과, 학습 비용을 80% 이상, 추론 토큰 비용을 78% 줄이는 동시에 성공률은 73.4%에서 76.5%로 향상시켰다. 제로샷 RoboLab 벤치마크에서도 추론 토큰 비용을 80% 절감하고 성공률을 20.4%에서 26.8%로 개선하는 성과를 거두었다. 이는 로보틱스 분야에서 프론티어 AI 모델의 실효성 높은 학습 및 추론 효율화 방안을 제시한다는 점에서 시사점이 크다.", "summary_char_count": 636, "key_contributions": ["원자 태스크 학습과 사고 허용 보상을 통해 이진 보상의 한계를 극복하고 강화학습 비용을 80% 이상 절감", "액션 인지 컨텍스트 드롭을 도입하여 추론 시 토큰 비용을 78~80% 대폭 절감", "LIBERO 및 RoboLab 벤치마크에서 비용을 획기적으로 줄이면서도 로봇 제어 성공률을 향상시킴"], "keywords": ["로보틱스", "AI 에이전트", "강화학습(RL)", "효율화·경량화", "벤치마크"]}, {"arxiv_id": "2612.23707", "title_ko": "다중 턴 대화 안전성을 위한 적대적 자기 대전 프레임워크 PARRY", "title_en": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety", "authors_short": "Mickel Liu, Arman Zharmagambetov, Liwei Jiang, Jacqueline He, Luke Zettlemoyer et al.", "affiliation": "Meta", "category": "안전·정렬", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.23707", "pdf_url": "https://arxiv.org/pdf/2612.23707.pdf", "project_url": "https://mickelliu.github.io/parry", "github_url": "https://github.com/facebookresearch/parry", "upvotes": 1, "github_stars": 0, "source": "huggingface", "impact_score": 80, "one_line_takeaway": "다중 턴 대화에서 적대적 공격에 대응하기 위해 온라인 자기 대전과 강화학습을 결합한 PARRY 프레임워크를 제안합니다.", "summary_ko": "대형 언어 모델은 단일 턴의 유해 요청은 거부하지만 공격자가 목표를 여러 턴에 걸쳐 분해하면 취약점을 드러낸다. 기존 정적 다중 턴 데이터셋은 모델 업데이트에 따라 분포가 틀어지는 한계가 있다. 본 연구는 다중 턴 안전 정렬에 최초로 온라인 자기 대전을 적용한 PARRY 프레임워크를 도입한다. 공격자와 방어자는 동일한 언어 모델에서 파생되며 다중 에이전트 강화학습을 통해 함께 학습된다. 특히 PARRY-Shared 변형에서는 공격자가 방어자의 저랭크 어댑터(LoRA)로 동작하여 공격자 그래디언트가 방어자의 가중치를 변경하지 않도록 보장하면서 함께 진화한다. 턴 레벨의 가드 보상과 궤적 레벨의 LLM 심판을 활용하여 조기 양보와 과도한 거부를 방지한다. 실험 결과, PARRY-Shared는 적대적 다중 턴 공격 프레임워크인 X-Teaming을 상대로 Qwen3 계열 모델에서 공격 성공률을 31~47퍼센트포인트 감소시켰다. 사전 수집된 공격 대화 없이도 적응형 다중 턴 공격에 대한 강인함을 학습할 수 있음을 입증하여 안전 정렬 분야의 새로운 최첨단 성능을 달성했다.", "summary_char_count": 545, "key_contributions": ["다중 턴 안전 정렬을 위해 온라인 자기 대전과 멀티 에이전트 RL을 결합한 최초의 PARRY 프레임워크 제안", "저랭크 어댑터를 활용해 방어자의 가중치 오염 없이 공격자와 방어자가 안전하게 동반 진화하는 구조 설계", "X-Teaming 평가에서 Qwen 계열 모델의 공격 성공률을 31~47퍼센트포인트 낮추며 우수한 강인성 입증"], "keywords": ["안전성·정렬", "강화학습(RL)", "LLM 추론", "벤치마크"]}, {"arxiv_id": "2612.29253", "title_ko": "코드 상태 검증을 통한 실시간 피드백 및 강화학습 보상 생성 모델", "title_en": "Generative Verification of Evolving Code States for Early Feedback and RL Rewards", "authors_short": "Zihan Ma, Taolin Zhang, Jiahao Wang, Shudong Liu, Jiashuai Liu et al.", "affiliation": "", "category": "코드·SW", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.29253", "pdf_url": "https://arxiv.org/pdf/2612.29253.pdf", "project_url": "https://huggingface.co/MichaelErchi/CodeVerifier", "github_url": "https://github.com/mazihan880/CodeVerifier", "upvotes": 10, "github_stars": 2, "source": "huggingface", "impact_score": 78, "one_line_takeaway": "진화하는 코드 상태를 사전 평가하는 생성형 검증기로 실행 지연을 줄이고 코드 생성 성능을 극대화합니다.", "summary_ko": "프로그래밍 및 저장소 수준의 코드 생성은 연속적인 의사결정 과정이지만, 초기 테스트는 후보군 변별력이 낮고 심층 테스트는 지연 시간이 길며 중간 편집본은 실행 진입점이 없어 신뢰할 수 있는 피드백을 얻기 어렵습니다. 또한 매 단계마다 대형 프론티어 모델을 호출하는 것은 비용 부담이 큽니다. 본 연구에서는 최종 테스트 전에 코드 상태를 미리 평가하여 근거, 수정이 필요한 라인 영역, 판정을 출력하는 생성형 검증기인 CodeVerifier를 제안합니다. 제안된 2단계 절차는 실행 결과와 성공적인 수정 사례를 구조화된 타겟으로 투사하고, 별도의 필드별 신호로 판정과 영역을 최적화합니다. 실험 결과, 9B 크기의 CodeVerifier는 동급 프롬프트 판정기를 3.2점 앞서고, 유사 규모의 스칼라 보상 모델을 12점 이상 초과하며, 397B 교사 모델마저 뛰어넘는 성능을 기록했습니다. LiveCodeBench 잔여 오류에서는 단 한 번의 9B 판정이 여덟 개의 추가 테스트와 맞먹는 효과를 보였으며, TACO 벤치마크에서는 매칭 재현율 기준 실행 방식보다 최대 6.5배 빠르게 동작했습니다. 이를 강화학습 보상으로 활용 시 후보군 선택 능력이 향상되고 최종 작업 성공률이 높아져 코드 생성 생태계의 피드백 공백을 효과적으로 해소합니다.", "summary_char_count": 637, "key_contributions": ["최종 테스트 전 코드 상태를 사전 판정하고 수정 영역을 제시하는 생성형 검증기 제안", "2단계 최적화 절차를 통해 판정 결과와 수정 관련 라인 영역을 효과적으로 학습", "9B 파라미터 규모로 397B 교사 모델을 능가하며 실행 지연과 비용을 대폭 절감"], "keywords": ["코드 생성", "강화학습", "LLM 추론", "벤치마크", "효율화·경량화"]}, {"arxiv_id": "2612.29037", "title_ko": "반복적 디노이징 없는 직접 행동 예측 방식 DirectAct", "title_en": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising", "authors_short": "Yuanhao Guo, Junhao Tan, Hejun Zhang, Boxuan Dong, Bin Xiao et al.", "affiliation": "intelligence++", "category": "로보틱스", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.29037", "pdf_url": "https://arxiv.org/pdf/2612.29037.pdf", "project_url": "", "github_url": "https://github.com/iPPLab/DirectAct", "upvotes": 19, "github_stars": 13, "source": "huggingface", "impact_score": 76, "one_line_takeaway": "DirectAct는 노이즈 샘플링과 반복적 디노이징 과정을 제거하여 제어 성능을 유지하면서도 행동 전문가 모델을 최대 9.47배 가속화하는 결정론적 접근법을 제안합니다.", "summary_ko": "세계 행동 모델과 비전 언어 액션 모델에서 플로우 매칭 기반 행동 전문가는 전통적으로 반복적 디노이징을 통해 행동 청크를 생성합니다. 본 연구는 연산량을 줄이고 제어 성능을 유지하기 위해 노이즈 샘플링이나 속도 적분, 교사 증류가 필요 없는 결정론적 방식인 DirectAct를 도입합니다. DirectAct는 투영된 행동 콘텐츠 임베딩을 0으로 설정하고 로봇 시연을 통해 전체 행동 청크를 직접 감독합니다. 실험 결과 Fast-WAM과 RoboTwin 환경에서 기존 10단계 베이스라인과 비교해 평균 성공률 차이가 0.25%포인트 미만으로 나타났으며, LIBERO 환경에서도 최고 성능 방식 대비 0.5%포인트 차이만을 보였습니다. 실세계 프랑카 태스크에서도 10단계 플로우 매칭과 유사한 성공률을 달성했습니다. 연산 효율성 측면에서는 10단계 플로우 매칭 대비 행동 전문가를 7.74배에서 9.47배, 전체 정책을 1.19배에서 1.98배 가속화하는 성과를 거두었습니다. 본 연구는 반복적 디노이징 없이도 강력한 제어 성능과 효율적인 학습 및 추론을 동시에 달성할 수 있음을 입증합니다.", "summary_char_count": 553, "key_contributions": ["반복적 디노이징 없이 행동 청크를 단일 전방향 패스로 직접 예측하는 DirectAct 제안", "RoboTwin 및 LIBERO 벤치마크에서 기존 10단계 플로우 매칭과 동등한 수준의 높은 제어 성공률 달성", "행동 전문가의 연산 속도를 최대 9.47배 가속화하여 실시간 로보틱스 추론 효율성 극대화"], "keywords": ["로보틱스", "효율화·경량화", "멀티모달", "벤치마크"]}, {"arxiv_id": "2612.26210", "title_ko": "SceneCompiler: 비디오 공간 추론을 위한 토큰 효율적 3D 씬 컴파일 프레임워크", "title_en": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos", "authors_short": "Yiming Zhang, Yixiang Hu, Peijun Dong, Shaofeng Zhang, Yuan Liu et al.", "affiliation": "Visionary-Laboratoary", "category": "멀티모달", "published_iso": "2026-12-18T09:00:00+09:00", "published_date": "2026.12.18", "arxiv_url": "https://arxiv.org/abs/2612.26210", "pdf_url": "https://arxiv.org/pdf/2612.26210.pdf", "project_url": "https://visionary-laboratory.github.io/SceneCompiler/", "github_url": "https://github.com/Visionary-Laboratory/SceneCompiler", "upvotes": 21, "github_stars": 19, "source": "huggingface", "impact_score": 75, "one_line_takeaway": "질문에 필요한 부분만 3D로 재구성하여 비디오 VLM의 추론 비용을 3분의 1로 줄이고 정확도를 높였다.", "summary_ko": "단안 비디오에서 공간적 질문에 답하려면 시계열로 흩어진 2D 뷰로부터 3D 관계를 유추해야 한다. 그러나 전체 비디오를 처리하는 것은 불필요한 프레임까지 포함하여 막대한 토큰 예산을 낭비하게 만든다. 본 논문에서는 질문이 요구하는 장면의 일부만 구축하여 공간 질문에 답하는 학습 프리 프레임워크인 'SceneCompiler'를 제안한다. SceneCompiler는 주어진 질문에 대해 관련 객체와 주변 환경을 포착하는 몇 개의 프레임만 선택하고, 이를 간소화된 실행 가능한 3D 장면으로 컴파일한 뒤, 시각-언어 모델(VLM)이 공간 관계를 쉽게 파악할 수 있는 시점에서 렌더링한다. GPT, Gemini, Qwen 백본을 사용한 ReVSI 및 MMSI-Video-Bench 실험 결과, SceneCompiler는 기존 직접 비디오 QA 대비 약 3분의 1의 엔드투엔드 추론 비용으로 더 높은 정확도를 달성했다. 또한 기존의 강력한 학습 프리 방식들의 정확도와 동등하거나 그 이상의 성능을 훨씬 낮은 비용으로 기록하며, 프론티어 AI 생태계에서 멀티모달 비디오 추론의 효율성을 극대화하는 실무적 시사점을 제공한다.", "summary_char_count": 567, "key_contributions": ["질문과 관련된 최소한의 프레임만 선택하여 3D 씬으로 컴파일하는 학습 프리 프레임워크 제안", "전체 비디오 처리 대비 약 3분의 1 수준의 엔드투엔드 추론 비용 달성", "다양한 VLM 백본과 벤치마크에서 기존 최고 수준의 정확도를 능가하거나 상회하는 성능 입증"], "keywords": ["멀티모달", "효율화·경량화", "벤치마크", "LLM·추론"]}]}</script>
+  <script>
+    const EDITION = JSON.parse(document.getElementById('edition-data').textContent);
+
+    const state = {
+      activeTab: 'videos',   // 'videos' | 'papers'
+      search: '',
+      videoPlatform: 'all',  // 'all' | 'youtube' | 'x'
+      videoKeyword: null,
+      videoSort: 'rank',
+      paperCategory: 'all',
+      paperKeyword: null,
+      paperSort: 'impact',
+    };
+
+    function esc(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function countKeywords(items) {
+      const map = new Map();
+      for (const item of items || []) {
+        for (const kw of item.keywords || []) {
+          const clean = kw.trim();
+          if (!clean) continue;
+          map.set(clean, (map.get(clean) || 0) + 1);
+        }
+      }
+      return Array.from(map.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    }
+
+    function countCategories(papers) {
+      const map = new Map();
+      for (const p of papers || []) {
+        const c = (p.category || '기타').trim();
+        map.set(c, (map.get(c) || 0) + 1);
+      }
+      return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
+    }
+
+    function renderTopics(topics) {
+      if (!topics || !topics.length) return '';
+      return `<ul class="topics-list">${
+        topics.map(t => `
+          <li>
+            <a class="ts-link" href="${esc(t.url)}" target="_blank" rel="noopener">[${esc(t.timestamp)}]</a>
+            <span>${esc(t.topic)}</span>
+          </li>
+        `).join('')
+      }</ul>`;
+    }
+
+    function renderThumb(v) {
+      if (v.thumbnail) {
+        return `
+          <a class="thumb-wrap" href="${esc(v.url)}" target="_blank" rel="noopener">
+            <img src="${esc(v.thumbnail)}" alt="${esc(v.headline)}" loading="lazy" />
+            ${v.duration_label ? `<span class="duration-tag">${esc(v.duration_label)}</span>` : ''}
+          </a>
+        `;
+      }
+      return `
+        <a class="thumb-wrap" href="${esc(v.url)}" target="_blank" rel="noopener">
+          <div class="x-poster">
+            <div class="x-poster-mark">𝕏 VIDEO</div>
+            <div class="x-poster-sub">${esc(v.channel_name)}</div>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderPlatformBadge(platform) {
+      if (platform === 'x') {
+        return `<span class="platform-badge x">𝕏 (Twitter)</span>`;
+      }
+      return `<span class="platform-badge yt">YouTube</span>`;
+    }
+
+    function renderLeadVideoCard(v) {
+      if (!v) return '';
+      return `
+        <article class="lead-card">
+          <div class="lead-badge">
+            <span class="badge-pill" style="background:#990F3D;">FRONT PAGE LEAD STORY</span>
+            ${renderPlatformBadge(v.platform)}
+            <span class="badge-pill" style="background:#0D7680;">Tier ${esc(v.authority_tier)}</span>
+          </div>
+          ${renderThumb(v)}
+          <a href="${esc(v.url)}" target="_blank" rel="noopener">
+            <h2 class="lead-headline">${esc(v.headline)}</h2>
+          </a>
+          <p class="subheadline">${esc(v.subheadline)}</p>
+          <div class="meta-row">
+            <strong>${esc(v.speaker_or_institution)}</strong>
+            <span>· ${esc(v.channel_name)}</span>
+            <span>· ${esc(v.published_date)}</span>
+            <span class="score-chip">에디터 ${v.editor_score}점 / 영향력 ${v.impact_score}점</span>
+          </div>
+          <p class="summary-text">${esc(v.executive_summary)}</p>
+          ${v.key_takeaway ? `<div class="takeaway-box"><strong>핵심 시사점:</strong> ${esc(v.key_takeaway)}</div>` : ''}
+          ${v.editor_note ? `<div class="editor-callout"><strong>에디터 한줄평:</strong> ${esc(v.editor_note)}</div>` : ''}
+          ${renderTopics(v.key_topics)}
+          ${v.selection_reason ? `<div class="agent-reason"><strong>선별 사유:</strong> ${esc(v.selection_reason)}</div>` : ''}
+        </article>
+      `;
+    }
+
+    function renderHighlightVideoCard(v) {
+      return `
+        <article class="highlight-card">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            ${renderPlatformBadge(v.platform)}
+            <span class="score-chip" style="font-size:11px;">에디터 ${v.editor_score}점</span>
+            <span style="font-family:var(--font-sans); font-size:11.5px; color:var(--ft-muted);">${esc(v.speaker_or_institution)} · ${esc(v.published_date)}</span>
+          </div>
+          <div class="highlight-top">
+            ${renderThumb(v)}
+            <div>
+              <a href="${esc(v.url)}" target="_blank" rel="noopener">
+                <h3 class="highlight-headline">${esc(v.headline)}</h3>
+              </a>
+              <p class="summary-text" style="font-size:13.5px; margin-top:5px;">${esc(v.executive_summary)}</p>
+            </div>
+          </div>
+          ${v.editor_note ? `<div class="editor-callout" style="font-size:12px;"><strong>에디터:</strong> ${esc(v.editor_note)}</div>` : ''}
+          ${renderTopics((v.key_topics || []).slice(0, 3))}
+        </article>
+      `;
+    }
+
+    function renderVideoArticleCard(v) {
+      return `
+        <article class="article-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <span class="badge-pill" style="background:#0D7680;">#${v.rank}</span>
+              ${renderPlatformBadge(v.platform)}
+              <span class="score-chip">에디터 ${v.editor_score}점 · 영향력 ${v.impact_score}점</span>
+            </div>
+            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">${esc(v.published_date)}</span>
+          </div>
+          ${renderThumb(v)}
+          <a href="${esc(v.url)}" target="_blank" rel="noopener">
+            <h3 class="article-headline">${esc(v.headline)}</h3>
+          </a>
+          <p class="subheadline" style="font-size:14px;">${esc(v.subheadline)}</p>
+          <div class="meta-row">
+            <strong>${esc(v.speaker_or_institution)}</strong>
+            <span class="score-chip" style="background:#262A33; color:#FFF8F2; border-color:#262A33;">Tier ${esc(v.authority_tier)}</span>
+            <span>· ${esc(v.channel_name)}</span>
+            ${v.authority_match ? `<span>· ${esc(v.authority_match)}</span>` : ''}
+          </div>
+          <p class="summary-text">${esc(v.executive_summary)}</p>
+          ${v.key_takeaway ? `<div class="takeaway-box"><strong>핵심 시사점:</strong> ${esc(v.key_takeaway)}</div>` : ''}
+          ${v.editor_note ? `<div class="editor-callout"><strong>에디터 한줄평:</strong> ${esc(v.editor_note)}</div>` : ''}
+          ${renderTopics(v.key_topics)}
+          <div class="keywords-row">
+            ${(v.keywords || []).map(k => `<button type="button" class="kw-tag ${state.videoKeyword === k ? 'active' : ''}" data-vkw="${esc(k)}">#${esc(k)}</button>`).join('')}
+          </div>
+          ${v.selection_reason ? `<div class="agent-reason"><strong>데스크 선별 사유:</strong> ${esc(v.selection_reason)}</div>` : ''}
+        </article>
+      `;
+    }
+
+    function renderPaperCard(p) {
+      const contribs = (p.key_contributions || []).length
+        ? `<ul class="paper-contribs">${p.key_contributions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`
+        : '';
+      return `
+        <article class="paper-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <span class="badge-pill" style="background:#0D7680;">${esc(p.category)}</span>
+              <span class="score-chip">arXiv:${esc(p.arxiv_id)}</span>
+              <span class="score-chip">영향력 ${p.impact_score}점</span>
+              ${p.upvotes > 0 ? `<span class="score-chip">▲ ${p.upvotes}</span>` : ''}
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="char-badge">${p.summary_char_count}자 / 1,000자</span>
+              <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">${esc(p.published_date)}</span>
+            </div>
+          </div>
+
+          <a href="${esc(p.arxiv_url)}" target="_blank" rel="noopener">
+            <h3 class="paper-title-ko">${esc(p.title_ko)}</h3>
+          </a>
+          <div class="paper-title-en">${esc(p.title_en)}</div>
+
+          <div class="meta-row">
+            ${p.affiliation ? `<strong>${esc(p.affiliation)}</strong><span>·</span>` : ''}
+            <span>${esc(p.authors_short)}</span>
+          </div>
+
+          ${p.one_line_takeaway ? `<div class="takeaway-box"><strong>핵심 의의:</strong> ${esc(p.one_line_takeaway)}</div>` : ''}
+
+          <p class="paper-summary">${esc(p.summary_ko)}</p>
+
+          ${contribs}
+
+          <div class="keywords-row">
+            ${(p.keywords || []).map(k => `<button type="button" class="kw-tag ${state.paperKeyword === k ? 'active' : ''}" data-pkw="${esc(k)}">#${esc(k)}</button>`).join('')}
+          </div>
+
+          <div class="paper-links">
+            <a class="paper-link-btn primary" href="${esc(p.arxiv_url)}" target="_blank" rel="noopener">arXiv 원문 보기 →</a>
+            <a class="paper-link-btn" href="${esc(p.pdf_url)}" target="_blank" rel="noopener">PDF 다운로드</a>
+            ${p.github_url ? `<a class="paper-link-btn" href="${esc(p.github_url)}" target="_blank" rel="noopener">GitHub${p.github_stars ? ' ★' + p.github_stars : ''}</a>` : ''}
+            ${p.project_url ? `<a class="paper-link-btn" href="${esc(p.project_url)}" target="_blank" rel="noopener">Project Page</a>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEditorialNote() {
+      return `
+        <section class="editorial-box">
+          <div class="editorial-header">
+            <span class="editorial-label">CHIEF AI EDITOR'S WEEKLY BRIEF · 수석 에디터 총평</span>
+            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">프론티어 연사 영상 + 핵심 논문 종합</span>
+          </div>
+          <p class="editorial-text">${esc(EDITION.editors_note)}</p>
+        </section>
+      `;
+    }
+
+    function renderVideosTab() {
+      const allVideos = EDITION.videos || [];
+      const ytCount = allVideos.filter(v => v.platform === 'youtube').length;
+      const xCount = allVideos.filter(v => v.platform === 'x').length;
+      const kwCounts = countKeywords(allVideos);
+
+      const filtered = allVideos.filter(v => {
+        if (state.videoPlatform !== 'all' && v.platform !== state.videoPlatform) return false;
+        if (state.videoKeyword && !(v.keywords || []).includes(state.videoKeyword)) return false;
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          const hay = [
+            v.headline, v.subheadline, v.executive_summary, v.channel_name,
+            v.speaker_or_institution, v.original_title, v.editor_note,
+            ...(v.keywords || []),
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sorted = [...filtered];
+      if (state.videoSort === 'editor_score') {
+        sorted.sort((a, b) => b.editor_score - a.editor_score || a.rank - b.rank);
+      } else if (state.videoSort === 'newest') {
+        sorted.sort((a, b) => b.published_iso.localeCompare(a.published_iso));
+      } else if (state.videoSort === 'views') {
+        sorted.sort((a, b) => b.view_count - a.view_count);
+      } else {
+        sorted.sort((a, b) => a.rank - b.rank);
+      }
+
+      const hasFilter = Boolean(state.search.trim() || state.videoPlatform !== 'all' || state.videoKeyword);
+
+      let html = renderEditorialNote();
+      html += `
+        <div class="filter-panel">
+          <div class="filter-row">
+            <span class="filter-label">플랫폼 필터</span>
+            <button type="button" class="filter-pill cat-pill ${state.videoPlatform === 'all' ? 'active' : ''}" data-vplat="all">전체 <span class="filter-count">(${allVideos.length})</span></button>
+            <button type="button" class="filter-pill cat-pill ${state.videoPlatform === 'youtube' ? 'active' : ''}" data-vplat="youtube">YouTube <span class="filter-count">(${ytCount})</span></button>
+            <button type="button" class="filter-pill cat-pill ${state.videoPlatform === 'x' ? 'active' : ''}" data-vplat="x">𝕏 (Twitter) <span class="filter-count">(${xCount})</span></button>
+          </div>
+          ${kwCounts.length ? `
+          <div class="filter-row">
+            <span class="filter-label">키워드 필터</span>
+            <button type="button" class="filter-pill ${state.videoKeyword === null ? 'active' : ''}" data-vkw="">전체 보기</button>
+            ${kwCounts.slice(0, 18).map(([kw, cnt]) => `
+              <button type="button" class="filter-pill ${state.videoKeyword === kw ? 'active' : ''}" data-vkw="${esc(kw)}">#${esc(kw)} <span class="filter-count">(${cnt})</span></button>
+            `).join('')}
+          </div>` : ''}
+        </div>
+      `;
+
+      if (hasFilter) {
+        html += `
+          <div class="active-filter-banner">
+            <span>필터 적용 결과: <strong>${sorted.length}편</strong> / 전체 ${allVideos.length}편</span>
+            <button type="button" class="reset-btn" id="reset-video-filters">필터 초기화</button>
+          </div>
+        `;
+      }
+
+      if (!hasFilter && EDITION.lead_video) {
+        html += `
+          <section class="front-page">
+            <div>${renderLeadVideoCard(EDITION.lead_video)}</div>
+            <div class="highlights-col">
+              <div class="highlights-header">FRONT PAGE HIGHLIGHTS · 이번 주 핵심 AI 연사 대담</div>
+              ${(EDITION.front_highlights || []).map(renderHighlightVideoCard).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      html += `
+        <section>
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2 class="section-title">프론티어 AI 연사 영상</h2>
+              <span class="section-title-en">FRONTIER AI TALKS &amp; KEYNOTES</span>
+            </div>
+            <div class="section-funnel">
+              후보 ${EDITION.stats.videos_discovered}편 (YouTube ${EDITION.stats.yt_discovered} · X ${EDITION.stats.x_discovered}) → 최종 <strong>${EDITION.stats.videos_approved}</strong>편
+            </div>
+          </div>
+          ${EDITION.video_desk_brief ? `<div class="desk-brief-box"><strong>영상 데스크 브리프:</strong> ${esc(EDITION.video_desk_brief)}</div>` : ''}
+          ${sorted.length
+            ? `<div class="articles-grid">${sorted.map(renderVideoArticleCard).join('')}</div>`
+            : `<div class="empty-state">선택한 필터 조건에 해당하는 프론티어 AI 영상이 없습니다.</div>`
+          }
+        </section>
+      `;
+      return html;
+    }
+
+    function renderPapersTab() {
+      const allPapers = EDITION.papers || [];
+      const catCounts = countCategories(allPapers);
+      const kwCounts = countKeywords(allPapers);
+
+      const filtered = allPapers.filter(p => {
+        if (state.paperCategory !== 'all' && p.category !== state.paperCategory) return false;
+        if (state.paperKeyword && !(p.keywords || []).includes(state.paperKeyword)) return false;
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          const hay = [
+            p.title_ko, p.title_en, p.summary_ko, p.one_line_takeaway,
+            p.authors_short, p.affiliation, p.category, p.arxiv_id,
+            ...(p.keywords || []),
+            ...(p.key_contributions || []),
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sorted = [...filtered];
+      if (state.paperSort === 'newest') {
+        sorted.sort((a, b) => b.published_iso.localeCompare(a.published_iso));
+      } else if (state.paperSort === 'upvotes') {
+        sorted.sort((a, b) => b.upvotes - a.upvotes || b.impact_score - a.impact_score);
+      } else {
+        sorted.sort((a, b) => b.impact_score - a.impact_score || b.upvotes - a.upvotes);
+      }
+
+      const hasFilter = Boolean(state.search.trim() || state.paperCategory !== 'all' || state.paperKeyword);
+
+      let html = renderEditorialNote();
+      html += `
+        <div class="filter-panel">
+          <div class="filter-row">
+            <span class="filter-label">분야 필터</span>
+            <button type="button" class="filter-pill cat-pill ${state.paperCategory === 'all' ? 'active' : ''}" data-pcat="all">전체 분야 <span class="filter-count">(${allPapers.length})</span></button>
+            ${catCounts.map(([cat, cnt]) => `
+              <button type="button" class="filter-pill cat-pill ${state.paperCategory === cat ? 'active' : ''}" data-pcat="${esc(cat)}">${esc(cat)} <span class="filter-count">(${cnt})</span></button>
+            `).join('')}
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">키워드 필터</span>
+            <button type="button" class="filter-pill ${state.paperKeyword === null ? 'active' : ''}" data-pkw="">전체 키워드</button>
+            ${kwCounts.map(([kw, cnt]) => `
+              <button type="button" class="filter-pill ${state.paperKeyword === kw ? 'active' : ''}" data-pkw="${esc(kw)}">#${esc(kw)} <span class="filter-count">(${cnt})</span></button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      if (hasFilter) {
+        html += `
+          <div class="active-filter-banner">
+            <span>논문 필터 결과: <strong>${sorted.length}편</strong> / 전체 ${allPapers.length}편
+              ${state.paperCategory !== 'all' ? ` · 분야: <strong>${esc(state.paperCategory)}</strong>` : ''}
+              ${state.paperKeyword ? ` · 키워드: <strong>#${esc(state.paperKeyword)}</strong>` : ''}
+            </span>
+            <button type="button" class="reset-btn" id="reset-paper-filters">필터 초기화</button>
+          </div>
+        `;
+      }
+
+      html += `
+        <section>
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2 class="section-title">주간 AI 기술 논문 브리프</h2>
+              <span class="section-title-en">AI RESEARCH PAPERS (1,000자 이내 요약)</span>
+            </div>
+            <div class="section-funnel">
+              후보 ${EDITION.stats.papers_discovered}편 (HF Daily Papers · arXiv) → 최종 <strong>${EDITION.stats.papers_approved}</strong>편
+            </div>
+          </div>
+          ${EDITION.paper_desk_brief ? `<div class="desk-brief-box"><strong>논문 데스크 브리프:</strong> ${esc(EDITION.paper_desk_brief)}</div>` : ''}
+          ${sorted.length
+            ? `<div class="papers-grid">${sorted.map(renderPaperCard).join('')}</div>`
+            : `<div class="empty-state">선택한 키워드 또는 검색 조건에 해당하는 논문이 없습니다.</div>`
+          }
+        </section>
+      `;
+      return html;
+    }
+
+    function syncSortSelect() {
+      const sel = document.getElementById('sort-select');
+      const searchInput = document.getElementById('search-input');
+      if (state.activeTab === 'videos') {
+        searchInput.placeholder = '연사·채널·영상 키워드 검색...';
+        sel.innerHTML = `
+          <option value="rank">에디터 순위순</option>
+          <option value="editor_score">에디터 평점순</option>
+          <option value="newest">최신순</option>
+          <option value="views">조회수순</option>
+        `;
+        sel.value = state.videoSort;
+      } else {
+        searchInput.placeholder = '논문 제목·저자·기관·키워드 검색...';
+        sel.innerHTML = `
+          <option value="impact">기술 영향력순</option>
+          <option value="newest">최신 발행순</option>
+          <option value="upvotes">커뮤니티 추천순</option>
+        `;
+        sel.value = state.paperSort;
+      }
+    }
+
+    function renderNavTabs() {
+      const tabs = [
+        { id: 'videos', label: `AI 관련 영상 (${EDITION.stats.videos_approved})` },
+        { id: 'papers', label: `AI 기술 논문 (${EDITION.stats.papers_approved})` },
+      ];
+      const wrap = document.getElementById('nav-tabs');
+      wrap.innerHTML = tabs.map(t => `
+        <button type="button" class="nav-tab ${state.activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">${esc(t.label)}</button>
+      `).join('');
+      wrap.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          state.search = '';
+          document.getElementById('search-input').value = '';
+          syncSortSelect();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function bindDynamicControls() {
+      document.querySelectorAll('[data-vplat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.videoPlatform = btn.dataset.vplat;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-vkw]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.vkw;
+          state.videoKeyword = val ? (state.videoKeyword === val ? null : val) : null;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-pcat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.paperCategory = btn.dataset.pcat;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-pkw]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.pkw;
+          state.paperKeyword = val ? (state.paperKeyword === val ? null : val) : null;
+          render();
+        });
+      });
+      const rv = document.getElementById('reset-video-filters');
+      if (rv) rv.addEventListener('click', () => {
+        state.videoPlatform = 'all';
+        state.videoKeyword = null;
+        state.search = '';
+        document.getElementById('search-input').value = '';
+        render();
+      });
+      const rp = document.getElementById('reset-paper-filters');
+      if (rp) rp.addEventListener('click', () => {
+        state.paperCategory = 'all';
+        state.paperKeyword = null;
+        state.search = '';
+        document.getElementById('search-input').value = '';
+        render();
+      });
+    }
+
+    function render() {
+      renderNavTabs();
+      const root = document.getElementById('app-root');
+      root.innerHTML = state.activeTab === 'videos' ? renderVideosTab() : renderPapersTab();
+      bindDynamicControls();
+    }
+
+    document.getElementById('pub-title').textContent = EDITION.publication_title;
+    document.getElementById('pub-sub').textContent = EDITION.publication_subtitle;
+    document.getElementById('edition-headline').textContent = EDITION.edition_headline;
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      render();
+    });
+    document.getElementById('sort-select').addEventListener('change', e => {
+      if (state.activeTab === 'videos') state.videoSort = e.target.value;
+      else state.paperSort = e.target.value;
+      render();
+    });
+
+    syncSortSelect();
+    render();
+  </script>
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      var labelFt = document.getElementById('label-ft');
+      var labelWsj = document.getElementById('label-wsj');
+      function syncLinks(mode) {
+        document.querySelectorAll('.edition-switcher-link').forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?theme=' + mode);
+        });
+      }
+      function applyTheme(t) {
+        var mode = t === 'wsj' ? 'wsj' : 'ft';
+        htmlEl.setAttribute('data-theme', mode);
+        if (toggle) toggle.checked = (mode === 'wsj');
+        if (labelFt) labelFt.classList.toggle('active', mode === 'ft');
+        if (labelWsj) labelWsj.classList.toggle('active', mode === 'wsj');
+        syncLinks(mode);
+        try { localStorage.setItem('yc_theme', mode); } catch (e) {}
+      }
+      var urlTheme = new URLSearchParams(window.location.search).get('theme');
+      applyTheme(urlTheme || htmlEl.getAttribute('data-theme') || 'ft');
+      if (toggle) toggle.addEventListener('change', function () { applyTheme(toggle.checked ? 'wsj' : 'ft'); });
+      if (labelFt) labelFt.addEventListener('click', function () { applyTheme('ft'); });
+      if (labelWsj) labelWsj.addEventListener('click', function () { applyTheme('wsj'); });
+
+      var fsDec = document.getElementById('fs-dec');
+      var fsInc = document.getElementById('fs-inc');
+      var fsVal = document.getElementById('fs-val');
+      var fsTargets = document.querySelectorAll('body > :not(.edition-switcher):not(.top-bar):not(script)');
+      var FS_MIN = 80, FS_MAX = 150, FS_STEP = 10, currentFs = 100;
+      try {
+        var savedFs = parseInt(localStorage.getItem('yc_font_scale') || '100', 10);
+        if (!isNaN(savedFs) && savedFs >= FS_MIN && savedFs <= FS_MAX) currentFs = savedFs;
+      } catch (e) {}
+      function applyFontScale(pct) {
+        currentFs = Math.max(FS_MIN, Math.min(FS_MAX, Math.round(pct / FS_STEP) * FS_STEP));
+        var z = (currentFs / 100).toFixed(2);
+        fsTargets.forEach(function (el) { el.style.zoom = (currentFs === 100) ? '' : z; });
+        if (fsVal) fsVal.textContent = currentFs + '%';
+        if (fsDec) fsDec.disabled = (currentFs <= FS_MIN);
+        if (fsInc) fsInc.disabled = (currentFs >= FS_MAX);
+        try { localStorage.setItem('yc_font_scale', String(currentFs)); } catch (e) {}
+      }
+      applyFontScale(currentFs);
+      if (fsDec) fsDec.addEventListener('click', function () { applyFontScale(currentFs - FS_STEP); });
+      if (fsInc) fsInc.addEventListener('click', function () { applyFontScale(currentFs + FS_STEP); });
+      if (fsVal) fsVal.addEventListener('click', function () { applyFontScale(100); });
+    })();
+  </script>
+</body>
+</html>

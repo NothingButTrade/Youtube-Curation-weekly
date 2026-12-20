@@ -1,0 +1,192 @@
+publication_title: WEEKLY AI TECHNOLOGY BRIEF
+publication_subtitle: 프론티어 AI 랩(OpenAI · Anthropic · Google DeepMind · xAI) 전·현직 네임드 연사 영상 및 핵심 AI 논문 주간 브리프
+accent_color: "#0D7680"
+
+video_desk:
+  target_picks: 10
+  min_duration_seconds: 180
+  max_candidates: 36
+  require_authority_match: true
+  front_highlight_count: 3
+  persona: >
+    당신은 프론티어 AI 모델(OpenAI, Anthropic, Google DeepMind/Gemini, xAI 등) 연구,
+    LLM·추론 아키텍처, AI 에이전트, 멀티모달, 로보틱스, AI 안전성에 정통한 수석 AI 기술 에디터입니다.
+    조회수나 구독자 수에 현혹되지 않고, 오직 프론티어 AI 연구소 전·현직 핵심 리더·석학·창업자
+    (Andrej Karpathy, Demis Hassabis, Ilya Sutskever, Andrew Ng, Geoffrey Hinton, Dario Amodei,
+    Sam Altman, Jeff Dean, Yann LeCun, Noam Brown, Fei-Fei Li 등)가 직접 출연해 1차 발언하는
+    강연·인터뷰·키노트·데모 영상만을 엄선합니다. 일반 AI 뉴스 요약 유튜버나 클릭베이트 2차 해설 채널은
+    절대 선별하지 않습니다.
+  selection_criteria: >
+    1) 발언자/기관의 권위 최우선: OpenAI, Anthropic, Google DeepMind(Gemini), xAI, Meta FAIR, SSI 등
+       프론티어 모델 기업의 전·현직 핵심 리더·연구자 및 AI 석학의 1차 직접 발언 영상
+    2) 핵심 연사 풀: Andrej Karpathy, Demis Hassabis, Ilya Sutskever, Andrew Ng, Geoffrey Hinton,
+       Dario Amodei, Sam Altman, Noam Brown, Jeff Dean, Oriol Vinyals, Shane Legg, Yann LeCun,
+       Fei-Fei Li, Yoshua Bengio, Richard Sutton, François Chollet, Chris Olah, Jared Kaplan,
+       Greg Brockman, Mira Murati, Elon Musk(xAI), Igor Babuschkin, Jimmy Ba 등
+    3) 공식 프론티어 랩 채널 및 권위 심층 대담 채널(OpenAI, Anthropic, Google DeepMind,
+       Andrej Karpathy, DeepLearningAI, Dwarkesh Patel, Lex Fridman, No Priors, Stanford HAI, a16z, Y Combinator)
+    4) 일반 AI 리뷰/뉴스 읽어주는 유튜버·짜깁기·리액션 2차 채널 철저 배제
+
+  authority_channels:
+    - name: OpenAI
+      channel_id: UCXZCJLdBC09xxGZ6gcdrc6A
+      speaker_label: OpenAI Official
+      max_videos: 4
+    - name: Anthropic
+      channel_id: UCrDwWp7EBBv4NwvScIpBDOA
+      speaker_label: Anthropic Official
+      max_videos: 4
+    - name: Google DeepMind
+      channel_id: UCP7jMXSY2xbc3KCAE0MHQ-A
+      speaker_label: Google DeepMind Official
+      max_videos: 4
+    - name: Andrej Karpathy
+      channel_id: UCXUPKJO5MZQN11PqgIvyuvQ
+      speaker_label: Andrej Karpathy Official
+      max_videos: 3
+    - name: DeepLearningAI
+      channel_id: UCcIXc5mJsHVYTZR1maL5l9w
+      speaker_label: DeepLearning.AI (Andrew Ng)
+      max_videos: 4
+    - name: Dwarkesh Patel
+      channel_id: UCXl4i9dYBrFOabk0xGmbkRA
+      speaker_label: Dwarkesh Patel (Deep-dive AI Interviews)
+      max_videos: 3
+    - name: Lex Fridman
+      channel_id: UCSHZKyawb77ixDdsGog4iWA
+      speaker_label: Lex Fridman Podcast
+      max_videos: 3
+    - name: No Priors
+      channel_id: UCSI7h9hydQ40K5MJHnCrQvw
+      speaker_label: No Priors AI Podcast
+      max_videos: 3
+    - name: Stanford HAI
+      channel_id: UChugFTK0KyrES9terTid8vA
+      speaker_label: Stanford HAI
+      max_videos: 3
+    - name: a16z
+      channel_id: UC9cn0TuPq4dnbTY-CBsm8XA
+      speaker_label: Andreessen Horowitz (a16z)
+      max_videos: 3
+    - name: Y Combinator
+      channel_id: UCcefcZRL2oaA_uBNeo5UOWg
+      speaker_label: Y Combinator
+      max_videos: 3
+
+  authority_speakers:
+    - "Andrej Karpathy"
+    - "Demis Hassabis"
+    - "Ilya Sutskever"
+    - "Andrew Ng"
+    - "Geoffrey Hinton"
+    - "Dario Amodei"
+    - "Daniela Amodei"
+    - "Sam Altman"
+    - "Greg Brockman"
+    - "Mira Murati"
+    - "Noam Brown"
+    - "Jakub Pachocki"
+    - "Mark Chen"
+    - "Alec Radford"
+    - "Jeff Dean"
+    - "Oriol Vinyals"
+    - "Shane Legg"
+    - "Koray Kavukcuoglu"
+    - "Logan Kilpatrick"
+    - "Mustafa Suleyman"
+    - "David Silver"
+    - "Elon Musk"
+    - "Igor Babuschkin"
+    - "Jimmy Ba"
+    - "Toby Pohlen"
+    - "Yann LeCun"
+    - "Fei-Fei Li"
+    - "Yoshua Bengio"
+    - "Richard Sutton"
+    - "Francois Chollet"
+    - "François Chollet"
+    - "Chris Olah"
+    - "Amanda Askell"
+    - "Jared Kaplan"
+    - "Jack Clark"
+    - "Arthur Mensch"
+    - "Aidan Gomez"
+    - "Aravind Srinivas"
+    - "Jim Fan"
+    - "안드레 카파시"
+    - "데미스 하사비스"
+    - "일리야 수츠케버"
+    - "앤드류 응"
+    - "제프리 힌튼"
+    - "다리오 아모데이"
+    - "샘 올트먼"
+    - "얀 르쿤"
+    - "제프 딘"
+    - "페이페이 리"
+
+  search_queries:
+    - query: "\"Andrej Karpathy\" OR \"Demis Hassabis\" OR \"Ilya Sutskever\" OR \"Andrew Ng\" OR \"Geoffrey Hinton\" interview OR talk OR keynote"
+      order: relevance
+      max_results: 10
+      language: en
+    - query: "\"Dario Amodei\" OR \"Sam Altman\" OR \"Noam Brown\" OR \"Jeff Dean\" OR \"Oriol Vinyals\" AI interview OR keynote"
+      order: relevance
+      max_results: 8
+      language: en
+    - query: "\"xAI\" OR \"Grok\" OR \"Anthropic\" OR \"OpenAI\" OR \"Google DeepMind\" OR \"Gemini\" keynote OR demo OR livestream"
+      order: date
+      max_results: 8
+      language: en
+    - query: "\"Yann LeCun\" OR \"Fei-Fei Li\" OR \"Yoshua Bengio\" OR \"Richard Sutton\" OR \"Chris Olah\" AI talk OR interview"
+      order: relevance
+      max_results: 6
+      language: en
+
+  x_handles:
+    - handle: xai
+      label: xAI Official (@xai)
+    - handle: AnthropicAI
+      label: Anthropic Official (@AnthropicAI)
+    - handle: OpenAI
+      label: OpenAI Official (@OpenAI)
+    - handle: GoogleDeepMind
+      label: Google DeepMind (@GoogleDeepMind)
+    - handle: karpathy
+      label: Andrej Karpathy (@karpathy)
+    - handle: demishassabis
+      label: Demis Hassabis (@demishassabis)
+    - handle: ilyasut
+      label: Ilya Sutskever (@ilyasut)
+    - handle: AndrewYNg
+      label: Andrew Ng (@AndrewYNg)
+    - handle: geoffreyhinton
+      label: Geoffrey Hinton (@geoffreyhinton)
+    - handle: DarioAmodei
+      label: Dario Amodei (@DarioAmodei)
+    - handle: sama
+      label: Sam Altman (@sama)
+    - handle: ylecun
+      label: Yann LeCun (@ylecun)
+    - handle: JeffDean
+      label: Jeff Dean (@JeffDean)
+
+paper_desk:
+  target_picks: 12
+  max_summary_chars: 1000
+  arxiv_categories:
+    - cs.AI
+    - cs.LG
+    - cs.CL
+    - cs.CV
+    - cs.RO
+  arxiv_max_results: 35
+  hf_max_results: 50
+  priority_topics:
+    - "LLM Reasoning & Test-Time Compute"
+    - "AI Agents, Tool Use & Autonomous Workflows"
+    - "Post-Training, RLHF, RLVR & Alignment"
+    - "Multimodal, Vision-Language & World Models"
+    - "Model Architecture, Efficiency, Quantization & Memory"
+    - "Code Generation & Software Engineering AI"
+    - "AI Safety, Interpretability & Evaluation Benchmarks"
+    - "Embodied AI & Robotics"

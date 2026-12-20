@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="ft">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WEEKLY YOUTUBE CURATION HUB — 주간 글로벌 리서치 유튜브 포털</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yc_theme');
+        if (saved === 'wsj' || saved === 'ft') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5,700;0,5..1200,87.5,900&display=swap" rel="stylesheet" />
   <style>
-    :root {
+    :root,
+    html[data-theme="ft"] {
       --ft-paper: #FFF1E5;
       --ft-paper-light: #FFF8F2;
       --ft-wheat: #F2DFCE;
@@ -23,10 +34,65 @@
       --ft-oxford: #0D7680;
       --ft-oxford-soft: #DCEEEF;
       --ft-slate: #262A33;
-      --font-display: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
-      --font-serif: 'Noto Serif KR', Georgia, 'Times New Roman', serif;
-      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Cormorant Garamond', 'Gowun Batang', Georgia, serif;
+      --font-serif: Georgia, 'Gowun Batang', 'Times New Roman', serif;
+      --font-sans: 'DM Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
     }
+
+    html[data-theme="wsj"] {
+      --ft-paper: #FFFFFF;
+      --ft-paper-light: #FFFFFF;
+      --ft-wheat: #F4F4F4;
+      --ft-wheat-dark: #E6E6E6;
+      --ft-ink: #111111;
+      --ft-body: #222222;
+      --ft-muted: #555555;
+      --ft-rule: #D6D6D6;
+      --ft-rule-dark: #111111;
+      --ft-claret: #C00000;
+      --ft-claret-soft: #F7EFEF;
+      --ft-oxford: #111111;
+      --ft-oxford-soft: #F4F4F4;
+      --ft-slate: #111111;
+      --font-display: 'Playfair', 'Noto Serif KR', Georgia, serif;
+      --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Barlow Condensed', 'Gothic A1', sans-serif;
+    }
+
+    html[data-theme="wsj"] .edition-switcher { background-color: #111111; border-bottom-color: #333333; }
+    html[data-theme="wsj"] .edition-switcher-link.active { color: #FFFFFF; border-bottom-color: #C00000; background-color: rgba(192, 0, 0, 0.18); }
+    html[data-theme="wsj"] .top-bar { background-color: #F4F4F4; color: #111111; border-bottom: 1.5px solid #111111; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    html[data-theme="wsj"] .masthead { border-top: 2px solid #111111; border-bottom: 3px double #111111; padding-top: 16px; padding-bottom: 16px; }
+    html[data-theme="wsj"] .masthead-title { font-family: 'Playfair', 'Noto Serif KR', Georgia, serif; font-variation-settings: 'wdth' 87.5, 'opsz' 72; font-weight: 900; letter-spacing: 0.05em; transform: scaleY(1.08); display: inline-block; }
+    html[data-theme="wsj"] .edition-card { border: 1px solid #D6D6D6; border-top: 2px solid #C00000; border-radius: 0; background: #FFFFFF; }
+    html[data-theme="wsj"] .edition-card.oxford { border-top-color: #111111; }
+    html[data-theme="wsj"] .edition-card.slate { border-top-color: #111111; }
+    html[data-theme="wsj"] .tag { background-color: transparent; border: 1px solid #D6D6D6; border-radius: 0; color: #111111; letter-spacing: 0.04em; text-transform: uppercase; }
+    html[data-theme="wsj"] .cta-btn { background-color: #111111; color: #FFFFFF; border-radius: 0; letter-spacing: 0.06em; text-transform: uppercase; }
+    html[data-theme="wsj"] .theme-label.active { color: #FF6B6B; }
+    html[data-theme="wsj"] .switch-track input:checked + .switch-thumb { background-color: #C00000; }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      user-select: none;
+    }
+    .theme-label { font-weight: 700; letter-spacing: 0.5px; color: #9EA3AE; cursor: pointer; transition: color 0.2s ease; }
+    .theme-label.active { color: #FFF1E5; }
+    html[data-theme="wsj"] .theme-label.active { color: #66C2FF; }
+    .switch-track { position: relative; display: inline-block; width: 34px; height: 18px; cursor: pointer; }
+    .switch-track input { opacity: 0; width: 0; height: 0; }
+    .switch-thumb { position: absolute; inset: 0; background-color: #990F3D; border-radius: 999px; transition: background-color 0.2s ease; }
+    .switch-thumb::before { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background-color: #FFF1E5; border-radius: 50%; transition: transform 0.2s ease; }
+    .switch-track input:checked + .switch-thumb { background-color: #0274B6; }
+    .switch-track input:checked + .switch-thumb::before { transform: translateX(16px); background-color: #FFFFFF; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -58,6 +124,21 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .edition-switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .edition-switcher-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-left: auto;
     }
 
     .edition-switcher-brand {
@@ -178,6 +259,10 @@
       border-top-color: var(--ft-oxford);
     }
 
+    .edition-card.slate {
+      border-top-color: var(--ft-slate);
+    }
+
     .edition-card:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 26px rgba(26, 24, 22, 0.08);
@@ -202,6 +287,10 @@
 
     .edition-card.oxford .card-kicker {
       color: var(--ft-oxford);
+    }
+
+    .edition-card.slate .card-kicker {
+      color: var(--ft-slate);
     }
 
     .status-badge {
@@ -299,6 +388,10 @@
       background-color: var(--ft-oxford);
     }
 
+    .edition-card.slate .cta-btn {
+      background-color: var(--ft-slate);
+    }
+
     .cta-btn:hover {
       opacity: 0.9;
     }
@@ -319,16 +412,79 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    .font-scale-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #CCC1B7;
+      padding: 2px;
+      border-radius: 999px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      user-select: none;
+    }
+    html[data-theme="wsj"] .font-scale-ctrl,
+    html[data-theme="wsj"] .fs-btn { border-radius: 0; border-color: #D6D6D6; }
+    .fs-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #1A1A1A;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      width: 22px;
+      height: 20px;
+      line-height: 1;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fs-btn:hover:not(:disabled) { background: #990F3D; color: #FFFFFF; }
+    html[data-theme="wsj"] .fs-btn:hover:not(:disabled) { background: #111111; color: #FFFFFF; }
+    .fs-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .fs-val {
+      min-width: 36px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #33302E;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    @media print { .font-scale-ctrl { display: none !important; } }
   </style>
 </head>
 <body>
   <nav class="edition-switcher" aria-label="에디션 전환">
     <div class="edition-switcher-inner">
-      <span class="edition-switcher-brand">YouTube Curation Portal</span>
-      <div class="edition-switcher-nav">
-        <a class="edition-switcher-link active" href="index.html" aria-current="page">허브 홈</a>
-        <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
-        <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">에이전트 편집국 큐레이션</a>
+      <div class="edition-switcher-left">
+        <span class="edition-switcher-brand">YouTube Curation Portal</span>
+      </div>
+      <div class="edition-switcher-right">
+        <div class="edition-switcher-nav">
+          <a class="edition-switcher-link active" href="index.html" aria-current="page">허브 홈</a>
+          <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
+          <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">에이전트 편집국 큐레이션</a>
+          <a class="edition-switcher-link" href="weekly_ai_tech_brief.html">AI 기술 브리프</a>
+        </div>
+        <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
+          <span class="fs-val" id="fs-val" title="클릭하여 100% 기본 크기로 복원">100%</span>
+          <button type="button" class="fs-btn" id="fs-inc" title="글자 크게" aria-label="글자 크게">+</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="디자인 테마 전환 (FT / WSJ)">
+          <span class="theme-label active" id="label-ft">FT</span>
+          <label class="switch-track" title="Financial Times ↔ Wall Street Journal 디자인 전환">
+            <input type="checkbox" id="theme-toggle" />
+            <span class="switch-thumb"></span>
+          </label>
+          <span class="theme-label" id="label-wsj">WSJ</span>
+        </div>
       </div>
     </div>
   </nav>
@@ -336,7 +492,7 @@
   <div class="top-bar">
     <div class="top-bar-inner">
       <span>WEEKLY YOUTUBE RESEARCH PORTAL · ISO 2026-W51</span>
-      <span>매주 토요일 자동 발행 (GitHub Actions) · 허브 갱신: 2026.12.17 00:22 KST</span>
+      <span>매주 토요일 자동 발행 (GitHub Actions) · 허브 갱신: 2026.12.20 19:08 KST</span>
     </div>
   </div>
 
@@ -344,7 +500,7 @@
     <header class="masthead">
       <div class="masthead-kicker">Global Macro · Geopolitics · AI Multi-Agent Intelligence</div>
       <h1 class="masthead-title">WEEKLY YOUTUBE CURATION</h1>
-      <p class="masthead-sub">매주 자동 수집·요약되는 두 가지 주간 유튜브 리서치 신문을 선택해 열람하세요.</p>
+      <p class="masthead-sub">매주 자동 수집·요약되는 세 가지 주간 글로벌 리서치·AI 기술 에디션을 선택해 열람하세요.</p>
     </header>
 
     <section class="editions-grid">
@@ -367,15 +523,15 @@
             <span class="tag">지정 채널 전수 요약</span>
           </div>
           <div class="meta-box">
-            <div><strong>최근 발행:</strong> 2026.12.17 00:12 KST</div>
-            <div><strong>대상 기간:</strong> 2026년 12월 10일 — 2026년 12월 17일</div>
-            <div><strong>수록 분량:</strong> 총 32편 · 12개 기관</div>
+            <div><strong>최근 발행:</strong> 2026.12.19 11:03 KST</div>
+            <div><strong>대상 기간:</strong> 2026년 12월 12일 — 2026년 12월 19일</div>
+            <div><strong>수록 분량:</strong> 총 42편 · 12개 기관</div>
           </div>
         </div>
         <a class="cta-btn" href="weekly-youtube-curation.html">경제·지정학 요약 보기 →</a>
       </article>
 
-      <article class="edition-card oxford">
+      <article class="edition-card slate">
         <div>
           <div class="card-header">
             <span class="card-kicker">Edition 02 · Multi-Agent Newsroom</span>
@@ -384,22 +540,48 @@
           <h2 class="card-title">AI EDITORIAL EDITION</h2>
           <div class="card-subtitle">멀티에이전트 편집국 주간 큐레이션 신문</div>
           <p class="card-desc">
-            4개 도메인 전문 리포터 에이전트(금융·시장 / AI 기술 / 하이퍼스케일러 / 지정학)가 핵심 영상을 발굴·초안 작성하고,
+            3개 도메인 전문 리포터 에이전트(금융·시장 / 하이퍼스케일러 / 지정학)가 핵심 영상을 발굴·초안 작성하고,
             편집장 에이전트가 중복을 조율해 1면 톱기사와 섹션별 주요 기사를 엄선합니다.
           </p>
           <div class="tag-row">
             <span class="tag">금융 · 주식시장</span>
-            <span class="tag">AI 기술</span>
             <span class="tag">하이퍼스케일러</span>
             <span class="tag">지정학 · 편집장 선별</span>
           </div>
           <div class="meta-box">
             <div><strong>최근 발행:</strong> 2026.12.16 19:59 KST</div>
             <div><strong>수집 기간:</strong> 2026년 12월 09일 — 2026년 12월 16일 (최근 7일)</div>
-            <div><strong>편집 결과:</strong> 최종 채택 16편 (후보 66편 중 선별)</div>
+            <div><strong>편집 결과:</strong> 최종 채택 12편 (후보 53편 중 선별)</div>
           </div>
         </div>
         <a class="cta-btn" href="weekly_youtube_curation_agent.html">에이전트 큐레이션 신문 보기 →</a>
+      </article>
+
+      <article class="edition-card oxford">
+        <div>
+          <div class="card-header">
+            <span class="card-kicker">Edition 03 · Frontier AI Videos &amp; Papers</span>
+            <span class="status-badge ready">최신호 발행됨</span>
+          </div>
+          <h2 class="card-title">WEEKLY AI TECHNOLOGY BRIEF</h2>
+          <div class="card-subtitle">프론티어 AI 연사 영상(YouTube·X) &amp; 핵심 기술 논문 브리프</div>
+          <p class="card-desc">
+            OpenAI·Anthropic·Google DeepMind·xAI 전·현직 네임드 연사(Karpathy, Hassabis, Sutskever, Andrew Ng, Hinton 등)의
+            주간 영상 요약과 함께, 최신 AI 기술 논문을 1,000자 이내 요약 및 키워드 필터로 제공합니다.
+          </p>
+          <div class="tag-row">
+            <span class="tag">프론티어 AI 연사 영상</span>
+            <span class="tag">YouTube · X</span>
+            <span class="tag">AI 논문 1,000자 요약</span>
+            <span class="tag">키워드 필터링</span>
+          </div>
+          <div class="meta-box">
+            <div><strong>최근 발행:</strong> 2026.12.20 19:07 KST</div>
+            <div><strong>수집 기간:</strong> 2026년 12월 10일 — 2026년 12월 20일 (최근 10일)</div>
+            <div><strong>수록 분량:</strong> 프론티어 영상 8편 · AI 논문 12편</div>
+          </div>
+        </div>
+        <a class="cta-btn" href="weekly_ai_tech_brief.html">AI 기술 브리프 보기 →</a>
       </article>
     </section>
   </main>
@@ -407,8 +589,58 @@
   <footer>
     <div class="footer-inner">
       <span>Weekly YouTube Curation Hub · Powered by Gemini AI &amp; GitHub Pages</span>
-      <span>매주 토요일 오전 9:30 KST 자동 업데이트</span>
+      <span>매주 토요일 오전 10:17 KST 자동 업데이트</span>
     </div>
   </footer>
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      var labelFt = document.getElementById('label-ft');
+      var labelWsj = document.getElementById('label-wsj');
+      function syncLinks(mode) {
+        document.querySelectorAll('a[href$=".html"]').forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?theme=' + mode);
+        });
+      }
+      function applyTheme(t) {
+        var mode = t === 'wsj' ? 'wsj' : 'ft';
+        htmlEl.setAttribute('data-theme', mode);
+        if (toggle) toggle.checked = (mode === 'wsj');
+        if (labelFt) labelFt.classList.toggle('active', mode === 'ft');
+        if (labelWsj) labelWsj.classList.toggle('active', mode === 'wsj');
+        syncLinks(mode);
+        try { localStorage.setItem('yc_theme', mode); } catch (e) {}
+      }
+      var urlTheme = new URLSearchParams(window.location.search).get('theme');
+      applyTheme(urlTheme || htmlEl.getAttribute('data-theme') || 'ft');
+      if (toggle) toggle.addEventListener('change', function () { applyTheme(toggle.checked ? 'wsj' : 'ft'); });
+      if (labelFt) labelFt.addEventListener('click', function () { applyTheme('ft'); });
+      if (labelWsj) labelWsj.addEventListener('click', function () { applyTheme('wsj'); });
+
+      var fsDec = document.getElementById('fs-dec');
+      var fsInc = document.getElementById('fs-inc');
+      var fsVal = document.getElementById('fs-val');
+      var fsTarget = document.querySelector('.shell');
+      var FS_MIN = 80, FS_MAX = 150, FS_STEP = 10, currentFs = 100;
+      try {
+        var savedFs = parseInt(localStorage.getItem('yc_font_scale') || '100', 10);
+        if (!isNaN(savedFs) && savedFs >= FS_MIN && savedFs <= FS_MAX) currentFs = savedFs;
+      } catch (e) {}
+      function applyFontScale(pct) {
+        currentFs = Math.max(FS_MIN, Math.min(FS_MAX, Math.round(pct / FS_STEP) * FS_STEP));
+        if (fsTarget) fsTarget.style.zoom = (currentFs === 100) ? '' : (currentFs / 100).toFixed(2);
+        if (fsVal) fsVal.textContent = currentFs + '%';
+        if (fsDec) fsDec.disabled = (currentFs <= FS_MIN);
+        if (fsInc) fsInc.disabled = (currentFs >= FS_MAX);
+        try { localStorage.setItem('yc_font_scale', String(currentFs)); } catch (e) {}
+      }
+      applyFontScale(currentFs);
+      if (fsDec) fsDec.addEventListener('click', function () { applyFontScale(currentFs - FS_STEP); });
+      if (fsInc) fsInc.addEventListener('click', function () { applyFontScale(currentFs + FS_STEP); });
+      if (fsVal) fsVal.addEventListener('click', function () { applyFontScale(100); });
+    })();
+  </script>
 </body>
 </html>

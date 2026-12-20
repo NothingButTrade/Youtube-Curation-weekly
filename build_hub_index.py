@@ -49,6 +49,27 @@ def _extract_agent_meta(html_path: Path) -> dict[str, str]:
     }
 
 
+def _extract_ai_tech_meta(html_path: Path) -> dict[str, str]:
+    if not html_path.exists():
+        return {"available": "false", "updated": "미발행", "period": "-", "count": "-"}
+    text = html_path.read_text(encoding="utf-8", errors="ignore")
+    updated_m = re.search(r"생성 시각:\s*([^<]+)", text)
+    period_m = re.search(r"수집 기간:\s*([^<]+)", text)
+    vid_m = re.search(r"프론티어 영상\s*<strong>(\d+)</strong>", text)
+    paper_m = re.search(r"AI 기술 논문\s*<strong>(\d+)</strong>", text)
+    mtime_str = datetime.fromtimestamp(html_path.stat().st_mtime, tz=KST).strftime("%Y.%m.%d %H:%M KST")
+    if vid_m and paper_m:
+        count_str = f"프론티어 영상 {vid_m.group(1)}편 · AI 논문 {paper_m.group(1)}편"
+    else:
+        count_str = "최신호 수록"
+    return {
+        "available": "true",
+        "updated": updated_m.group(1).strip() if updated_m else mtime_str,
+        "period": period_m.group(1).strip() if period_m else "최근 7일",
+        "count": count_str,
+    }
+
+
 def render_hub_html(target_dir: Path) -> str:
     now_kst = datetime.now(KST)
     iso_year, iso_week, _ = now_kst.isocalendar()
@@ -56,6 +77,7 @@ def render_hub_html(target_dir: Path) -> str:
 
     curation_meta = _extract_curation_meta(target_dir / "weekly-youtube-curation.html")
     agent_meta = _extract_agent_meta(target_dir / "weekly_youtube_curation_agent.html")
+    ai_tech_meta = _extract_ai_tech_meta(target_dir / "weekly_ai_tech_brief.html")
 
     curation_badge = (
         '<span class="status-badge ready">최신호 발행됨</span>'
@@ -65,6 +87,11 @@ def render_hub_html(target_dir: Path) -> str:
     agent_badge = (
         '<span class="status-badge ready">최신호 발행됨</span>'
         if agent_meta["available"] == "true"
+        else '<span class="status-badge pending">발행 대기</span>'
+    )
+    ai_tech_badge = (
+        '<span class="status-badge ready">최신호 발행됨</span>'
+        if ai_tech_meta["available"] == "true"
         else '<span class="status-badge pending">발행 대기</span>'
     )
 
@@ -136,6 +163,7 @@ def render_hub_html(target_dir: Path) -> str:
     html[data-theme="wsj"] .masthead-title {{ font-family: 'Playfair', 'Noto Serif KR', Georgia, serif; font-variation-settings: 'wdth' 87.5, 'opsz' 72; font-weight: 900; letter-spacing: 0.05em; transform: scaleY(1.08); display: inline-block; }}
     html[data-theme="wsj"] .edition-card {{ border: 1px solid #D6D6D6; border-top: 2px solid #C00000; border-radius: 0; background: #FFFFFF; }}
     html[data-theme="wsj"] .edition-card.oxford {{ border-top-color: #111111; }}
+    html[data-theme="wsj"] .edition-card.slate {{ border-top-color: #111111; }}
     html[data-theme="wsj"] .tag {{ background-color: transparent; border: 1px solid #D6D6D6; border-radius: 0; color: #111111; letter-spacing: 0.04em; text-transform: uppercase; }}
     html[data-theme="wsj"] .cta-btn {{ background-color: #111111; color: #FFFFFF; border-radius: 0; letter-spacing: 0.06em; text-transform: uppercase; }}
     html[data-theme="wsj"] .theme-label.active {{ color: #FF6B6B; }}
@@ -328,6 +356,10 @@ def render_hub_html(target_dir: Path) -> str:
       border-top-color: var(--ft-oxford);
     }}
 
+    .edition-card.slate {{
+      border-top-color: var(--ft-slate);
+    }}
+
     .edition-card:hover {{
       transform: translateY(-2px);
       box-shadow: 0 10px 26px rgba(26, 24, 22, 0.08);
@@ -352,6 +384,10 @@ def render_hub_html(target_dir: Path) -> str:
 
     .edition-card.oxford .card-kicker {{
       color: var(--ft-oxford);
+    }}
+
+    .edition-card.slate .card-kicker {{
+      color: var(--ft-slate);
     }}
 
     .status-badge {{
@@ -449,6 +485,10 @@ def render_hub_html(target_dir: Path) -> str:
       background-color: var(--ft-oxford);
     }}
 
+    .edition-card.slate .cta-btn {{
+      background-color: var(--ft-slate);
+    }}
+
     .cta-btn:hover {{
       opacity: 0.9;
     }}
@@ -527,6 +567,7 @@ def render_hub_html(target_dir: Path) -> str:
           <a class="edition-switcher-link active" href="index.html" aria-current="page">허브 홈</a>
           <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
           <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">에이전트 편집국 큐레이션</a>
+          <a class="edition-switcher-link" href="weekly_ai_tech_brief.html">AI 기술 브리프</a>
         </div>
         <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
           <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
@@ -556,7 +597,7 @@ def render_hub_html(target_dir: Path) -> str:
     <header class="masthead">
       <div class="masthead-kicker">Global Macro · Geopolitics · AI Multi-Agent Intelligence</div>
       <h1 class="masthead-title">WEEKLY YOUTUBE CURATION</h1>
-      <p class="masthead-sub">매주 자동 수집·요약되는 두 가지 주간 유튜브 리서치 신문을 선택해 열람하세요.</p>
+      <p class="masthead-sub">매주 자동 수집·요약되는 세 가지 주간 글로벌 리서치·AI 기술 에디션을 선택해 열람하세요.</p>
     </header>
 
     <section class="editions-grid">
@@ -587,7 +628,7 @@ def render_hub_html(target_dir: Path) -> str:
         <a class="cta-btn" href="weekly-youtube-curation.html">경제·지정학 요약 보기 →</a>
       </article>
 
-      <article class="edition-card oxford">
+      <article class="edition-card slate">
         <div>
           <div class="card-header">
             <span class="card-kicker">Edition 02 · Multi-Agent Newsroom</span>
@@ -596,12 +637,11 @@ def render_hub_html(target_dir: Path) -> str:
           <h2 class="card-title">AI EDITORIAL EDITION</h2>
           <div class="card-subtitle">멀티에이전트 편집국 주간 큐레이션 신문</div>
           <p class="card-desc">
-            4개 도메인 전문 리포터 에이전트(금융·시장 / AI 기술 / 하이퍼스케일러 / 지정학)가 핵심 영상을 발굴·초안 작성하고,
+            3개 도메인 전문 리포터 에이전트(금융·시장 / 하이퍼스케일러 / 지정학)가 핵심 영상을 발굴·초안 작성하고,
             편집장 에이전트가 중복을 조율해 1면 톱기사와 섹션별 주요 기사를 엄선합니다.
           </p>
           <div class="tag-row">
             <span class="tag">금융 · 주식시장</span>
-            <span class="tag">AI 기술</span>
             <span class="tag">하이퍼스케일러</span>
             <span class="tag">지정학 · 편집장 선별</span>
           </div>
@@ -612,6 +652,33 @@ def render_hub_html(target_dir: Path) -> str:
           </div>
         </div>
         <a class="cta-btn" href="weekly_youtube_curation_agent.html">에이전트 큐레이션 신문 보기 →</a>
+      </article>
+
+      <article class="edition-card oxford">
+        <div>
+          <div class="card-header">
+            <span class="card-kicker">Edition 03 · Frontier AI Videos &amp; Papers</span>
+            {ai_tech_badge}
+          </div>
+          <h2 class="card-title">WEEKLY AI TECHNOLOGY BRIEF</h2>
+          <div class="card-subtitle">프론티어 AI 연사 영상(YouTube·X) &amp; 핵심 기술 논문 브리프</div>
+          <p class="card-desc">
+            OpenAI·Anthropic·Google DeepMind·xAI 전·현직 네임드 연사(Karpathy, Hassabis, Sutskever, Andrew Ng, Hinton 등)의
+            주간 영상 요약과 함께, 최신 AI 기술 논문을 1,000자 이내 요약 및 키워드 필터로 제공합니다.
+          </p>
+          <div class="tag-row">
+            <span class="tag">프론티어 AI 연사 영상</span>
+            <span class="tag">YouTube · X</span>
+            <span class="tag">AI 논문 1,000자 요약</span>
+            <span class="tag">키워드 필터링</span>
+          </div>
+          <div class="meta-box">
+            <div><strong>최근 발행:</strong> {ai_tech_meta["updated"]}</div>
+            <div><strong>수집 기간:</strong> {ai_tech_meta["period"]}</div>
+            <div><strong>수록 분량:</strong> {ai_tech_meta["count"]}</div>
+          </div>
+        </div>
+        <a class="cta-btn" href="weekly_ai_tech_brief.html">AI 기술 브리프 보기 →</a>
       </article>
     </section>
   </main>

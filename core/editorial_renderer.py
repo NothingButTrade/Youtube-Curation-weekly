@@ -103,6 +103,8 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
     total_discovered = sum(r.candidates_discovered for r in edition.section_reports)
     total_submitted = sum(r.candidates_selected for r in edition.section_reports)
     total_approved = sum(len(items) for items in edition.sections.values())
+    section_count = len(edition.section_reports)
+    section_names_joined = " / ".join(r.section_name for r in edition.section_reports) or "금융·주식시장 / 하이퍼스케일러 / 지정학"
 
     sections_payload = []
     for rep in edition.section_reports:
@@ -992,6 +994,7 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
           <a class="edition-switcher-link" href="index.html">허브 홈</a>
           <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
           <a class="edition-switcher-link active" href="weekly_youtube_curation_agent.html" aria-current="page">에이전트 편집국 큐레이션</a>
+          <a class="edition-switcher-link" href="weekly_ai_tech_brief.html">AI 기술 브리프</a>
         </div>
         <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
           <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
@@ -1015,7 +1018,7 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
       <div class="pipeline-pill">
         <span>후보 탐색 <strong>{total_discovered}</strong></span>
         <span>→</span>
-        <span>4개 데스크 선별 <strong>{total_submitted}</strong></span>
+        <span>{section_count}개 데스크 선별 <strong>{total_submitted}</strong></span>
         <span>→</span>
         <span>편집장 최종 채택 <strong>{total_approved}</strong></span>
       </div>
@@ -1029,7 +1032,7 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
     <div class="edition-banner" id="edition-headline"></div>
     <div class="masthead-meta">
       <span>수집 기간: {date_range_str} (최근 {edition.days}일)</span>
-      <span>편집국 구성: 금융·주식시장 / AI 기술 / 하이퍼스케일러 / 지정학 + 편집장 에이전트</span>
+      <span>편집국 구성: {section_names_joined} + 편집장 에이전트</span>
       <span>생성 시각: {generated_str}</span>
     </div>
   </header>
@@ -1053,7 +1056,7 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
 
   <footer>
     <span>THE WEEKLY EDITORIAL BRIEFING — Multi-Agent Newsroom System</span>
-    <span>4 Section Reporter Agents + 1 Editor-in-Chief Agent · Generated {generated_str}</span>
+    <span>{section_count} Section Reporter Agents + 1 Editor-in-Chief Agent · Generated {generated_str}</span>
   </footer>
 
   <script id="edition-data" type="application/json">{edition_json}</script>
@@ -1250,7 +1253,7 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
         <section class="editorial-box">
           <div class="editorial-header">
             <span class="editorial-label">EDITOR-IN-CHIEF'S WEEKLY NOTE · 편집장의 말</span>
-            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">4개 섹션 데스크 통합 사설</span>
+            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">${{(EDITION.sections || []).length}}개 섹션 데스크 통합 사설</span>
           </div>
           <p class="editorial-text">${{esc(EDITION.editors_note)}}</p>
           ${{EDITION.coordination_summary ? `<div class="coordination-note"><strong>편집회의 조율 요약:</strong> ${{esc(EDITION.coordination_summary)}}</div>` : ''}}

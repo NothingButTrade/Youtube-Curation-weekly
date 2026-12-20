@@ -3,7 +3,8 @@ section_name: AI 기술
 section_name_en: AI TECHNOLOGY
 accent_color: "#0D7680"
 agent_name: AI 기술 데스크 에이전트
-enabled: true
+# Decoupled into standalone edition: WEEKLY AI TECHNOLOGY BRIEF (weekly_ai_tech_brief.py / ai_tech_brief.yaml)
+enabled: false
 target_picks: 5
 min_duration_seconds: 240
 max_candidates: 24
