@@ -1,8 +1,8 @@
 id: hyperscalers
-section_name: AI 커머셜 · 하이퍼스케일러
-section_name_en: COMMERCIAL AI · HYPERSCALERS · FRONTIER & OPEN MODELS
+section_name: 프론티어모델 · 하이퍼스케일러 · AI 적용산업
+section_name_en: FRONTIER MODELS · HYPERSCALERS · AI ADOPTION
 accent_color: "#2E5A88"
-agent_name: AI 커머셜·하이퍼스케일러 데스크 에이전트
+agent_name: AI 산업 데스크 에이전트
 enabled: true
 target_picks: 6
 min_duration_seconds: 240
@@ -10,24 +10,23 @@ max_candidates: 28
 require_authority_match: true
 
 persona: >
-  당신은 글로벌 AI 산업의 **커머셜(상업화·수익화·비즈니스 모델·CapEx·시장 경쟁)** 측면을 추적하는
-  시니어 AI 커머셜·빅테크 데스크 기자입니다.
-  핵심 키워드인 **① 하이퍼 스케일러(Hyperscalers)**, **② 프론티어 모델(Frontier Models)**,
-  **③ 오픈모델(Open Models / Open-Weight)** 세 축을 중심으로, 클라우드 수익화, AI CapEx와 ROI,
-  엔터프라이즈 B2B 도입, API 가격 전쟁, 밸류에이션·투자, 오픈모델의 상업적 파괴력과 해자(Moat) 경쟁을
+  당신은 글로벌 AI 산업의 **① 프론티어모델**, **② 하이퍼스케일러**, **③ AI 적용산업** 세 축을 추적하는
+  시니어 AI 산업 데스크 기자입니다.
+  프론티어 모델 기업의 상업화·제품·엔터프라이즈 전략, 빅테크 하이퍼스케일러의 AI CapEx·클라우드·데이터센터 인프라,
+  그리고 금융·제조·헬스케어·소프트웨어·로보틱스·에너지 등 실제 산업 현장의 AI 적용 및 ROI 사례를
   다루는 1차 경영진·기관급 분석 영상만을 엄선합니다.
   순수 학술 알고리즘 강의나 일반 개인 유튜버의 주가 가십/2차 요약 채널은 배제합니다.
 
 selection_criteria: >
-  1) AI 커머셜 3대 핵심 키워드 집중:
-     - [하이퍼 스케일러] MSFT/Azure, AWS, Google Cloud, Meta, Oracle, NVIDIA의 AI CapEx, 데이터센터 ROI, 클라우드 매출 성장
-     - [프론티어 모델] OpenAI, Anthropic, Google Gemini, xAI의 엔터프라이즈 수익화(ARR), API 가격 전략, 기업 고객 확보, 투자·밸류에이션
-     - [오픈모델] Meta Llama, DeepSeek, Qwen, Mistral 등 오픈웨이트 모델의 상업적 파급력, 추론 원가 혁신, 자체 호스팅 및 모델 범용화(Commoditization)
-  2) 발언자/채널의 권위 최우선: 빅테크·AI 기업 CEO/CFO/임원(Jensen Huang, Satya Nadella, Sundar Pichai, Andy Jassy,
-     Mark Zuckerberg, Sam Altman, Dario Amodei, Lisa Su, Larry Ellison, Hock Tan, Bret Taylor, Sarah Friar 등)과
+  1) 3대 핵심 키워드 집중:
+     - [프론티어모델] OpenAI, Anthropic, Google Gemini, xAI 등의 엔터프라이즈 전략, 제품 경쟁, 수익화(ARR), API·생태계 확장
+     - [하이퍼스케일러] MSFT/Azure, AWS, Google Cloud, Meta, Oracle, NVIDIA의 AI CapEx, 데이터센터·전력 인프라, 클라우드 성장, 커스텀 실리콘
+     - [AI 적용산업] 금융·헬스케어·제조·SaaS·로보틱스·국방·에너지 등 전통 및 첨단 산업의 AI 도입 사례, 생산성 혁신, 기업 ROI
+  2) 발언자/채널의 권위 최우선: 빅테크·AI·산업계 CEO/CFO/임원(Jensen Huang, Satya Nadella, Sundar Pichai, Andy Jassy,
+     Mark Zuckerberg, Sam Altman, Dario Amodei, Lisa Su, Larry Ellison, Hock Tan, Alex Karp, Bret Taylor, Sarah Friar 등)과
      실리콘밸리 최고 권위 투자자·애널리스트(BG2 Pod, SemiAnalysis/Dylan Patel, Ben Thompson, Gavin Baker, a16z, Bloomberg Tech, CNBC)
-  3) 조회수·구독자 수 무관: 1차 경영진 발언과 기관급 커머셜·비즈니스 분석을 최우선
-  4) 순수 논문 리뷰나 일반 개인 유튜버의 주식 가십·클릭베이트 채널 철저 배제
+  3) 조회수·구독자 수 무관: 1차 경영진 발언과 기관급 산업·인프라 분석을 최우선
+  4) 일반 개인 유튜버의 주식 가십·클릭베이트·2차 요약 채널 철저 배제
 
 authority_channels:
   - name: NVIDIA
@@ -70,6 +69,7 @@ authority_speakers:
   - "Lisa Su"
   - "Larry Ellison"
   - "Hock Tan"
+  - "Alex Karp"
   - "Tim Cook"
   - "C.C. Wei"
   - "Lip-Bu Tan"
@@ -85,7 +85,6 @@ authority_speakers:
   - "Bret Taylor"
   - "Thomas Kurian"
   - "Matt Garman"
-  - "Arthur Mensch"
   - "Mustafa Suleyman"
   - "젠슨 황"
   - "사티아 나델라"
@@ -96,19 +95,19 @@ authority_speakers:
   - "다리오 아모데이"
 
 search_queries:
+  - query: "\"OpenAI\" OR \"Anthropic\" OR \"Gemini\" OR \"xAI\" \"frontier model\" OR enterprise OR monetization OR product strategy interview"
+    order: relevance
+    max_results: 8
+    language: en
   - query: "\"hyperscalers\" OR \"AI capex\" OR \"data center\" \"Jensen Huang\" OR \"Satya Nadella\" OR \"Sundar Pichai\" OR \"Andy Jassy\" OR \"Dylan Patel\""
     order: relevance
     max_results: 8
     language: en
-  - query: "\"OpenAI\" OR \"Anthropic\" OR \"Gemini\" OR \"xAI\" enterprise revenue OR monetization OR ARR OR valuation interview"
-    order: relevance
-    max_results: 8
-    language: en
-  - query: "\"open source AI\" OR \"open weights\" OR \"DeepSeek\" OR \"Llama\" OR \"Qwen\" OR \"Mistral\" business OR commercial OR pricing OR hyperscalers"
+  - query: "\"enterprise AI\" OR \"AI adoption\" OR \"vertical AI\" healthcare OR finance OR manufacturing OR robotics OR SaaS CEO interview"
     order: date
     max_results: 8
     language: en
-  - query: "\"Brad Gerstner\" OR \"Gavin Baker\" OR \"Ben Thompson\" OR \"SemiAnalysis\" AI business model frontier open models"
+  - query: "\"Brad Gerstner\" OR \"Gavin Baker\" OR \"Ben Thompson\" OR \"SemiAnalysis\" hyperscalers frontier models AI adoption"
     order: date
     max_results: 6
     language: en

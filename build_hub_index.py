@@ -565,9 +565,9 @@ def render_hub_html(target_dir: Path) -> str:
       <div class="edition-switcher-right">
         <div class="edition-switcher-nav">
           <a class="edition-switcher-link active" href="index.html" aria-current="page">허브 홈</a>
-          <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
-          <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">에이전트 편집국 큐레이션</a>
-          <a class="edition-switcher-link" href="weekly_ai_tech_brief.html">AI 기술 브리프</a>
+          <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제 · 지정학 채널 브리프</a>
+          <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">경제 · 지정학 · AI 산업 큐레이션 브리프</a>
+          <a class="edition-switcher-link" href="weekly_ai_tech_brief.html">AI 기술 큐레이션 브리프</a>
         </div>
         <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
           <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
@@ -608,7 +608,7 @@ def render_hub_html(target_dir: Path) -> str:
             {curation_badge}
           </div>
           <h2 class="card-title">THE WEEKLY BRIEFING</h2>
-          <div class="card-subtitle">경제·국제통상·지정학 지정 채널 전체 요약</div>
+          <div class="card-subtitle">경제 · 지정학 채널 브리프</div>
           <p class="card-desc">
             글로벌 주요 투자은행·리서치 기관(Goldman Sachs, Morgan Stanley, Yardeni, DoubleLine 등)과
             국제통상·지정학 싱크탱크(CSIS, PIIE, Brookings, CFR, Bruegel 등)의 최근 1주일 영상을 빠짐없이 정리합니다.
@@ -625,7 +625,7 @@ def render_hub_html(target_dir: Path) -> str:
             <div><strong>수록 분량:</strong> {curation_meta["count"]}</div>
           </div>
         </div>
-        <a class="cta-btn" href="weekly-youtube-curation.html">경제·지정학 요약 보기 →</a>
+        <a class="cta-btn" href="weekly-youtube-curation.html">경제 · 지정학 채널 브리프 보기 →</a>
       </article>
 
       <article class="edition-card slate">
@@ -635,16 +635,17 @@ def render_hub_html(target_dir: Path) -> str:
             {agent_badge}
           </div>
           <h2 class="card-title">AI EDITORIAL EDITION</h2>
-          <div class="card-subtitle">멀티에이전트 편집국 주간 큐레이션 신문</div>
+          <div class="card-subtitle">경제 · 지정학 · AI 산업 큐레이션 브리프</div>
           <p class="card-desc">
-            금융·주식시장, 지정학 및 AI 커머셜(하이퍼스케일러·프론티어 모델·오픈모델의 수익화·CapEx·비즈니스 경쟁)을 다루는
+            금융·주식시장, 지정학 및 AI 산업(프론티어모델·하이퍼스케일러·AI 적용산업)을 다루는
             3개 도메인 리포터와 편집장 에이전트가 1면 톱기사와 섹션별 주요 기사를 엄선합니다.
           </p>
           <div class="tag-row">
             <span class="tag">금융 · 주식시장</span>
+            <span class="tag">프론티어모델</span>
             <span class="tag">하이퍼스케일러</span>
-            <span class="tag">프론티어·오픈모델 커머셜</span>
-            <span class="tag">지정학 · 편집장 선별</span>
+            <span class="tag">AI 적용산업</span>
+            <span class="tag">지정학</span>
           </div>
           <div class="meta-box">
             <div><strong>최근 발행:</strong> {agent_meta["updated"]}</div>
@@ -652,7 +653,7 @@ def render_hub_html(target_dir: Path) -> str:
             <div><strong>편집 결과:</strong> {agent_meta["count"]}</div>
           </div>
         </div>
-        <a class="cta-btn" href="weekly_youtube_curation_agent.html">에이전트 큐레이션 신문 보기 →</a>
+        <a class="cta-btn" href="weekly_youtube_curation_agent.html">경제 · 지정학 · AI 산업 큐레이션 브리프 보기 →</a>
       </article>
 
       <article class="edition-card oxford">
@@ -662,7 +663,7 @@ def render_hub_html(target_dir: Path) -> str:
             {ai_tech_badge}
           </div>
           <h2 class="card-title">WEEKLY AI TECHNOLOGY BRIEF</h2>
-          <div class="card-subtitle">AI 기술 영상(YouTube·X) &amp; AI 기술 논문 멀티에이전트 브리프</div>
+          <div class="card-subtitle">AI 기술 큐레이션 브리프</div>
           <p class="card-desc">
             OpenAI·Anthropic·Google DeepMind·xAI 전·현직 네임드 연사의 순수 AI 기술 영상(YouTube·X)과
             최신 AI 기술 논문(1,000자 요약·키워드 필터)을 데스크 에이전트와 총괄 편집장이 중요도순으로 배치합니다.
@@ -679,7 +680,7 @@ def render_hub_html(target_dir: Path) -> str:
             <div><strong>수록 분량:</strong> {ai_tech_meta["count"]}</div>
           </div>
         </div>
-        <a class="cta-btn" href="weekly_ai_tech_brief.html">AI 기술 브리프 보기 →</a>
+        <a class="cta-btn" href="weekly_ai_tech_brief.html">AI 기술 큐레이션 브리프 보기 →</a>
       </article>
     </section>
   </main>

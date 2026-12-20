@@ -160,7 +160,7 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{edition.publication_title} — 주간 멀티 에이전트 유튜브 신문</title>
+  <title>{edition.publication_title} — 경제 · 지정학 · AI 산업 큐레이션 브리프</title>
   <script>
     (function () {{
       try {{
@@ -992,9 +992,9 @@ def render_editorial_newspaper_html(edition: EditorialEdition) -> str:
       <div class="edition-switcher-right">
         <div class="edition-switcher-nav">
           <a class="edition-switcher-link" href="index.html">허브 홈</a>
-          <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제·지정학 지정채널 요약</a>
-          <a class="edition-switcher-link active" href="weekly_youtube_curation_agent.html" aria-current="page">에이전트 편집국 큐레이션</a>
-          <a class="edition-switcher-link" href="weekly_ai_tech_brief.html">AI 기술 브리프</a>
+          <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제 · 지정학 채널 브리프</a>
+          <a class="edition-switcher-link active" href="weekly_youtube_curation_agent.html" aria-current="page">경제 · 지정학 · AI 산업 큐레이션 브리프</a>
+          <a class="edition-switcher-link" href="weekly_ai_tech_brief.html">AI 기술 큐레이션 브리프</a>
         </div>
         <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
           <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
