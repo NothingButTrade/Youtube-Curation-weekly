@@ -637,8 +637,8 @@ def render_hub_html(target_dir: Path) -> str:
           <h2 class="card-title">AI EDITORIAL EDITION</h2>
           <div class="card-subtitle">경제 · 지정학 · AI 산업 큐레이션 브리프</div>
           <p class="card-desc">
-            금융·주식시장, 지정학 및 AI 산업(프론티어모델·하이퍼스케일러·AI 적용산업)을 다루는
-            3개 도메인 리포터와 편집장 에이전트가 1면 톱기사와 섹션별 주요 기사를 엄선합니다.
+            금융·주식시장, 프론티어모델, 하이퍼스케일러, AI 적용산업, 지정학 등
+            5개 도메인 리포터와 편집장 에이전트가 1면 톱기사와 섹션별 주요 기사를 엄선합니다.
           </p>
           <div class="tag-row">
             <span class="tag">금융 · 주식시장</span>

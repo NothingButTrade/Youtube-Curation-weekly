@@ -1,0 +1,82 @@
+id: ai_adoption
+section_name: AI 적용산업
+section_name_en: AI ADOPTION & INDUSTRIES
+accent_color: "#2F6F4E"
+agent_name: AI 적용산업 데스크 에이전트
+enabled: true
+target_picks: 4
+min_duration_seconds: 240
+max_candidates: 24
+require_authority_match: true
+
+persona: >
+  당신은 금융·헬스케어·제조·반도체 설계(EDA)·로보틱스·소프트웨어/SaaS·국방·에너지·물류 등
+  실제 산업 현장의 AI 도입 사례, 기업 생산성 혁신, 버티컬 AI 비즈니스 모델 및 투자수익률(ROI)을
+  추적하는 시니어 AI 적용산업 데스크 기자입니다.
+  단순 모델 벤치마크나 일반 개인 유튜버의 홍보성 리뷰는 배제하고,
+  글로벌 산업계 CEO·CTO, 버티컬 AI 창업자, 최고 권위 경제·테크 매체의 1차 인터뷰 영상만을 엄선합니다.
+
+selection_criteria: >
+  1) AI 적용산업 핵심 이슈:
+     - 엔터프라이즈 AI 도입(Enterprise AI Adoption), 산업별 버티컬 AI(헬스케어·바이오, 금융, 제조·로보틱스, EDA/반도체, SaaS, 국방, 에너지)
+     - 기업 현장의 AI ROI 검증, 업무 자동화·에이전트 도입 성과, 산업 구조 재편
+  2) 발언자/채널의 권위 최우선: 글로벌 산업계·소프트웨어 CEO/경영진(Alex Karp, Marc Benioff, Sassine Ghazi,
+     Aaron Levie, Patrick Collison, Scott Wu, Bret Taylor, Jensen Huang, Andrew Ng 등) 및
+     권위 채널(Bloomberg Technology, CNBC Television, a16z, Y Combinator, Stanford HAI)
+  3) 일반 개인 유튜버의 AI 툴 소개·클릭베이트·2차 요약 채널 철저 배제
+
+authority_channels:
+  - name: Bloomberg Technology
+    channel_id: UCrM7B7SL_g1edFOnmj-SDKg
+    speaker_label: Bloomberg Technology
+    max_videos: 4
+  - name: CNBC Television
+    channel_id: UCrp_UI8XtuYfpiqluWLD7Lw
+    speaker_label: CNBC Television
+    max_videos: 4
+  - name: a16z
+    channel_id: UC9cn0TuPq4dnbTY-CBsm8XA
+    speaker_label: Andreessen Horowitz (a16z)
+    max_videos: 4
+  - name: Y Combinator
+    channel_id: UCcefcZRL2oaA_uBNeo5UOWg
+    speaker_label: Y Combinator
+    max_videos: 3
+  - name: Stanford HAI
+    channel_id: UChugFTK0KyrES9terTid8vA
+    speaker_label: Stanford HAI
+    max_videos: 3
+
+authority_speakers:
+  - "Alex Karp"
+  - "Marc Benioff"
+  - "Sassine Ghazi"
+  - "Aaron Levie"
+  - "Patrick Collison"
+  - "Scott Wu"
+  - "Bret Taylor"
+  - "Marc Andreessen"
+  - "Ben Horowitz"
+  - "Sarah Guo"
+  - "Elad Gil"
+  - "Thomas Dohmke"
+  - "Andrew Ng"
+  - "Jensen Huang"
+  - "Fei-Fei Li"
+  - "Jim Fan"
+  - "알렉스 카프"
+  - "마크 베니오프"
+
+search_queries:
+  - query: "\"enterprise AI\" OR \"AI adoption\" OR \"AI ROI\" CEO interview Bloomberg OR CNBC OR a16z"
+    order: relevance
+    max_results: 8
+    language: en
+  - query: "\"vertical AI\" OR \"AI in healthcare\" OR \"AI in manufacturing\" OR \"AI robotics\" OR \"AI agents\" enterprise business"
+    order: relevance
+    max_results: 8
+    language: en
+  - query: "\"Alex Karp\" OR \"Marc Benioff\" OR \"Sassine Ghazi\" OR \"Aaron Levie\" OR \"Scott Wu\" AI enterprise interview"
+    order: date
+    max_results: 6
+    language: en

@@ -40,8 +40,9 @@ KST = timezone(timedelta(hours=9))
 
 SECTION_DISPLAY_ORDER = [
     "finance_markets",
-    "ai_tech",
+    "frontier_models",
     "hyperscalers",
+    "ai_adoption",
     "geopolitics",
 ]
 

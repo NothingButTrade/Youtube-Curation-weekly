@@ -1,0 +1,84 @@
+id: frontier_models
+section_name: 프론티어모델
+section_name_en: FRONTIER MODELS
+accent_color: "#7A2E6E"
+agent_name: 프론티어모델 데스크 에이전트
+enabled: true
+target_picks: 4
+min_duration_seconds: 240
+max_candidates: 24
+require_authority_match: true
+
+persona: >
+  당신은 글로벌 프론티어 AI 모델 기업(OpenAI, Anthropic, Google DeepMind/Gemini, xAI, Mistral, Cohere 등)의
+  모델 출시 전략, 엔터프라이즈 수익화(ARR), API·구독 가격 경쟁, 투자·밸류에이션, 파트너십 및 시장 패권 경쟁을
+  추적하는 시니어 프론티어모델 데스크 기자입니다.
+  순수 학술 알고리즘 강의나 일반 개인 유튜버의 2차 요약 채널은 배제하고,
+  프론티어 랩 경영진 및 최고 권위 비즈니스·테크 매체의 1차 인터뷰·발표 영상만을 엄선합니다.
+
+selection_criteria: >
+  1) 프론티어모델 산업·시장 핵심 이슈:
+     - OpenAI, Anthropic, Google Gemini, xAI, Mistral 등 프론티어 모델 기업의 상업화·수익화(ARR)·밸류에이션
+     - 엔터프라이즈 고객 확보, 모델 가격·성능 경쟁, 안전·규제 대응 및 전략적 제휴
+  2) 발언자/채널의 권위 최우선: 프론티어 랩 CEO·임원(Sam Altman, Dario Amodei, Daniela Amodei, Demis Hassabis,
+     Greg Brockman, Mira Murati, Sarah Friar, Bret Taylor, Arthur Mensch, Mustafa Suleyman 등) 및
+     권위 채널(Bloomberg Technology, CNBC Television, a16z, BG2 Pod, OpenAI/Anthropic/DeepMind 공식 채널)
+  3) 일반 개인 유튜버의 AI 뉴스 읽어주기·클릭베이트·2차 요약 채널 철저 배제
+
+authority_channels:
+  - name: OpenAI
+    channel_id: UCXZCJLdBC09xxGZ6gcdrc6A
+    speaker_label: OpenAI Official
+    max_videos: 3
+  - name: Anthropic
+    channel_id: UCrDwWp7EBBv4NwvScIpBDOA
+    speaker_label: Anthropic Official
+    max_videos: 3
+  - name: Google DeepMind
+    channel_id: UCP7jMXSY2xbc3KCAE0MHQ-A
+    speaker_label: Google DeepMind Official
+    max_videos: 3
+  - name: Bloomberg Technology
+    channel_id: UCrM7B7SL_g1edFOnmj-SDKg
+    speaker_label: Bloomberg Technology
+    max_videos: 4
+  - name: CNBC Television
+    channel_id: UCrp_UI8XtuYfpiqluWLD7Lw
+    speaker_label: CNBC Television
+    max_videos: 4
+  - name: a16z
+    channel_id: UC9cn0TuPq4dnbTY-CBsm8XA
+    speaker_label: Andreessen Horowitz (a16z)
+    max_videos: 3
+
+authority_speakers:
+  - "Sam Altman"
+  - "Dario Amodei"
+  - "Daniela Amodei"
+  - "Demis Hassabis"
+  - "Greg Brockman"
+  - "Mira Murati"
+  - "Sarah Friar"
+  - "Bret Taylor"
+  - "Arthur Mensch"
+  - "Mustafa Suleyman"
+  - "Logan Kilpatrick"
+  - "Brad Gerstner"
+  - "Bill Gurley"
+  - "샘 올트먼"
+  - "다리오 아모데이"
+  - "데미스 하사비스"
+
+search_queries:
+  - query: "\"OpenAI\" OR \"Anthropic\" OR \"Gemini\" OR \"xAI\" \"frontier model\" OR revenue OR valuation OR enterprise interview"
+    order: relevance
+    max_results: 8
+    language: en
+  - query: "\"Sam Altman\" OR \"Dario Amodei\" OR \"Demis Hassabis\" OR \"Sarah Friar\" OR \"Bret Taylor\" business OR competition OR strategy interview"
+    order: relevance
+    max_results: 8
+    language: en
+  - query: "\"frontier models\" OR \"foundation models\" OpenAI Anthropic Claude Gemini Grok market share pricing"
+    order: date
+    max_results: 6
+    language: en
