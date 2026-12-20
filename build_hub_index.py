@@ -662,7 +662,7 @@ def render_hub_html(target_dir: Path) -> str:
             <span class="card-kicker">Edition 03 · Frontier AI Videos &amp; Papers</span>
             {ai_tech_badge}
           </div>
-          <h2 class="card-title">WEEKLY AI TECHNOLOGY BRIEF</h2>
+          <h2 class="card-title">THE AI FRONTIER REVIEW</h2>
           <div class="card-subtitle">AI 기술 큐레이션 브리프</div>
           <p class="card-desc">
             OpenAI·Anthropic·Google DeepMind·xAI 전·현직 네임드 연사의 순수 AI 기술 영상(YouTube·X)과

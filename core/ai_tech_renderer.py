@@ -1148,7 +1148,7 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
   </div>
 
   <header class="masthead">
-    <div class="masthead-kicker">MULTI-AGENT FRONTIER AI TECHNICAL VIDEOS (YOUTUBE · X) &amp; RESEARCH PAPERS</div>
+    <div class="masthead-kicker">AI MULTI-AGENT CURATED LECTURES, TALKS &amp; PAPERS</div>
     <h1 class="masthead-title" id="pub-title"></h1>
     <p class="masthead-sub" id="pub-sub"></p>
     <div class="edition-banner" id="edition-headline"></div>
@@ -1172,7 +1172,7 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
   <main class="container" id="app-root"></main>
 
   <footer>
-    <span>WEEKLY AI TECHNOLOGY BRIEF — Frontier AI Videos &amp; Research Papers</span>
+    <span>THE AI FRONTIER REVIEW — Frontier AI Technical Videos &amp; Research Papers</span>
     <span>YouTube · X · Hugging Face Daily Papers · arXiv · Generated {generated_str}</span>
   </footer>
 

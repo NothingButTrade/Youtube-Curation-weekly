@@ -61,7 +61,7 @@ class AIPaperDeskConfig(BaseModel):
 class AITechBriefConfig(BaseModel):
     """Top-level YAML config for WEEKLY AI TECHNOLOGY BRIEF."""
 
-    publication_title: str = "WEEKLY AI TECHNOLOGY BRIEF"
+    publication_title: str = "THE AI FRONTIER REVIEW"
     publication_subtitle: str = (
         "프론티어 AI 랩(OpenAI · Anthropic · Google DeepMind · xAI) 전·현직 네임드 연사 기술 영상(YouTube·X) 및 최신 AI 기술 논문 멀티에이전트 주간 브리프"
     )
@@ -185,7 +185,7 @@ class DroppedTechItem(BaseModel):
 class AITechBriefEdition(BaseModel):
     """Complete Multi-Agent Weekly AI Technology Brief edition coordinated by Editor-in-Chief."""
 
-    publication_title: str = "WEEKLY AI TECHNOLOGY BRIEF"
+    publication_title: str = "THE AI FRONTIER REVIEW"
     publication_subtitle: str = ""
     generated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     days: int = 7
