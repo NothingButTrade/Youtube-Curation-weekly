@@ -109,6 +109,10 @@ def _serialize_paper(p: CuratedPaper) -> dict:
         "github_stars": p.github_stars,
         "source": p.source,
         "impact_score": p.impact_score,
+        "editor_score": p.editor_score,
+        "rank": p.rank,
+        "placement": p.placement,
+        "editor_note": p.editor_note,
         "one_line_takeaway": p.one_line_takeaway,
         "summary_ko": p.summary_ko,
         "summary_char_count": len(p.summary_ko),
@@ -139,6 +143,7 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
         "days": edition.days,
         "edition_headline": edition.edition_headline,
         "editors_note": edition.editors_note,
+        "coordination_summary": edition.coordination_summary,
         "video_desk_brief": edition.video_desk_brief,
         "paper_desk_brief": edition.paper_desk_brief,
         "cross_themes": edition.cross_themes,
@@ -149,11 +154,14 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
             "videos_approved": total_videos_approved,
             "papers_discovered": edition.papers_discovered,
             "papers_approved": total_papers_approved,
+            "total_dropped": len(edition.dropped_items),
         },
         "lead_video": _serialize_video(edition.lead_video) if edition.lead_video else None,
         "front_highlights": [_serialize_video(v) for v in edition.front_highlights],
         "videos": [_serialize_video(v) for v in edition.videos],
         "papers": [_serialize_paper(p) for p in edition.papers],
+        "desk_reports": [r.model_dump(mode="json") for r in edition.desk_reports],
+        "dropped_items": [d.model_dump(mode="json") for d in edition.dropped_items],
     }
 
     edition_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
@@ -935,6 +943,63 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
       border: 1px dashed var(--ft-rule);
     }}
 
+    .coordination-note {{
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-muted);
+      background: var(--ft-wheat);
+      padding: 8px 12px;
+      margin-top: 10px;
+    }}
+    .board-section {{
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-top: 4px solid var(--ft-slate);
+      padding: 22px 24px;
+      margin-top: 16px;
+    }}
+    .board-table {{
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      margin: 14px 0 22px;
+    }}
+    .board-table th, .board-table td {{
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--ft-rule);
+      text-align: left;
+    }}
+    .board-table th {{
+      background: var(--ft-wheat);
+      font-weight: 700;
+      color: var(--ft-ink);
+    }}
+    .dropped-list {{
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }}
+    .dropped-item {{
+      padding: 10px 12px;
+      background: var(--ft-paper);
+      border: 1px solid var(--ft-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }}
+    .drop-badge {{
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: var(--ft-wheat-dark);
+      color: var(--ft-ink);
+      text-transform: uppercase;
+    }}
+
     footer {{
       max-width: 1380px;
       margin: 0 auto;
@@ -1071,23 +1136,25 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
 
   <div class="top-bar">
     <div class="top-bar-inner">
-      <div>FRONTIER AI INTELLIGENCE · ISSUE #{iso_week} · {date_range_str}</div>
+      <div>AI TECH MULTI-AGENT EDITION · ISSUE #{iso_week} · {date_range_str}</div>
       <div class="pipeline-pill">
-        <span>프론티어 영상 <strong>{total_videos_approved}</strong>편 (후보 {total_videos_discovered})</span>
+        <span>AI 기술 영상 <strong>{total_videos_approved}</strong>편 (후보 {total_videos_discovered})</span>
         <span>|</span>
         <span>AI 기술 논문 <strong>{total_papers_approved}</strong>편 (후보 {edition.papers_discovered})</span>
+        <span>|</span>
+        <span>편집장 보류 <strong>{len(edition.dropped_items)}</strong>건</span>
       </div>
     </div>
   </div>
 
   <header class="masthead">
-    <div class="masthead-kicker">FRONTIER AI SPEAKERS (YOUTUBE · X) &amp; WEEKLY RESEARCH PAPERS</div>
+    <div class="masthead-kicker">MULTI-AGENT FRONTIER AI TECHNICAL VIDEOS (YOUTUBE · X) &amp; RESEARCH PAPERS</div>
     <h1 class="masthead-title" id="pub-title"></h1>
     <p class="masthead-sub" id="pub-sub"></p>
     <div class="edition-banner" id="edition-headline"></div>
     <div class="masthead-meta">
       <span>수집 기간: {date_range_str} (최근 {edition.days}일)</span>
-      <span>대상: OpenAI · Anthropic · Google DeepMind/Gemini · xAI 전·현직 네임드 연사 &amp; arXiv/HF 최신 논문</span>
+      <span>편집국 구성: AI 기술 영상 데스크 / AI 기술 논문 데스크 + AI 기술 총괄 편집장 에이전트</span>
       <span>생성 시각: {generated_str}</span>
     </div>
   </header>
@@ -1114,14 +1181,23 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
     const EDITION = JSON.parse(document.getElementById('edition-data').textContent);
 
     const state = {{
-      activeTab: 'videos',   // 'videos' | 'papers'
+      activeTab: 'videos',   // 'videos' | 'papers' | 'board'
       search: '',
       videoPlatform: 'all',  // 'all' | 'youtube' | 'x'
       videoKeyword: null,
       videoSort: 'rank',
       paperCategory: 'all',
       paperKeyword: null,
-      paperSort: 'impact',
+      paperSort: 'rank',
+    }};
+
+    const DROP_LABELS = {{
+      non_technical: '비기술·규제·재앙론 탈락',
+      unverified_source: '비권위 소스 탈락',
+      duplicate: '중복 통합',
+      overlap: '주제 겹침',
+      lower_impact: '중요도 조정',
+      quota: '지면 정원',
     }};
 
     function esc(str) {{
@@ -1287,9 +1363,10 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
         <article class="paper-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              ${{p.placement === 'featured' ? `<span class="badge-pill" style="background:#990F3D;">편집장 핵심 #${{p.rank}}</span>` : `<span class="badge-pill" style="background:#262A33;">#${{p.rank}}</span>`}}
               <span class="badge-pill" style="background:#0D7680;">${{esc(p.category)}}</span>
               <span class="score-chip">arXiv:${{esc(p.arxiv_id)}}</span>
-              <span class="score-chip">영향력 ${{p.impact_score}}점</span>
+              <span class="score-chip">편집장 ${{p.editor_score}}점</span>
               ${{p.upvotes > 0 ? `<span class="score-chip">▲ ${{p.upvotes}}</span>` : ''}}
             </div>
             <div style="display:flex; gap:6px; align-items:center;">
@@ -1309,6 +1386,7 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
           </div>
 
           ${{p.one_line_takeaway ? `<div class="takeaway-box"><strong>핵심 의의:</strong> ${{esc(p.one_line_takeaway)}}</div>` : ''}}
+          ${{p.editor_note ? `<div class="editor-callout"><strong>편집장 한줄평:</strong> ${{esc(p.editor_note)}}</div>` : ''}}
 
           <p class="paper-summary">${{esc(p.summary_ko)}}</p>
 
@@ -1332,10 +1410,64 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
       return `
         <section class="editorial-box">
           <div class="editorial-header">
-            <span class="editorial-label">CHIEF AI EDITOR'S WEEKLY BRIEF · 수석 에디터 총평</span>
-            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">프론티어 연사 영상 + 핵심 논문 종합</span>
+            <span class="editorial-label">AI TECH EDITOR-IN-CHIEF'S WEEKLY NOTE · 총괄 편집장의 말</span>
+            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">AI 기술 영상 데스크 + AI 기술 논문 데스크 통합 사설</span>
           </div>
           <p class="editorial-text">${{esc(EDITION.editors_note)}}</p>
+          ${{EDITION.coordination_summary ? `<div class="coordination-note"><strong>편집회의 조율 요약:</strong> ${{esc(EDITION.coordination_summary)}}</div>` : ''}}
+        </section>
+      `;
+    }}
+
+    function renderBoardTab() {{
+      const rows = (EDITION.desk_reports || []).map(rep => `
+        <tr>
+          <td><strong style="color:var(--ft-oxford);">${{esc(rep.desk_name)}}</strong></td>
+          <td>${{esc(rep.agent_name)}}</td>
+          <td>${{rep.candidates_discovered}}편</td>
+          <td>${{rep.candidates_submitted}}편</td>
+          <td><strong>${{rep.final_approved}}편</strong></td>
+          <td>${{esc(rep.desk_brief)}}</td>
+        </tr>
+      `).join('');
+
+      const dropped = EDITION.dropped_items || [];
+      const droppedHtml = dropped.length
+        ? dropped.map(d => `
+            <div class="dropped-item">
+              <div>
+                <span class="drop-badge">${{esc(DROP_LABELS[d.drop_category] || d.drop_category)}}</span>
+                <span class="score-chip" style="margin-left:4px;">${{d.item_type === 'video' ? '영상' : '논문'}}</span>
+                <strong style="margin-left:6px;">${{esc(d.title)}}</strong>
+                <span style="color:var(--ft-muted); margin-left:6px;">(${{esc(d.source_name)}})</span>
+              </div>
+              <div style="color:var(--ft-muted);">${{esc(d.reason)}}</div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">이번 호에서는 보류/탈락된 초안이 없습니다.</div>`;
+
+      return renderEditorialNote() + `
+        <section class="board-section">
+          <div class="editorial-label" style="color:var(--ft-slate);">EDITORIAL BOARD TRANSPARENCY REPORT</div>
+          <h2 class="section-title" style="margin-top:4px;">AI 기술 편집회의 조율 및 심사 리포트</h2>
+          <p style="font-family:var(--font-sans); font-size:13.5px; color:var(--ft-muted); margin-top:4px;">
+            영상 데스크 에이전트와 논문 데스크 에이전트가 선별 제출한 초안을 AI 기술 총괄 편집장 에이전트가 순수 기술 기준과 중요도로 최종 심사·배치한 내역입니다.
+          </p>
+          <table class="board-table">
+            <thead>
+              <tr>
+                <th>데스크</th>
+                <th>담당 에이전트</th>
+                <th>후보 탐색</th>
+                <th>에이전트 선별 제출</th>
+                <th>편집장 최종 채택</th>
+                <th>데스크 주간 동향</th>
+              </tr>
+            </thead>
+            <tbody>${{rows}}</tbody>
+          </table>
+          <h3 style="font-family:var(--font-serif); font-size:18px; margin-bottom:10px;">보류 · 비기술 탈락 내역 (${{dropped.length}}건)</h3>
+          <div class="dropped-list">${{droppedHtml}}</div>
         </section>
       `;
     }}
@@ -1419,17 +1551,17 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
         <section>
           <div class="section-header">
             <div class="section-title-group">
-              <h2 class="section-title">프론티어 AI 연사 영상</h2>
-              <span class="section-title-en">FRONTIER AI TALKS &amp; KEYNOTES</span>
+              <h2 class="section-title">AI 기술 영상</h2>
+              <span class="section-title-en">AI TECHNICAL VIDEOS &amp; LECTURES</span>
             </div>
             <div class="section-funnel">
-              후보 ${{EDITION.stats.videos_discovered}}편 (YouTube ${{EDITION.stats.yt_discovered}} · X ${{EDITION.stats.x_discovered}}) → 최종 <strong>${{EDITION.stats.videos_approved}}</strong>편
+              후보 ${{EDITION.stats.videos_discovered}}편 (YouTube ${{EDITION.stats.yt_discovered}} · X ${{EDITION.stats.x_discovered}}) → 편집장 최종 <strong>${{EDITION.stats.videos_approved}}</strong>편
             </div>
           </div>
-          ${{EDITION.video_desk_brief ? `<div class="desk-brief-box"><strong>영상 데스크 브리프:</strong> ${{esc(EDITION.video_desk_brief)}}</div>` : ''}}
+          ${{EDITION.video_desk_brief ? `<div class="desk-brief-box"><strong>AI 기술 영상 데스크 브리프:</strong> ${{esc(EDITION.video_desk_brief)}}</div>` : ''}}
           ${{sorted.length
             ? `<div class="articles-grid">${{sorted.map(renderVideoArticleCard).join('')}}</div>`
-            : `<div class="empty-state">선택한 필터 조건에 해당하는 프론티어 AI 영상이 없습니다.</div>`
+            : `<div class="empty-state">선택한 필터 조건에 해당하는 AI 기술 영상이 없습니다.</div>`
           }}
         </section>
       `;
@@ -1461,9 +1593,11 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
       if (state.paperSort === 'newest') {{
         sorted.sort((a, b) => b.published_iso.localeCompare(a.published_iso));
       }} else if (state.paperSort === 'upvotes') {{
-        sorted.sort((a, b) => b.upvotes - a.upvotes || b.impact_score - a.impact_score);
+        sorted.sort((a, b) => b.upvotes - a.upvotes || b.editor_score - a.editor_score);
+      }} else if (state.paperSort === 'impact') {{
+        sorted.sort((a, b) => b.editor_score - a.editor_score || a.rank - b.rank);
       }} else {{
-        sorted.sort((a, b) => b.impact_score - a.impact_score || b.upvotes - a.upvotes);
+        sorted.sort((a, b) => a.rank - b.rank);
       }}
 
       const hasFilter = Boolean(state.search.trim() || state.paperCategory !== 'all' || state.paperKeyword);
@@ -1524,11 +1658,17 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
     function syncSortSelect() {{
       const sel = document.getElementById('sort-select');
       const searchInput = document.getElementById('search-input');
+      const ctrlWrap = document.querySelector('.nav-controls');
+      if (state.activeTab === 'board') {{
+        if (ctrlWrap) ctrlWrap.style.visibility = 'hidden';
+        return;
+      }}
+      if (ctrlWrap) ctrlWrap.style.visibility = 'visible';
       if (state.activeTab === 'videos') {{
-        searchInput.placeholder = '연사·채널·영상 키워드 검색...';
+        searchInput.placeholder = '연사·기술 키워드 검색...';
         sel.innerHTML = `
-          <option value="rank">에디터 순위순</option>
-          <option value="editor_score">에디터 평점순</option>
+          <option value="rank">편집장 중요도순</option>
+          <option value="editor_score">편집장 평점순</option>
           <option value="newest">최신순</option>
           <option value="views">조회수순</option>
         `;
@@ -1536,7 +1676,8 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
       }} else {{
         searchInput.placeholder = '논문 제목·저자·기관·키워드 검색...';
         sel.innerHTML = `
-          <option value="impact">기술 영향력순</option>
+          <option value="rank">편집장 중요도순</option>
+          <option value="impact">편집장 평점순</option>
           <option value="newest">최신 발행순</option>
           <option value="upvotes">커뮤니티 추천순</option>
         `;
@@ -1546,8 +1687,9 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
 
     function renderNavTabs() {{
       const tabs = [
-        {{ id: 'videos', label: `AI 관련 영상 (${{EDITION.stats.videos_approved}})` }},
+        {{ id: 'videos', label: `AI 기술 영상 (${{EDITION.stats.videos_approved}})` }},
         {{ id: 'papers', label: `AI 기술 논문 (${{EDITION.stats.papers_approved}})` }},
+        {{ id: 'board', label: `편집회의 리포트` }},
       ];
       const wrap = document.getElementById('nav-tabs');
       wrap.innerHTML = tabs.map(t => `
@@ -1613,7 +1755,9 @@ def render_ai_tech_brief_html(edition: AITechBriefEdition) -> str:
     function render() {{
       renderNavTabs();
       const root = document.getElementById('app-root');
-      root.innerHTML = state.activeTab === 'videos' ? renderVideosTab() : renderPapersTab();
+      if (state.activeTab === 'videos') root.innerHTML = renderVideosTab();
+      else if (state.activeTab === 'papers') root.innerHTML = renderPapersTab();
+      else root.innerHTML = renderBoardTab();
       bindDynamicControls();
     }}
 

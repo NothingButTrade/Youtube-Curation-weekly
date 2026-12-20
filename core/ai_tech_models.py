@@ -1,4 +1,4 @@
-"""Data models for the standalone Weekly AI Technology Brief edition."""
+"""Data models for the Multi-Agent Weekly AI Technology Brief edition."""
 
 from __future__ import annotations
 
@@ -18,12 +18,24 @@ class XHandleConfig(BaseModel):
     label: str = ""
 
 
-class AIVideoDeskConfig(BaseModel):
-    """Configuration for the AI Tech Brief Video Desk."""
+class AITechEditorConfig(BaseModel):
+    """Configuration for the AI Tech Brief Editor-in-Chief agent."""
 
+    name: str = "AI 기술 총괄 편집장 에이전트 (AI Tech Editor-in-Chief)"
+    max_videos: int = 8
+    max_papers: int = 12
+    front_highlight_count: int = 3
+    featured_paper_count: int = 3
+    persona: str
+
+
+class AIVideoDeskConfig(BaseModel):
+    """Configuration for the AI Technical Video Reporter Agent."""
+
+    agent_name: str = "AI 기술 영상 데스크 에이전트"
     target_picks: int = 10
     min_duration_seconds: int = 180
-    max_candidates: int = 36
+    max_candidates: int = 40
     require_authority_match: bool = True
     front_highlight_count: int = 3
     persona: str
@@ -35,9 +47,10 @@ class AIVideoDeskConfig(BaseModel):
 
 
 class AIPaperDeskConfig(BaseModel):
-    """Configuration for the AI Tech Brief Research Paper Desk."""
+    """Configuration for the AI Research Paper Reporter Agent."""
 
-    target_picks: int = 12
+    agent_name: str = "AI 기술 논문 데스크 에이전트"
+    target_picks: int = 14
     max_summary_chars: int = 1000
     arxiv_categories: list[str] = Field(default_factory=lambda: ["cs.AI", "cs.LG", "cs.CL", "cs.CV", "cs.RO"])
     arxiv_max_results: int = 35
@@ -50,15 +63,16 @@ class AITechBriefConfig(BaseModel):
 
     publication_title: str = "WEEKLY AI TECHNOLOGY BRIEF"
     publication_subtitle: str = (
-        "프론티어 AI 랩(OpenAI · Anthropic · Google DeepMind · xAI) 전·현직 네임드 연사 영상 및 핵심 AI 논문 주간 브리프"
+        "프론티어 AI 랩(OpenAI · Anthropic · Google DeepMind · xAI) 전·현직 네임드 연사 기술 영상(YouTube·X) 및 최신 AI 기술 논문 멀티에이전트 주간 브리프"
     )
     accent_color: str = "#0D7680"
+    editor_agent: AITechEditorConfig
     video_desk: AIVideoDeskConfig
     paper_desk: AIPaperDeskConfig
 
 
 class AITechVideoArticle(BaseModel):
-    """A curated frontier AI video article (YouTube or X) in AI EDITORIAL EDITION format."""
+    """A curated frontier AI technical video article (YouTube or X)."""
 
     video_id: str
     platform: Literal["youtube", "x"] = "youtube"
@@ -110,7 +124,7 @@ class DiscoveredPaper(BaseModel):
 
 
 class CuratedPaper(BaseModel):
-    """Curated & summarized AI research paper (summary_ko strictly <= 1000 chars)."""
+    """Curated & Editor-evaluated AI research paper (summary_ko strictly <= 1000 chars)."""
 
     arxiv_id: str
     title_ko: str
@@ -127,6 +141,10 @@ class CuratedPaper(BaseModel):
     github_stars: int = 0
     source: Literal["huggingface", "arxiv", "both"] = "arxiv"
     impact_score: int = Field(default=85, ge=1, le=100)
+    editor_score: int = Field(default=85, ge=1, le=100)
+    rank: int = 1
+    placement: Literal["featured", "standard"] = "standard"
+    editor_note: str = ""
     one_line_takeaway: str = ""
     summary_ko: str
     key_contributions: list[str] = Field(default_factory=list)
@@ -134,8 +152,38 @@ class CuratedPaper(BaseModel):
     summarized_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
+class DeskFunnelReport(BaseModel):
+    """Editorial board funnel summary for each desk agent (Videos / Papers)."""
+
+    desk_id: Literal["ai_tech_videos", "ai_tech_papers"]
+    desk_name: str
+    agent_name: str
+    candidates_discovered: int = 0
+    candidates_submitted: int = 0
+    final_approved: int = 0
+    desk_brief: str = ""
+
+
+class DroppedTechItem(BaseModel):
+    """A video or paper draft dropped by the AI Tech Editor-in-Chief."""
+
+    item_id: str
+    item_type: Literal["video", "paper"]
+    title: str
+    source_name: str
+    drop_category: Literal[
+        "non_technical",
+        "unverified_source",
+        "duplicate",
+        "overlap",
+        "lower_impact",
+        "quota",
+    ] = "lower_impact"
+    reason: str
+
+
 class AITechBriefEdition(BaseModel):
-    """Complete Weekly AI Technology Brief edition containing Videos + Papers."""
+    """Complete Multi-Agent Weekly AI Technology Brief edition coordinated by Editor-in-Chief."""
 
     publication_title: str = "WEEKLY AI TECHNOLOGY BRIEF"
     publication_subtitle: str = ""
@@ -143,6 +191,7 @@ class AITechBriefEdition(BaseModel):
     days: int = 7
     edition_headline: str = ""
     editors_note: str = ""
+    coordination_summary: str = ""
     video_desk_brief: str = ""
     paper_desk_brief: str = ""
     cross_themes: list[str] = Field(default_factory=list)
@@ -153,3 +202,5 @@ class AITechBriefEdition(BaseModel):
     front_highlights: list[AITechVideoArticle] = Field(default_factory=list)
     videos: list[AITechVideoArticle] = Field(default_factory=list)
     papers: list[CuratedPaper] = Field(default_factory=list)
+    desk_reports: list[DeskFunnelReport] = Field(default_factory=list)
+    dropped_items: list[DroppedTechItem] = Field(default_factory=list)

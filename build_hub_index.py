@@ -55,11 +55,11 @@ def _extract_ai_tech_meta(html_path: Path) -> dict[str, str]:
     text = html_path.read_text(encoding="utf-8", errors="ignore")
     updated_m = re.search(r"생성 시각:\s*([^<]+)", text)
     period_m = re.search(r"수집 기간:\s*([^<]+)", text)
-    vid_m = re.search(r"프론티어 영상\s*<strong>(\d+)</strong>", text)
+    vid_m = re.search(r"(?:AI 기술 영상|프론티어 영상)\s*<strong>(\d+)</strong>", text)
     paper_m = re.search(r"AI 기술 논문\s*<strong>(\d+)</strong>", text)
     mtime_str = datetime.fromtimestamp(html_path.stat().st_mtime, tz=KST).strftime("%Y.%m.%d %H:%M KST")
     if vid_m and paper_m:
-        count_str = f"프론티어 영상 {vid_m.group(1)}편 · AI 논문 {paper_m.group(1)}편"
+        count_str = f"AI 기술 영상 {vid_m.group(1)}편 · AI 기술 논문 {paper_m.group(1)}편"
     else:
         count_str = "최신호 수록"
     return {
@@ -637,12 +637,13 @@ def render_hub_html(target_dir: Path) -> str:
           <h2 class="card-title">AI EDITORIAL EDITION</h2>
           <div class="card-subtitle">멀티에이전트 편집국 주간 큐레이션 신문</div>
           <p class="card-desc">
-            3개 도메인 전문 리포터 에이전트(금융·시장 / 하이퍼스케일러 / 지정학)가 핵심 영상을 발굴·초안 작성하고,
-            편집장 에이전트가 중복을 조율해 1면 톱기사와 섹션별 주요 기사를 엄선합니다.
+            금융·주식시장, 지정학 및 AI 커머셜(하이퍼스케일러·프론티어 모델·오픈모델의 수익화·CapEx·비즈니스 경쟁)을 다루는
+            3개 도메인 리포터와 편집장 에이전트가 1면 톱기사와 섹션별 주요 기사를 엄선합니다.
           </p>
           <div class="tag-row">
             <span class="tag">금융 · 주식시장</span>
             <span class="tag">하이퍼스케일러</span>
+            <span class="tag">프론티어·오픈모델 커머셜</span>
             <span class="tag">지정학 · 편집장 선별</span>
           </div>
           <div class="meta-box">
@@ -661,15 +662,15 @@ def render_hub_html(target_dir: Path) -> str:
             {ai_tech_badge}
           </div>
           <h2 class="card-title">WEEKLY AI TECHNOLOGY BRIEF</h2>
-          <div class="card-subtitle">프론티어 AI 연사 영상(YouTube·X) &amp; 핵심 기술 논문 브리프</div>
+          <div class="card-subtitle">AI 기술 영상(YouTube·X) &amp; AI 기술 논문 멀티에이전트 브리프</div>
           <p class="card-desc">
-            OpenAI·Anthropic·Google DeepMind·xAI 전·현직 네임드 연사(Karpathy, Hassabis, Sutskever, Andrew Ng, Hinton 등)의
-            주간 영상 요약과 함께, 최신 AI 기술 논문을 1,000자 이내 요약 및 키워드 필터로 제공합니다.
+            OpenAI·Anthropic·Google DeepMind·xAI 전·현직 네임드 연사의 순수 AI 기술 영상(YouTube·X)과
+            최신 AI 기술 논문(1,000자 요약·키워드 필터)을 데스크 에이전트와 총괄 편집장이 중요도순으로 배치합니다.
           </p>
           <div class="tag-row">
-            <span class="tag">프론티어 AI 연사 영상</span>
-            <span class="tag">YouTube · X</span>
-            <span class="tag">AI 논문 1,000자 요약</span>
+            <span class="tag">AI 기술 영상 (YouTube·X)</span>
+            <span class="tag">AI 기술 논문 1,000자</span>
+            <span class="tag">편집장 중요도 배치</span>
             <span class="tag">키워드 필터링</span>
           </div>
           <div class="meta-box">

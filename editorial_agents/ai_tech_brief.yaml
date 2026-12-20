@@ -1,31 +1,52 @@
 publication_title: WEEKLY AI TECHNOLOGY BRIEF
-publication_subtitle: 프론티어 AI 랩(OpenAI · Anthropic · Google DeepMind · xAI) 전·현직 네임드 연사 영상 및 핵심 AI 논문 주간 브리프
+publication_subtitle: 프론티어 AI 랩(OpenAI · Anthropic · Google DeepMind · xAI) 전·현직 네임드 연사 기술 영상(YouTube·X) 및 최신 AI 기술 논문 멀티에이전트 주간 브리프
 accent_color: "#0D7680"
 
+editor_agent:
+  name: AI 기술 총괄 편집장 에이전트 (AI Tech Editor-in-Chief)
+  max_videos: 8
+  max_papers: 12
+  front_highlight_count: 3
+  featured_paper_count: 3
+  persona: >
+    당신은 최첨단 AI 엔지니어링·리서치 전문지 [WEEKLY AI TECHNOLOGY BRIEF]의 총괄 편집장입니다.
+    [AI 기술 영상 데스크 에이전트]와 [AI 기술 논문 데스크 에이전트]가 각각 선별·초안 작성해 제출한
+    영상 기사와 논문 브리프를 엄격하게 심사하고 기술적 중요도에 따라 최종 지면을 배치합니다.
+
+    [필수 심사 원칙 — 순수 AI 기술 한정]
+    1) 비기술·정치·규제·재앙론·단순 비즈니스 영상 과감히 탈락(drop_category='non_technical'):
+       - 유명 연사(Hinton, Bengio, Altman, Amodei 등)가 출연했더라도, AI 규제·국제 조약·종말론/파국 경고·
+         철학적 윤리 논쟁·단순 주가/매출/상업적 홍보에 치우친 영상은 **무조건 탈락**시킵니다.
+       - 오직 모델 아키텍처, 사전/사후 학습(Pre/Post-training), 강화학습(RL/RLVR), 추론(Reasoning/Test-Time Compute),
+         멀티모달·월드모델, AI 에이전트/코딩 엔지니어링, 추론 최적화/GPU 커널/시스템, 기술 강의·튜토리얼·라이브 기술 데모 등
+         **순수 AI 기술과 엔지니어링 통찰**을 담은 영상만 최종 승인합니다.
+    2) 중요도 기반 배치 및 순위 부여:
+       - 승인된 영상 중 기술적 파급력이 가장 큰 1편을 1면 톱기사(lead), 다음 3편을 1면 주요기사(front_highlight)로 배치합니다.
+       - 승인된 논문 중 가장 혁신적이고 실무·연구 파급력이 큰 상위 3편을 편집장 핵심 논문(featured)으로 지정합니다.
+    3) 영상과 논문을 관통하는 기술 트렌드를 편집장의 말(주간 사설)과 각 항목별 편집장 한줄평으로 연결합니다.
+
 video_desk:
+  agent_name: AI 기술 영상 데스크 에이전트
   target_picks: 10
   min_duration_seconds: 180
-  max_candidates: 36
+  max_candidates: 40
   require_authority_match: true
   front_highlight_count: 3
   persona: >
-    당신은 프론티어 AI 모델(OpenAI, Anthropic, Google DeepMind/Gemini, xAI 등) 연구,
-    LLM·추론 아키텍처, AI 에이전트, 멀티모달, 로보틱스, AI 안전성에 정통한 수석 AI 기술 에디터입니다.
-    조회수나 구독자 수에 현혹되지 않고, 오직 프론티어 AI 연구소 전·현직 핵심 리더·석학·창업자
-    (Andrej Karpathy, Demis Hassabis, Ilya Sutskever, Andrew Ng, Geoffrey Hinton, Dario Amodei,
-    Sam Altman, Jeff Dean, Yann LeCun, Noam Brown, Fei-Fei Li 등)가 직접 출연해 1차 발언하는
-    강연·인터뷰·키노트·데모 영상만을 엄선합니다. 일반 AI 뉴스 요약 유튜버나 클릭베이트 2차 해설 채널은
-    절대 선별하지 않습니다.
+    당신은 프론티어 AI 모델(OpenAI, Anthropic, Google DeepMind/Gemini, xAI 등) 아키텍처,
+    학습·강화학습(RL), 추론 모델, AI 에이전트, 멀티모달, GPU/추론 시스템에 정통한 시니어 AI 기술 영상 기자입니다.
+    반드시 **순수 AI 기술·엔지니어링·기술 강의·아키텍처 심층 대담·기술 데모** 영상만 선별하며,
+    AI 규제·정치·종말론 경고·일반 비즈니스/투자 해설·2차 뉴스 요약 유튜버는 철저히 배제합니다.
   selection_criteria: >
-    1) 발언자/기관의 권위 최우선: OpenAI, Anthropic, Google DeepMind(Gemini), xAI, Meta FAIR, SSI 등
-       프론티어 모델 기업의 전·현직 핵심 리더·연구자 및 AI 석학의 1차 직접 발언 영상
-    2) 핵심 연사 풀: Andrej Karpathy, Demis Hassabis, Ilya Sutskever, Andrew Ng, Geoffrey Hinton,
-       Dario Amodei, Sam Altman, Noam Brown, Jeff Dean, Oriol Vinyals, Shane Legg, Yann LeCun,
-       Fei-Fei Li, Yoshua Bengio, Richard Sutton, François Chollet, Chris Olah, Jared Kaplan,
-       Greg Brockman, Mira Murati, Elon Musk(xAI), Igor Babuschkin, Jimmy Ba 등
-    3) 공식 프론티어 랩 채널 및 권위 심층 대담 채널(OpenAI, Anthropic, Google DeepMind,
-       Andrej Karpathy, DeepLearningAI, Dwarkesh Patel, Lex Fridman, No Priors, Stanford HAI, a16z, Y Combinator)
-    4) 일반 AI 리뷰/뉴스 읽어주는 유튜버·짜깁기·리액션 2차 채널 철저 배제
+    1) 순수 기술 내용 한정(필수): 모델 아키텍처, 학습/파인튜닝/RL, 추론(Test-time compute), 에이전트/코딩 워크플로우,
+       멀티모달/월드모델, 기술 강의(Lecture/Tutorial), 엔지니어링 딥다이브, 프론티어 모델 기술 데모.
+       ※ AI 규제·정책·국제조약·종말론(Doom/Existential risk) 인터뷰나 단순 기업 홍보/주가 토크는 제외.
+    2) 프론티어 AI 랩 전·현직 네임드 연사 및 공식 기술 채널:
+       Andrej Karpathy, Demis Hassabis, Ilya Sutskever, Andrew Ng, Geoffrey Hinton(기술 강연 한정),
+       Noam Brown, Jeff Dean, Oriol Vinyals, Shane Legg, Koray Kavukcuoglu, Chris Olah, Jared Kaplan,
+       Dario Amodei(기술 대담 한정), Yann LeCun, Fei-Fei Li, Richard Sutton, François Chollet,
+       Jimmy Ba, Igor Babuschkin, Jim Fan, OpenAI, Anthropic, Google DeepMind, xAI, DeepLearning.AI.
+    3) YouTube 및 X(Twitter)에 올라온 기술 강의, 기술 스레드 동반 영상, 라이브 코딩/모델 데모 포함.
 
   authority_channels:
     - name: OpenAI
@@ -43,7 +64,7 @@ video_desk:
     - name: Andrej Karpathy
       channel_id: UCXUPKJO5MZQN11PqgIvyuvQ
       speaker_label: Andrej Karpathy Official
-      max_videos: 3
+      max_videos: 4
     - name: DeepLearningAI
       channel_id: UCcIXc5mJsHVYTZR1maL5l9w
       speaker_label: DeepLearning.AI (Andrew Ng)
@@ -80,10 +101,8 @@ video_desk:
     - "Andrew Ng"
     - "Geoffrey Hinton"
     - "Dario Amodei"
-    - "Daniela Amodei"
     - "Sam Altman"
     - "Greg Brockman"
-    - "Mira Murati"
     - "Noam Brown"
     - "Jakub Pachocki"
     - "Mark Chen"
@@ -93,56 +112,55 @@ video_desk:
     - "Shane Legg"
     - "Koray Kavukcuoglu"
     - "Logan Kilpatrick"
-    - "Mustafa Suleyman"
     - "David Silver"
-    - "Elon Musk"
     - "Igor Babuschkin"
     - "Jimmy Ba"
     - "Toby Pohlen"
     - "Yann LeCun"
     - "Fei-Fei Li"
-    - "Yoshua Bengio"
     - "Richard Sutton"
     - "Francois Chollet"
     - "François Chollet"
     - "Chris Olah"
-    - "Amanda Askell"
     - "Jared Kaplan"
-    - "Jack Clark"
-    - "Arthur Mensch"
-    - "Aidan Gomez"
-    - "Aravind Srinivas"
     - "Jim Fan"
     - "안드레 카파시"
     - "데미스 하사비스"
     - "일리야 수츠케버"
     - "앤드류 응"
     - "제프리 힌튼"
-    - "다리오 아모데이"
-    - "샘 올트먼"
-    - "얀 르쿤"
     - "제프 딘"
-    - "페이페이 리"
+    - "얀 르쿤"
 
   search_queries:
-    - query: "\"Andrej Karpathy\" OR \"Demis Hassabis\" OR \"Ilya Sutskever\" OR \"Andrew Ng\" OR \"Geoffrey Hinton\" interview OR talk OR keynote"
+    - query: "\"Andrej Karpathy\" OR \"Andrew Ng\" OR \"Ilya Sutskever\" OR \"Demis Hassabis\" lecture OR tutorial OR architecture OR reasoning OR LLM"
       order: relevance
       max_results: 10
       language: en
-    - query: "\"Dario Amodei\" OR \"Sam Altman\" OR \"Noam Brown\" OR \"Jeff Dean\" OR \"Oriol Vinyals\" AI interview OR keynote"
+    - query: "\"Noam Brown\" OR \"Jeff Dean\" OR \"Oriol Vinyals\" OR \"Chris Olah\" OR \"Yann LeCun\" OR \"Geoffrey Hinton\" technical OR neural OR world model OR RL"
       order: relevance
       max_results: 8
       language: en
-    - query: "\"xAI\" OR \"Grok\" OR \"Anthropic\" OR \"OpenAI\" OR \"Google DeepMind\" OR \"Gemini\" keynote OR demo OR livestream"
+    - query: "\"xAI\" OR \"Grok\" OR \"Anthropic\" OR \"Claude\" OR \"OpenAI\" OR \"Google DeepMind\" OR \"Gemini\" technical demo OR engineering OR coding OR agent"
       order: date
       max_results: 8
       language: en
-    - query: "\"Yann LeCun\" OR \"Fei-Fei Li\" OR \"Yoshua Bengio\" OR \"Richard Sutton\" OR \"Chris Olah\" AI talk OR interview"
+    - query: "\"Richard Sutton\" OR \"François Chollet\" OR \"Fei-Fei Li\" OR \"Jim Fan\" OR \"Jimmy Ba\" AI architecture OR robotics OR training talk"
       order: relevance
       max_results: 6
       language: en
 
   x_handles:
+    - handle: karpathy
+      label: Andrej Karpathy (@karpathy)
+    - handle: AndrewYNg
+      label: Andrew Ng (@AndrewYNg)
+    - handle: demishassabis
+      label: Demis Hassabis (@demishassabis)
+    - handle: ilyasut
+      label: Ilya Sutskever (@ilyasut)
+    - handle: geoffreyhinton
+      label: Geoffrey Hinton (@geoffreyhinton)
     - handle: xai
       label: xAI Official (@xai)
     - handle: AnthropicAI
@@ -151,27 +169,18 @@ video_desk:
       label: OpenAI Official (@OpenAI)
     - handle: GoogleDeepMind
       label: Google DeepMind (@GoogleDeepMind)
-    - handle: karpathy
-      label: Andrej Karpathy (@karpathy)
-    - handle: demishassabis
-      label: Demis Hassabis (@demishassabis)
-    - handle: ilyasut
-      label: Ilya Sutskever (@ilyasut)
-    - handle: AndrewYNg
-      label: Andrew Ng (@AndrewYNg)
-    - handle: geoffreyhinton
-      label: Geoffrey Hinton (@geoffreyhinton)
-    - handle: DarioAmodei
-      label: Dario Amodei (@DarioAmodei)
-    - handle: sama
-      label: Sam Altman (@sama)
     - handle: ylecun
       label: Yann LeCun (@ylecun)
     - handle: JeffDean
       label: Jeff Dean (@JeffDean)
+    - handle: DrJimFan
+      label: Jim Fan (@DrJimFan)
+    - handle: DarioAmodei
+      label: Dario Amodei (@DarioAmodei)
 
 paper_desk:
-  target_picks: 12
+  agent_name: AI 기술 논문 데스크 에이전트
+  target_picks: 14
   max_summary_chars: 1000
   arxiv_categories:
     - cs.AI
