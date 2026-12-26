@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="ft">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE WEEKLY BRIEFING — 주간 글로벌 경제·지정학 유튜브 신문</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yc_theme');
+        if (saved === 'wsj' || saved === 'ft') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5,700;0,5..1200,87.5,900&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    html[data-theme="ft"] {
+      /* Financial Times Signature Palette */
+      --ft-paper: #FFF1E5;
+      --ft-paper-light: #FFF8F2;
+      --ft-wheat: #F2DFCE;
+      --ft-wheat-dark: #E6D0BC;
+      --ft-ink: #1A1816;
+      --ft-body: #33302E;
+      --ft-muted: #66605C;
+      --ft-rule: #CCC1B7;
+      --ft-rule-dark: #33302E;
+      --ft-claret: #990F3D;
+      --ft-claret-soft: #F7DFE6;
+      --ft-oxford: #0D7680;
+      --ft-oxford-soft: #DCEEEF;
+      --ft-slate: #262A33;
+      --ft-gold: #8A6518;
+
+      --font-display: 'Cormorant Garamond', 'Gowun Batang', Georgia, 'Times New Roman', serif;
+      --font-serif: Georgia, 'Gowun Batang', 'Times New Roman', 'Batang', serif;
+      --font-sans: 'DM Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[data-theme="wsj"] {
+      --ft-paper: #FFFFFF;
+      --ft-paper-light: #FFFFFF;
+      --ft-wheat: #F4F4F4;
+      --ft-wheat-dark: #E6E6E6;
+      --ft-ink: #111111;
+      --ft-body: #222222;
+      --ft-muted: #555555;
+      --ft-rule: #D6D6D6;
+      --ft-rule-dark: #111111;
+      --ft-claret: #C00000;
+      --ft-claret-soft: #F7EFEF;
+      --ft-oxford: #111111;
+      --ft-oxford-soft: #F4F4F4;
+      --ft-slate: #111111;
+      --ft-gold: #555555;
+      --font-display: 'Playfair', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Barlow Condensed', 'Gothic A1', sans-serif;
+    }
+
+    html[data-theme="wsj"] body { line-height: 1.56; }
+    html[data-theme="wsj"] .edition-switcher { background-color: #111111; border-bottom-color: #333333; }
+    html[data-theme="wsj"] .edition-switcher-link.active { color: #FFFFFF; border-bottom-color: #C00000; background-color: rgba(192, 0, 0, 0.18); }
+    html[data-theme="wsj"] .top-bar { background-color: #F4F4F4; color: #111111; border-bottom: 1.5px solid #111111; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    html[data-theme="wsj"] .badge-live { background-color: #C00000; color: #FFFFFF; border-radius: 0; }
+    html[data-theme="wsj"] .masthead { border-top: 2px solid #111111; border-bottom: 3px double #111111; padding-top: 16px; }
+    html[data-theme="wsj"] .masthead-title { font-family: 'Playfair', 'Noto Serif KR', Georgia, serif; font-variation-settings: 'wdth' 87.5, 'opsz' 72; font-weight: 900; letter-spacing: 0.05em; transform: scaleY(1.08); display: inline-block; }
+    html[data-theme="wsj"] .section-nav,
+    html[data-theme="wsj"] .filter-bar,
+    html[data-theme="wsj"] .sticky-nav { background: rgba(255, 255, 255, 0.98) !important; border-color: #D6D6D6; }
+    html[data-theme="wsj"] .article-card,
+    html[data-theme="wsj"] .brief-card,
+    html[data-theme="wsj"] .lead-card { background: #FFFFFF !important; border: none !important; border-top: 1.5px solid #111111 !important; border-bottom: 1px solid #D6D6D6 !important; border-right: 1px solid #D6D6D6 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .article-card:hover { background: #FAFAFA !important; }
+    html[data-theme="wsj"] .takeaway-box,
+    html[data-theme="wsj"] .key-point-box,
+    html[data-theme="wsj"] .summary-box { background: #F4F4F4 !important; border-left: 2px solid #C00000 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .theme-label.active { color: #FF6B6B; }
+    html[data-theme="wsj"] .switch-track input:checked + .switch-thumb { background-color: #C00000; }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      user-select: none;
+    }
+    .theme-label { font-weight: 700; letter-spacing: 0.5px; color: #9EA3AE; cursor: pointer; transition: color 0.2s ease; }
+    .theme-label.active { color: #FFF1E5; }
+    html[data-theme="wsj"] .theme-label.active { color: #66C2FF; }
+    .switch-track { position: relative; display: inline-block; width: 34px; height: 18px; cursor: pointer; }
+    .switch-track input { opacity: 0; width: 0; height: 0; }
+    .switch-thumb { position: absolute; inset: 0; background-color: #990F3D; border-radius: 999px; transition: background-color 0.2s ease; }
+    .switch-thumb::before { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background-color: #FFF1E5; border-radius: 50%; transition: transform 0.2s ease; }
+    .switch-track input:checked + .switch-thumb { background-color: #0274B6; }
+    .switch-track input:checked + .switch-thumb::before { transform: translateX(16px); background-color: #FFFFFF; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--ft-paper);
+      color: var(--ft-body);
+      font-family: var(--font-serif);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Edition Switcher Bar (shared across Hub & Editions) */
+    .edition-switcher {
+      background-color: #1A1D24;
+      border-bottom: 1px solid #3A3F4B;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 0 20px;
+    }
+
+    .edition-switcher-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .edition-switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .edition-switcher-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .edition-switcher-brand {
+      color: #CCC1B7;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11px;
+      padding: 9px 0;
+    }
+
+    .edition-switcher-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .edition-switcher-link {
+      color: #D8CFC7;
+      text-decoration: none;
+      padding: 9px 14px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .edition-switcher-link:hover {
+      color: #FFF1E5;
+      background-color: rgba(255, 241, 229, 0.08);
+    }
+
+    .edition-switcher-link.active {
+      color: #FFF1E5;
+      font-weight: 700;
+      border-bottom-color: var(--ft-claret);
+      background-color: rgba(153, 15, 61, 0.22);
+    }
+
+    /* Top Utility Ticker Bar */
+    .top-bar {
+      background-color: var(--ft-slate);
+      color: #F2DFCE;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      padding: 7px 20px;
+      border-bottom: 2px solid var(--ft-claret);
+    }
+
+    .top-bar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-bar .ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar .badge-live {
+      background: var(--ft-claret);
+      color: #FFF1E5;
+      font-weight: 700;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Main Newspaper Container */
+    .paper-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 24px 72px;
+    }
+
+    /* Masthead */
+    .masthead {
+      text-align: center;
+      padding: 28px 0 18px;
+      border-bottom: 4px double var(--ft-rule-dark);
+    }
+
+    .masthead-super {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ft-claret);
+      margin-bottom: 6px;
+    }
+
+    .masthead-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--ft-ink);
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .masthead-subtitle {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--ft-muted);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--ft-rule);
+      padding-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-body);
+    }
+
+    .masthead-meta strong {
+      color: var(--ft-ink);
+    }
+
+    /* Summary KPI Strip */
+    .briefing-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: var(--ft-wheat);
+      border-bottom: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+    }
+
+    .kpi-cell {
+      padding: 12px 16px;
+      border-right: 1px solid var(--ft-rule);
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ft-muted);
+      margin-bottom: 3px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ft-ink);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--ft-muted);
+      margin-top: 2px;
+    }
+
+    /* Sticky Control & Classification Bar */
+    .controls-panel {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 241, 229, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--ft-rule-dark);
+      padding: 14px 0 12px;
+      margin-bottom: 26px;
+      font-family: var(--font-sans);
+    }
+
+    .controls-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--ft-wheat);
+      border: 1px solid var(--ft-rule);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--ft-body);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-btn:hover {
+      color: var(--ft-ink);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .view-btn.active {
+      background: var(--ft-ink);
+      color: var(--ft-paper);
+    }
+
+    .section-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .section-tab {
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-body);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .section-tab:hover {
+      border-color: var(--ft-claret);
+      color: var(--ft-claret);
+    }
+
+    .section-tab.active {
+      background: var(--ft-claret);
+      border-color: var(--ft-claret);
+      color: #FFF1E5;
+    }
+
+    .search-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-ink);
+      width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--ft-oxford);
+    }
+
+    .toggle-thumb-btn, .reset-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-body);
+      cursor: pointer;
+    }
+
+    .toggle-thumb-btn.active {
+      background: var(--ft-oxford);
+      border-color: var(--ft-oxford);
+      color: #FFFFFF;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--ft-claret);
+      color: var(--ft-claret);
+    }
+
+    /* Filter Chips Rows */
+    .filter-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .filter-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ft-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      padding-top: 4px;
+      min-width: 56px;
+    }
+
+    .chip-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .chip-subrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip-domain-badge {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      margin-right: 3px;
+      white-space: nowrap;
+    }
+
+    .chip-domain-badge.econ {
+      background: var(--ft-oxford-soft);
+      color: var(--ft-oxford);
+      border-left: 3px solid var(--ft-oxford);
+    }
+
+    .chip-domain-badge.geo {
+      background: var(--ft-claret-soft);
+      color: var(--ft-claret);
+      border-left: 3px solid var(--ft-claret);
+    }
+
+    .chip {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-body);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip:hover {
+      border-color: var(--ft-ink);
+      color: var(--ft-ink);
+    }
+
+    .chip .chip-count {
+      font-size: 10.5px;
+      color: var(--ft-muted);
+      font-weight: 600;
+    }
+
+    .chip.active-inst {
+      background: var(--ft-ink);
+      border-color: var(--ft-ink);
+      color: var(--ft-paper);
+    }
+
+    .chip.active-inst .chip-count {
+      color: var(--ft-wheat);
+    }
+
+    .chip.active-kw {
+      background: var(--ft-oxford);
+      border-color: var(--ft-oxford);
+      color: #FFFFFF;
+    }
+
+    .chip.active-kw .chip-count {
+      color: #D2EEF0;
+    }
+
+    .active-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-muted);
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ft-rule);
+    }
+
+    .active-status-bar strong {
+      color: var(--ft-ink);
+    }
+
+    /* Group Section Header (For Institution / Keyword grouped views) */
+    .group-section {
+      margin-bottom: 40px;
+    }
+
+    .group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 3px solid var(--ft-ink);
+      border-bottom: 1px solid var(--ft-rule);
+      padding: 10px 0 8px;
+      margin-bottom: 18px;
+    }
+
+    .group-title {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ft-ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .group-title .group-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ft-claret);
+    }
+
+    .group-count {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ft-muted);
+    }
+
+    /* Newspaper Tile Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Article Tile */
+    .news-tile {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-top: 3px solid var(--ft-claret);
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .news-tile.agent-economy {
+      border-top-color: var(--ft-oxford);
+    }
+
+    .news-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(26, 24, 22, 0.08);
+      border-color: #B5A89C;
+    }
+
+    /* Lead Story Tile (only in default unfiltered grid) */
+    .news-tile.is-lead {
+      grid-column: span 2;
+      background: #FFFBF7;
+      border-top-width: 4px;
+      padding: 22px 26px 20px;
+    }
+
+    .news-tile.is-lead .tile-headline {
+      font-size: 26px;
+      line-height: 1.3;
+    }
+
+    .news-tile.is-lead .tile-subheadline {
+      font-size: 15.5px;
+    }
+
+    .news-tile.is-lead .tile-summary {
+      font-size: 15px;
+    }
+
+    .tile-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tile-kicker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .tile-institution {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ft-claret);
+      cursor: pointer;
+    }
+
+    .news-tile.agent-economy .tile-institution {
+      color: var(--ft-oxford);
+    }
+
+    .tile-institution:hover {
+      text-decoration: underline;
+    }
+
+    .tile-category {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ft-muted);
+      background: var(--ft-wheat);
+      padding: 1px 6px;
+    }
+
+    .tile-date {
+      font-size: 11.5px;
+      color: var(--ft-muted);
+      white-space: nowrap;
+    }
+
+    .tile-thumb-wrap {
+      margin-bottom: 12px;
+      overflow: hidden;
+      border: 1px solid var(--ft-rule);
+      display: none;
+    }
+
+    body.show-thumbs .tile-thumb-wrap {
+      display: block;
+    }
+
+    .tile-thumb-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      filter: sepia(8%) contrast(1.02);
+    }
+
+    .tile-headline {
+      font-family: var(--font-display);
+      font-size: 19.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ft-ink);
+      margin-bottom: 7px;
+      word-break: keep-all;
+    }
+
+    .tile-headline a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tile-headline a:hover {
+      color: var(--ft-claret);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .tile-subheadline {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ft-muted);
+      line-height: 1.5;
+      margin-bottom: 11px;
+      padding-bottom: 10px;
+      border-bottom: 1px dotted var(--ft-rule);
+      word-break: keep-all;
+    }
+
+    .tile-summary {
+      font-family: var(--font-serif);
+      font-size: 13.8px;
+      color: var(--ft-body);
+      line-height: 1.72;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    /* Timestamped Key Topics Box */
+    .topics-box {
+      background: rgba(242, 223, 206, 0.45);
+      border-left: 2.5px solid var(--ft-oxford);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .topics-heading {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ft-muted);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ft-body);
+    }
+
+    .ts-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--ft-oxford);
+      padding: 2px 7px;
+      text-decoration: none;
+      border-radius: 2px;
+      margin-top: 1px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .ts-link:hover {
+      background: var(--ft-claret);
+      transform: translateY(-1px);
+    }
+
+    .topic-text {
+      word-break: keep-all;
+    }
+
+    /* Tile Footer */
+    .tile-footer {
+      border-top: 1px solid var(--ft-rule);
+      padding-top: 10px;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tile-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .kw-tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ft-body);
+      background: var(--ft-wheat);
+      border: 1px solid var(--ft-wheat-dark);
+      padding: 2px 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .kw-tag:hover {
+      background: var(--ft-oxford);
+      border-color: var(--ft-oxford);
+      color: #FFFFFF;
+    }
+
+    .tile-source-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+    }
+
+    .original-title {
+      color: var(--ft-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 72%;
+    }
+
+    .watch-link {
+      color: var(--ft-claret);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .watch-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      border: 1px dashed var(--ft-rule);
+      background: var(--ft-paper-light);
+      font-family: var(--font-sans);
+      color: var(--ft-muted);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-display);
+      color: var(--ft-ink);
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    .paper-footer {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 4px double var(--ft-rule-dark);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .briefing-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kpi-cell:nth-child(2) {
+        border-right: none;
+      }
+      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--ft-rule);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .paper-shell {
+        padding: 0 14px 48px;
+      }
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      .news-tile.is-lead {
+        grid-column: span 1;
+      }
+      .controls-panel {
+        position: static;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .briefing-strip {
+        grid-template-columns: 1fr;
+      }
+      .kpi-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--ft-rule);
+      }
+    }
+
+    @media print {
+      .edition-switcher, .top-bar, .controls-panel {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .news-tile {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+    .font-scale-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #CCC1B7;
+      padding: 2px;
+      border-radius: 999px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      user-select: none;
+    }
+    html[data-theme="wsj"] .font-scale-ctrl,
+    html[data-theme="wsj"] .fs-btn { border-radius: 0; border-color: #D6D6D6; }
+    .fs-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #1A1A1A;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      width: 22px;
+      height: 20px;
+      line-height: 1;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fs-btn:hover:not(:disabled) { background: #990F3D; color: #FFFFFF; }
+    html[data-theme="wsj"] .fs-btn:hover:not(:disabled) { background: #111111; color: #FFFFFF; }
+    .fs-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .fs-val {
+      min-width: 36px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #33302E;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    @media print { .font-scale-ctrl { display: none !important; } }
+  </style>
+</head>
+<body>
+  <nav class="edition-switcher" aria-label="에디션 전환">
+    <div class="edition-switcher-inner">
+      <div class="edition-switcher-left">
+        <span class="edition-switcher-brand">YouTube Curation Portal</span>
+      </div>
+      <div class="edition-switcher-right">
+        <div class="edition-switcher-nav">
+          <a class="edition-switcher-link" href="index.html">허브 홈</a>
+          <a class="edition-switcher-link active" href="weekly-youtube-curation.html" aria-current="page">경제 · 지정학 채널 브리프</a>
+          <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">경제 · 지정학 · AI 산업 큐레이션 브리프</a>
+          <a class="edition-switcher-link" href="weekly_ai_tech_brief.html">AI 기술 큐레이션 브리프</a>
+        </div>
+        <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
+          <span class="fs-val" id="fs-val" title="클릭하여 100% 기본 크기로 복원">100%</span>
+          <button type="button" class="fs-btn" id="fs-inc" title="글자 크게" aria-label="글자 크게">+</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="디자인 테마 전환 (FT / WSJ)">
+          <span class="theme-label active" id="label-ft">FT</span>
+          <label class="switch-track" title="Financial Times ↔ Wall Street Journal 디자인 전환">
+            <input type="checkbox" id="theme-toggle" />
+            <span class="switch-thumb"></span>
+          </label>
+          <span class="theme-label" id="label-wsj">WSJ</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="ticker-group">
+        <span class="badge-live">WEEKLY EDITION</span>
+        <span>YouTube Research Monitoring Algorithm · Gemini AI Editorial Desk</span>
+      </div>
+      <div class="ticker-group">
+        <span>발행일시: 2026.12.26 11:08 KST</span>
+        <span>|</span>
+        <span>최근 7일간 모니터링 리포트</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="paper-shell">
+    <header class="masthead">
+      <div class="masthead-super">Global Markets · Geopolitics · Trade Intelligence</div>
+      <h1 class="masthead-title">THE WEEKLY BRIEFING</h1>
+      <div class="masthead-subtitle">글로벌 주요 연구기관·투자은행 유튜브 주간 신문 대시보드</div>
+      <div class="masthead-meta">
+        <div><strong>발행 호수:</strong> Vol. 2026 · Issue #52 (ISO 2026-W52 · 52주차)</div>
+        <div><strong>대상 기간:</strong> 2026년 12월 19일 — 2026년 12월 26일</div>
+        <div><strong>수록 기사:</strong> 총 32편 · 8개 기관</div>
+      </div>
+    </header>
+
+    <section class="briefing-strip" id="briefingStrip">
+      <div class="kpi-cell">
+        <div class="kpi-label">이번 주 수록 기사</div>
+        <div class="kpi-value">32건</div>
+        <div class="kpi-sub">최근 7일간 신규 업로드 분석</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">모니터링 기관</div>
+        <div class="kpi-value">8개 기관</div>
+        <div class="kpi-sub">글로벌 IB · 싱크탱크 · 리서치</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">핵심 트렌드 키워드</div>
+        <div class="kpi-value" style="font-size: 15px; line-height: 1.45; margin-top: 2px;">주식·자산배분 · 미국경제 · AI·반도체</div>
+        <div class="kpi-sub">산업정책 · 금리·채권 · 공급망</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">타임스탬프 바로가기</div>
+        <div class="kpi-value">131개 구간</div>
+        <div class="kpi-sub">클릭 시 유튜브 해당 시점 즉시 재생</div>
+      </div>
+    </section>
+
+    <nav class="controls-panel" aria-label="대시보드 분류 및 필터">
+      <div class="controls-row-top">
+        <div class="view-switcher" role="tablist" aria-label="보기 모드">
+          <button class="view-btn active" data-view="grid" role="tab">📰 전체 타일</button>
+          <button class="view-btn" data-view="institution" role="tab">🏛️ 기관별 분류</button>
+          <button class="view-btn" data-view="keyword" role="tab">🏷️ 키워드별 분류</button>
+        </div>
+
+        <div class="section-tabs" role="tablist" aria-label="에이전트 섹션">
+          <button class="section-tab active" data-agent="all">전체 섹션</button>
+          <button class="section-tab" data-agent="economy">거시경제·금융시장</button>
+          <button class="section-tab" data-agent="geopolitics_trade">국제통상·지정학</button>
+        </div>
+
+        <div class="search-tools">
+          <input type="search" id="searchInput" class="search-input" placeholder="제목, 요약, 기관, 키워드 검색..." />
+          <button type="button" id="toggleThumbBtn" class="toggle-thumb-btn">🖼️ 썸네일</button>
+          <button type="button" id="resetBtn" class="reset-btn">초기화</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">기관별</div>
+        <div class="chip-strip" id="institutionChips"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-label">키워드</div>
+        <div class="chip-strip" id="keywordChips"></div>
+      </div>
+    </nav>
+
+    <div class="active-status-bar">
+      <div id="statusSummary">전체 기사를 표시하고 있습니다.</div>
+      <div>타임스탬프(예: <span style="font-family: monospace; color: var(--ft-oxford); font-weight: 700;">▶ 02:15</span>)를 클릭하면 해당 구간부터 영상이 재생됩니다.</div>
+    </div>
+
+    <main id="newspaperContent"></main>
+
+    <footer class="paper-footer">
+      <div><strong>THE WEEKLY BRIEFING</strong> — Powered by YouTube Monitoring Personal Agent &amp; Gemini API</div>
+      <div>Financial Times-inspired Editorial Layout · Generated locally on 2026.12.26 11:08 KST</div>
+    </footer>
+  </div>
+
+  <script>
+    const ARTICLES = [{"video_id": "JrJjwD91pDw", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Yardeni Research", "original_title": "Rooting For Santa, But Worrying About 2027", "url": "https://www.youtube.com/watch?v=JrJjwD91pDw", "thumbnail": "https://i.ytimg.com/vi/JrJjwD91pDw/hqdefault.jpg", "published_iso": "2026-12-25T22:00:10+09:00", "published_date": "2026.12.25", "published_short": "12월 25일 (Fri)", "published_full": "2026년 12월 25일 22:00 KST", "headline": "S&P 500 연말 랠리와 2027년 장기 전망", "subheadline": "에드 야데니 박사가 진단하는 미국 증시 밸류에이션, 금리 향방 및 AI 관련 쟁점", "executive_summary": "에드 야데니 박사는 연말 증시 산타 랠리의 지속 가능성을 긍정적으로 평가하면서도, 향후 중기적 관점에서 AI 관련 주식과 실적 전망이 가져올 시장의 변동성을 점검합니다. 아울러 미 국채 10년물 금리의 5% 안착과 견조한 미국 내수 경제가 당분간 경기 침체 우려를 상쇄할 것으로 분석합니다.", "key_topics": [{"timestamp": "00:15", "seconds": 15, "url": "https://www.youtube.com/watch?v=JrJjwD91pDw&t=15s", "topic": "연말 시장 상황 및 산타 랠리 전망 회고"}, {"timestamp": "01:05", "seconds": 65, "url": "https://www.youtube.com/watch?v=JrJjwD91pDw&t=65s", "topic": "중동 및 이란발 지정학적 리스크와 유가 전망"}, {"timestamp": "03:26", "seconds": 206, "url": "https://www.youtube.com/watch?v=JrJjwD91pDw&t=206s", "topic": "인플레이션 압력과 연준 통화정책(금리) 전망"}, {"timestamp": "14:22", "seconds": 862, "url": "https://www.youtube.com/watch?v=JrJjwD91pDw&t=862s", "topic": "S&P 500 2027년 실적 전망치 및 밸류에이션 분석"}, {"timestamp": "21:31", "seconds": 1291, "url": "https://www.youtube.com/watch?v=JrJjwD91pDw&t=1291s", "topic": "미 국채 금리 동향과 채권·신용시장 리스크 점검"}], "keywords": ["미국경제", "금리·채권", "주식·자산배분", "AI·반도체"], "category": "거시경제·금융시장"}, {"video_id": "Fkfz4LdzX4I", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "삼성증권 Tech Talk", "original_title": "[Tech Talk 시즌2] CES 2027 로보틱스 스포일러", "url": "https://www.youtube.com/watch?v=Fkfz4LdzX4I", "thumbnail": "https://i.ytimg.com/vi/Fkfz4LdzX4I/hqdefault.jpg", "published_iso": "2026-12-25T04:31:59+09:00", "published_date": "2026.12.25", "published_short": "12월 25일 (Fri)", "published_full": "2026년 12월 25일 04:31 KST", "headline": "CES 2027 로보틱스 스포일러, 휴머노이드 경쟁 가속", "subheadline": "삼성증권 리서치센터가 전망하는 CES 2027 로보틱스 트렌드와 주요 기업의 전략적 주가 모멘텀 분석", "executive_summary": "삼성증권 리서치센터는 CES 2027을 앞두고 휴머노이드 로봇 시장의 다각화와 하드웨어·소프트웨어 고도화를 전망했습니다. 특히 삼성전자와 LG전자의 신제품 공개 예고 속에서 중국 기업들의 압도적인 출하량 점유율과 서구권 기업들의 연합 전선이 주목받고 있습니다.", "key_topics": [{"timestamp": "00:45", "seconds": 45, "url": "https://www.youtube.com/watch?v=Fkfz4LdzX4I&t=45s", "topic": "삼성전자 휴머노이드 로봇 최초 공개 및 CES 2027 전망"}, {"timestamp": "02:38", "seconds": 158, "url": "https://www.youtube.com/watch?v=Fkfz4LdzX4I&t=158s", "topic": "LG전자, 이조 보행 로봇 및 신규 3D 디스플레이 솔루션 공개"}, {"timestamp": "04:56", "seconds": 296, "url": "https://www.youtube.com/watch?v=Fkfz4LdzX4I&t=296s", "topic": "현대차그룹, 기아와 모비스 중심의 로보틱스 밸류체인 확장"}, {"timestamp": "07:10", "seconds": 430, "url": "https://www.youtube.com/watch?v=Fkfz4LdzX4I&t=430s", "topic": "중국 로봇 기업들의 압도적인 출하량 점유율과 핸드 경쟁력"}, {"timestamp": "16:31", "seconds": 991, "url": "https://www.youtube.com/watch?v=Fkfz4LdzX4I&t=991s", "topic": "서구권 휴머노이드 기업들의 파트너십과 성장세 분석"}], "keywords": ["AI·반도체", "중국경제", "공급망", "산업정책"], "category": "AI·테크·산업"}, {"video_id": "qK-KA8rx394", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "Should Investors Expect a Santa Claus Rally?", "url": "https://www.youtube.com/watch?v=qK-KA8rx394", "thumbnail": "https://i.ytimg.com/vi/qK-KA8rx394/hqdefault.jpg", "published_iso": "2026-12-25T03:01:03+09:00", "published_date": "2026.12.25", "published_short": "12월 25일 (Fri)", "published_full": "2026년 12월 25일 03:01 KST", "headline": "산타클로스 랠리, 과연 기대할 만한가?", "subheadline": "연말 증시의 계절성 신화에 얽힌 진실과 주식 시장의 무작위성에 대한 고찰", "executive_summary": "연말이면 어김없이 등장하는 산타클로스 랠리에 대한 기대감은 역사적 통계에 기반한 맹신일 뿐입니다. 주식 시장은 월별 캘린더나 특정 시기에 구애받지 않으며, 변동성이 크기 때문에 이를 확실한 투자 전략으로 삼기는 어렵습니다.", "key_topics": [{"timestamp": "00:01", "seconds": 1, "url": "https://www.youtube.com/watch?v=qK-KA8rx394&t=1s", "topic": "산타클로스 랠리에 대한 연말 시장의 기대감 제기"}, {"timestamp": "00:51", "seconds": 51, "url": "https://www.youtube.com/watch?v=qK-KA8rx394&t=51s", "topic": "역사적 통계로 본 주가 상승 시기와 산타클로스 랠리의 실체 검증"}, {"timestamp": "01:53", "seconds": 113, "url": "https://www.youtube.com/watch?v=qK-KA8rx394&t=113s", "topic": "캘린더 효과와 특정 요일·월별 징크스의 한계 및 투자 시사점"}], "keywords": ["주식·자산배분", "미국경제"], "category": "거시경제·금융시장"}, {"video_id": "8sYyooVSYIw", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "AI関連債の発行額、2027年にピークを迎える見通し", "url": "https://www.youtube.com/watch?v=8sYyooVSYIw", "thumbnail": "https://i.ytimg.com/vi/8sYyooVSYIw/hqdefault.jpg", "published_iso": "2026-12-25T01:57:44+09:00", "published_date": "2026.12.25", "published_short": "12월 25일 (Fri)", "published_full": "2026년 12월 25일 01:57 KST", "headline": "AI 인프라 크레딧 시장, 2027년 발행 피크 전망", "subheadline": "모건스탠리는 AI 관련 채권 발행액이 2027년 최고점에 달한 후 크레딧 시장 의존도가 점진적으로 완화될 것으로 내다봤다.", "executive_summary": "모건스탠리에 따르면 2026년 AI 인프라 구축을 위한 자금 조달로 크레딧 시장의 역할이 급변했으며, 관련 발행액은 2027년 정점에 도달할 전망입니다. 하이퍼스케일러의 견고한 신용도를 바탕으로 자금 조달 스프레드가 안정화되고 있으며, 장기 채권 발행과 딜테일이 투자 성과의 핵심 변수로 부상하고 있습니다.", "key_topics": [{"timestamp": "00:46", "seconds": 46, "url": "https://www.youtube.com/watch?v=8sYyooVSYIw&t=46s", "topic": "2026년 AI 인프라 구축과 크레딧 시장의 역할 변화"}, {"timestamp": "02:30", "seconds": 150, "url": "https://www.youtube.com/watch?v=8sYyooVSYIw&t=150s", "topic": "하이퍼스케일러의 자금 조달 스프레드 안정화 추세"}, {"timestamp": "04:23", "seconds": 263, "url": "https://www.youtube.com/watch?v=8sYyooVSYIw&t=263s", "topic": "2027년 AI 채권 발행 피크 및 향후 전망"}, {"timestamp": "07:05", "seconds": 425, "url": "https://www.youtube.com/watch?v=8sYyooVSYIw&t=425s", "topic": "AI 크레딧 투자 시 딜테일과 신용도 평가의 중요성"}], "keywords": ["AI·반도체", "금리·채권", "산업정책"], "category": "AI·테크·산업"}, {"video_id": "xz99yc92h6U", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "This Week in Review | Chip Export Controls, Oil Prices, US Dollar (Dec. 24, 2026)", "url": "https://www.youtube.com/watch?v=xz99yc92h6U", "thumbnail": "https://i.ytimg.com/vi/xz99yc92h6U/hqdefault.jpg", "published_iso": "2026-12-25T00:53:40+09:00", "published_date": "2026.12.25", "published_short": "12월 25일 (Fri)", "published_full": "2026년 12월 25일 00:53 KST", "headline": "칩 수출통제·유가 변동성, 장기 투자가 답이다", "subheadline": "미국의 첨단 반도체 수출제한과 지정학적 유가 등락 속에서도 투자자는 단기 노이즈를 경계해야 합니다.", "executive_summary": "최근 통과된 미국 의회의 강력한 반도체 수출통제 법안과 중동발 유가 변동성으로 시장이 흔들리고 있습니다. 그러나 피셔인베스트먼트는 이러한 단기 시장 반응이 장기 투자 전략을 흔들어서는 안 되며, 시장은 결국 충격을 흡수하고 적응해 나간다고 진단합니다.", "key_topics": [{"timestamp": "00:30", "seconds": 30, "url": "https://www.youtube.com/watch?v=xz99yc92h6U&t=30s", "topic": "미 의회의 대중국 첨단 반도체 수출통제 법안 통과 및 시장 영향"}, {"timestamp": "03:37", "seconds": 217, "url": "https://www.youtube.com/watch?v=xz99yc92h6U&t=217s", "topic": "지정학적 리스크에 따른 브렌트유 가격 변동과 공급망 적응력"}, {"timestamp": "05:51", "seconds": 351, "url": "https://www.youtube.com/watch?v=xz99yc92h6U&t=351s", "topic": "미국 달러화의 최근 변동성 추이 및 기축통화 지위 전망"}], "keywords": ["AI·반도체", "미중갈등", "미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "MKhzSWsW1do", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "米国のねじれ議会は2027年の市場をどう動かすか", "url": "https://www.youtube.com/watch?v=MKhzSWsW1do", "thumbnail": "https://i.ytimg.com/vi/MKhzSWsW1do/hqdefault.jpg", "published_iso": "2026-12-24T21:26:41+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 21:26 KST", "headline": "미 대선 이후 정책 변화와 2027년 글로벌 시장 전망", "subheadline": "모건스탠리가 분석한 미국 의회 역학 관계 변화와 AI·무역 정책의 시장 영향.", "executive_summary": "모건스탠리는 미 의회와 행정부의 역학 구도가 2027년 금융시장에 미칠 영향을 분석하며, 반도체 수출 통제 강화와 미중 무역 갈등이 AI 및 공급망에 가져올 변화에 주목했다. 특히 대중국 규제와 전력 인프라 제약이 AI 기업들의 경쟁 구도와 인프라 가치에 직접적인 영향을 미칠 것으로 진단했다. 또한, 관세 정책과 재정 지출 조정 여부가 향후 인프라 및 소비재 시장의 인플레이션 경로를 좌우할 핵심 변수라고 강조했다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=MKhzSWsW1do&t=0s", "topic": "팟캐스트 소개 및 2027년 정책 리스크 개요"}, {"timestamp": "01:15", "seconds": 75, "url": "https://www.youtube.com/watch?v=MKhzSWsW1do&t=75s", "topic": "미중 무역 합의와 반도체·중요 광물 수출 통제 동향"}, {"timestamp": "02:30", "seconds": 150, "url": "https://www.youtube.com/watch?v=MKhzSWsW1do&t=150s", "topic": "AI 인프라 수요와 전력 제약에 따른 데이터 센터 가치 변화"}, {"timestamp": "04:10", "seconds": 250, "url": "https://www.youtube.com/watch?v=MKhzSWsW1do&t=250s", "topic": "미국 관세 정책 및 예산 삭감이 개인消费에 미치는 영향"}, {"timestamp": "05:20", "seconds": 320, "url": "https://www.youtube.com/watch?v=MKhzSWsW1do&t=320s", "topic": "주요 정책 이벤트와 2027년 초 주목해야 할 시장 변수"}], "keywords": ["미국경제", "미중갈등", "관세·통상", "AI·반도체"], "category": "거시경제·금융시장"}, {"video_id": "is-CV0BqQwk", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "Have A Complex Financial Life? Learn How We Can Help.", "url": "https://www.youtube.com/watch?v=is-CV0BqQwk", "thumbnail": "https://i.ytimg.com/vi/is-CV0BqQwk/hqdefault.jpg", "published_iso": "2026-12-24T09:15:26+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:15 KST", "headline": "복잡한 자산관리, 탑다운 전략과 데이터로 푼다", "subheadline": "피셔 인베스트먼트가 전하는 감정에 흔들리지 않는 장기 투자와 체계적인 자산 배분 전략", "executive_summary": "피셔 인베스트먼트는 복잡한 재정적 삶을 겪는 투자자들을 위해 거시경제 분석부터 개별 자산 선정까지 아우르는 탑다운 투자 방식을 소개한다. 투자 과정에서 감정적 대응을 배제하고 데이터에 기반한 장기적 로드맵을 구축함으로써 안정적인 포트폴리오 관리를 지원한다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=is-CV0BqQwk&t=6s", "topic": "복잡한 재정적 삶을 마주한 투자자를 위한 종합 자산관리 접근법 소개"}, {"timestamp": "00:32", "seconds": 32, "url": "https://www.youtube.com/watch?v=is-CV0BqQwk&t=32s", "topic": "전문가 팀과 심층 연구 그룹을 활용한 중앙집권적·체계적 운용 모델"}, {"timestamp": "01:19", "seconds": 79, "url": "https://www.youtube.com/watch?v=is-CV0BqQwk&t=79s", "topic": "거시경제에서 개별 자산으로 이어지는 탑다운 투자 프로세스"}, {"timestamp": "02:07", "seconds": 127, "url": "https://www.youtube.com/watch?v=is-CV0BqQwk&t=127s", "topic": "투자 성과의 최대 적격인 감정적 대응을 극복하고 장기적 목표 달성 지원"}], "keywords": ["주식·자산배분", "미국경제"], "category": "거시경제·금융시장"}, {"video_id": "uDWZIgI3neU", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "How Fisher Investments’ Simple, Transparent Fee Structure Helps Clients", "url": "https://www.youtube.com/watch?v=uDWZIgI3neU", "thumbnail": "https://i.ytimg.com/vi/uDWZIgI3neU/hqdefault.jpg", "published_iso": "2026-12-24T09:15:08+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:15 KST", "headline": "피셔 인베스트먼트, 투명하고 단순한 수수료 구조로 고객 신뢰 제고", "subheadline": "포트폴리오 규모 연동 단일 수수료 체계를 통해 고객과 투자사의 이익을 완벽하게 일치시키는 자산관리 전략.", "executive_summary": "피셔 인베스트먼트는 복잡한 수수료를 배제하고 포트폴리오 규모에 기반한 단일 수수료 구조를 채택하여 고객과의 신뢰를 구축합니다. 커미션이나 상품 판매 수수료를 받지 않는 구조를 통해 고객의 자산 증대와 회사의 성장이 직결되는 상생의 투자 철학을 실천하고 있습니다.", "key_topics": [{"timestamp": "00:05", "seconds": 5, "url": "https://www.youtube.com/watch?v=uDWZIgI3neU&t=5s", "topic": "투명한 수수료 구조의 중요성과 고객 신뢰 구축"}, {"timestamp": "00:29", "seconds": 29, "url": "https://www.youtube.com/watch?v=uDWZIgI3neU&t=29s", "topic": "단일 수수료 모델과 이해관계 일치의 원칙"}, {"timestamp": "00:58", "seconds": 58, "url": "https://www.youtube.com/watch?v=uDWZIgI3neU&t=58s", "topic": "리서치 기반의 독립적인 자산관리 철학"}, {"timestamp": "01:15", "seconds": 75, "url": "https://www.youtube.com/watch?v=uDWZIgI3neU&t=75s", "topic": "장기적 파트너십을 위한 진정한 투명성 실현"}], "keywords": ["주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "sCUAth6caV0", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "How Our Team Approach Supports You and Your Goals", "url": "https://www.youtube.com/watch?v=sCUAth6caV0", "thumbnail": "https://i.ytimg.com/vi/sCUAth6caV0/hqdefault.jpg", "published_iso": "2026-12-24T09:14:52+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:14 KST", "headline": "피셔 인베스트먼츠의 팀 기반 자산관리 전략", "subheadline": "전문가 팀이 고객의 전반적인 재무 목표와 시장 변동성에 대응하는 방식을 소개합니다.", "executive_summary": "본 영상은 피셔 인베스트먼츠의 팀 접근법을 통해 고객이 은퇴 계획, 세무, 상속 등 다양한 재정적 목표를 장기적으로 안정하게 달성할 수 있도록 지원하는 체계적인 자산관리 서비스를 소개합니다. 전담 클라이언트 서비스 팀과 투자정책위원회가 긴밀하게 협력하여 시장의 변동 속에서도 고객에게 명확한 가이드와 신뢰할 수 있는 장기 투자 방향을 제시합니다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=sCUAth6caV0&t=6s", "topic": "피셔 인베스트먼츠의 팀 기반 자산관리 소개"}, {"timestamp": "00:30", "seconds": 30, "url": "https://www.youtube.com/watch?v=sCUAth6caV0&t=30s", "topic": "고객을 밀착 지원하는 전담 클라이언트 서비스 팀"}, {"timestamp": "00:48", "seconds": 48, "url": "https://www.youtube.com/watch?v=sCUAth6caV0&t=48s", "topic": "투자정책위원회의 포트폴리오 운용 및 시장 대응 전략"}, {"timestamp": "01:33", "seconds": 93, "url": "https://www.youtube.com/watch?v=sCUAth6caV0&t=93s", "topic": "은퇴·세무·상속 등 종합 재무 설계 지원 서비스"}], "keywords": ["주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "PVH2oILu3mE", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "Curious About Fisher Investments? Start With a Conversation Built Around You.", "url": "https://www.youtube.com/watch?v=PVH2oILu3mE", "thumbnail": "https://i.ytimg.com/vi/PVH2oILu3mE/hqdefault.jpg", "published_iso": "2026-12-24T09:14:35+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:14 KST", "headline": "피셔 인베스트먼트, 개인 맞춤형 자산관리 서비스 강조", "subheadline": "고객의 생애 주기와 재무 목표에 맞춘 포트폴리오 관리와 종합적인 은퇴 설계 전략을 제시하다.", "executive_summary": "피셔 인베스트먼트는 고객과의 첫 대화를 통해 개별 목표와 재무 상황을 면밀히 파악하고, 시장 변동성에 대응하는 맞춤형 자산 관리 전략을 제공한다. 세무 효율성, 사회보장, 상속 설계 등 은퇴 이후의 삶을 종합적으로 지원하며, 고객 이익을 최우선으로 하는 신탁 서비스의 철학을 강조한다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=PVH2oILu3mE&t=6s", "topic": "고객 중심의 첫 대화와 맞춤형 자산관리 철학 소개"}, {"timestamp": "00:31", "seconds": 31, "url": "https://www.youtube.com/watch?v=PVH2oILu3mE&t=31s", "topic": "세무 효율성 및 은퇴 설계를 포함한 종합 재무 지원"}, {"timestamp": "00:44", "seconds": 44, "url": "https://www.youtube.com/watch?v=PVH2oILu3mE&t=44s", "topic": "은퇴 전후 단계별 라이프스타일에 맞춘 전략 수립"}, {"timestamp": "01:10", "seconds": 70, "url": "https://www.youtube.com/watch?v=PVH2oILu3mE&t=70s", "topic": "수수료 구조와 고객 이익을 우선하는 수탁자(Fiduciary) 의무"}], "keywords": ["주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "A37m9r7O5i8", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "Curious About Fisher Investments? Start With a Conversation Built Around You.", "url": "https://www.youtube.com/watch?v=A37m9r7O5i8", "thumbnail": "https://i.ytimg.com/vi/A37m9r7O5i8/hqdefault.jpg", "published_iso": "2026-12-24T09:14:02+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:14 KST", "headline": "피셔 인베스트먼트, 개인 맞춤형 자산관리의 시작", "subheadline": "투자자의 상황과 목표에 맞춘 포트폴리오 관리와 종합적인 재무 설계 전략을 제시합니다.", "executive_summary": "피셔 인베스트먼트는 고객의 현재 재정 상황과 인생 주기에 맞춘 개별 맞춤형 자산관리 서비스를 제공합니다. 은퇴 준비부터 세무 효율성, 상속 계획까지 고객의 이익을 최우선으로 고려하는 신뢰 기반의 투자 자문 전략을 설명합니다.", "key_topics": [{"timestamp": "00:05", "seconds": 5, "url": "https://www.youtube.com/watch?v=A37m9r7O5i8&t=5s", "topic": "고객 이해를 바탕으로 한 맞춤형 투자 상담의 시작"}, {"timestamp": "00:30", "seconds": 30, "url": "https://www.youtube.com/watch?v=A37m9r7O5i8&t=30s", "topic": "시장 변동성에 대응하는 포트폴리오 관리와 종합 재무 계획"}, {"timestamp": "00:46", "seconds": 46, "url": "https://www.youtube.com/watch?v=A37m9r7O5i8&t=46s", "topic": "은퇴 준비와 생애 주기에 따른 맞춤형 자산 전략"}, {"timestamp": "01:39", "seconds": 99, "url": "https://www.youtube.com/watch?v=A37m9r7O5i8&t=99s", "topic": "고객 이익을 최우선으로 하는 피셔 인베스트먼트의 자산운용 철학"}], "keywords": ["주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "FLBlxCoLJF0", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "Curious About Fisher Investments? Start With a Conversation Built Around You.", "url": "https://www.youtube.com/watch?v=FLBlxCoLJF0", "thumbnail": "https://i.ytimg.com/vi/FLBlxCoLJF0/hqdefault.jpg", "published_iso": "2026-12-24T09:13:43+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:13 KST", "headline": "피셔 인베스트먼트, 고객 맞춤형 자산관리 철학 강조", "subheadline": "수수료 구조와 피수탁자 의무를 통해 전통적 브로커리지와 차별화된 자산관리 서비스 제공", "executive_summary": "피셔 인베스트먼트는 고객과의 개별 대화를 통해 자산 관리 목표와 상황을 정확히 이해하고 차별화된 가치를 제공한다고 설명합니다. 상품 판매나 수수료 중심의 기존 브로커리지와 달리, 고객 이익을 최우선으로 하는 피수탁자 원칙을 바탕으로 신뢰를 구축하고 있습니다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=FLBlxCoLJF0&t=6s", "topic": "고객과의 첫 대화를 통한 개인별 자산 목표 파악"}, {"timestamp": "00:23", "seconds": 23, "url": "https://www.youtube.com/watch?v=FLBlxCoLJF0&t=23s", "topic": "기존 브로커리지 및 자문사와의 차별점 소개"}, {"timestamp": "00:46", "seconds": 46, "url": "https://www.youtube.com/watch?v=FLBlxCoLJF0&t=46s", "topic": "상품 판매 수수료가 없는 피수탁자(Fiduciary) 원칙 강조"}, {"timestamp": "01:12", "seconds": 72, "url": "https://www.youtube.com/watch?v=FLBlxCoLJF0&t=72s", "topic": "고객의 평생 자산을 책임지는 진정성 있는 자산관리 서비스"}], "keywords": ["주식·자산배분", "미국경제"], "category": "거시경제·금융시장"}, {"video_id": "HpOBYfCKi84", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "Curious About Fisher Investments? Start With a Conversation Built Around You.", "url": "https://www.youtube.com/watch?v=HpOBYfCKi84", "thumbnail": "https://i.ytimg.com/vi/HpOBYfCKi84/hqdefault.jpg", "published_iso": "2026-12-24T09:13:31+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:13 KST", "headline": "피셔 인베스트먼츠: 고객 맞춤형 자산관리의 시작", "subheadline": "압박 없는 대화와 고객 중심의 투자 철학으로 자산관리의 새로운 패러다임을 제시하다", "executive_summary": "피셔 인베스트먼츠는 고객의 목표와 재정 상황을 먼저 이해하는 맞춤형 자산관리 서비스를 제공합니다. 철저한 독립성과 신뢰를 바탕으로 은퇴 설계부터 세무 효율성까지 종합적인 솔루션을 지원합니다.", "key_topics": [{"timestamp": "00:05", "seconds": 5, "url": "https://www.youtube.com/watch?v=HpOBYfCKi84&t=5s", "topic": "고객 중심의 자산관리 철학 소개"}, {"timestamp": "00:31", "seconds": 31, "url": "https://www.youtube.com/watch?v=HpOBYfCKi84&t=31s", "topic": "포괄적인 재정 계획 및 라이프스타일 지원"}, {"timestamp": "01:14", "seconds": 74, "url": "https://www.youtube.com/watch?v=HpOBYfCKi84&t=74s", "topic": "피셔 인베스트먼츠의 수수료 구조와 신뢰성"}], "keywords": ["주식·자산배분"], "category": "거시경제·금융시장"}, {"video_id": "2udIoWY6hH0", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "Curious About Fisher Investments? Start With a Conversation Built Around You.", "url": "https://www.youtube.com/watch?v=2udIoWY6hH0", "thumbnail": "https://i.ytimg.com/vi/2udIoWY6hH0/hqdefault.jpg", "published_iso": "2026-12-24T09:12:56+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:12 KST", "headline": "피셔 인베스트먼츠: 개인 맞춤형 자산 관리와 투자 전략", "subheadline": "투자자의 목표와 라이프사이클에 맞춘 맞춤형 자산 관리 및 포트폴리오 전략을 소개합니다.", "executive_summary": "피셔 인베스트먼츠는 고객의 독특한 목표와 상황에 맞춘 개인 맞춤형 투자 전략을 제공합니다. 은퇴 준비부터 세금 효율성, 상속 계획까지 폭넓은 재무적 니즈를 충족시키기 위해 고객 중심의 상담을 지향합니다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=2udIoWY6hH0&t=6s", "topic": "고객 중심의 자산 관리 및 첫 대화 시작하기"}, {"timestamp": "00:34", "seconds": 34, "url": "https://www.youtube.com/watch?v=2udIoWY6hH0&t=34s", "topic": "세금 효율성, 사회보장, 상속 계획 등 포괄적인 재무 계획 지원"}, {"timestamp": "00:43", "seconds": 43, "url": "https://www.youtube.com/watch?v=2udIoWY6hH0&t=43s", "topic": "라이프사이클에 따른 은퇴 전후 맞춤형 투자 전략 수립"}, {"timestamp": "01:21", "seconds": 81, "url": "https://www.youtube.com/watch?v=2udIoWY6hH0&t=81s", "topic": "피셔 인베스트먼츠의 수수료 구조 및 고객 이익 우선 원칙"}], "keywords": ["주식·자산배분", "미국경제"], "category": "거시경제·금융시장"}, {"video_id": "r1gnpZDxjzU", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "Curious About Fisher Investments? Start With a Conversation Built Around You.", "url": "https://www.youtube.com/watch?v=r1gnpZDxjzU", "thumbnail": "https://i.ytimg.com/vi/r1gnpZDxjzU/hqdefault.jpg", "published_iso": "2026-12-24T09:12:34+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:12 KST", "headline": "피셔 인베스트먼트, 개인 맞춤형 자산관리 철학 강조", "subheadline": "고객의 생애 주기와 재무 목표에 맞춘 포트폴리오 관리와 신뢰 중심의 자산 운용 서비스를 제공합니다.", "executive_summary": "피셔 인베스트먼트는 고객과의 첫 대화에서 압박 없이 상황과 목표를 경청하고, 맞춤형 투자 전략을 수립하는 것을 원칙으로 합니다. 세금, 은퇴, 상속 등 전반적인 재무 계획을 아우르며, 고객의 이익을 최우선으로 하는 피신두시어리(Fiduciary) 원칙을 강조합니다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=r1gnpZDxjzU&t=6s", "topic": "고객 중심의 첫 대화와 니즈 파악 프로세스"}, {"timestamp": "00:35", "seconds": 35, "url": "https://www.youtube.com/watch?v=r1gnpZDxjzU&t=35s", "topic": "은퇴 및 세금 계획을 포함한 종합적인 재무 관리"}, {"timestamp": "01:20", "seconds": 80, "url": "https://www.youtube.com/watch?v=r1gnpZDxjzU&t=80s", "topic": "피셔 인베스트먼트의 수수료 구조 및 피신두시어리 원칙"}], "keywords": ["주식·자산배분", "미국경제"], "category": "거시경제·금융시장"}, {"video_id": "_OAkRJ4oGl0", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "How Fisher Investments’ Simple, Transparent Fee Structure Helps Clients", "url": "https://www.youtube.com/watch?v=_OAkRJ4oGl0", "thumbnail": "https://i.ytimg.com/vi/_OAkRJ4oGl0/hqdefault.jpg", "published_iso": "2026-12-24T09:12:12+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:12 KST", "headline": "피셔 인베스트먼트가 제시하는 투명한 수수료 철학", "subheadline": "자산 규모에 기반한 단일 수수료 체계로 투자자와 자산관리사 간의 이해관계를 일치시킵니다.", "executive_summary": "피셔 인베스트먼트는 복잡한 수수료 구조를 탈피하고 자산 규모에 연동된 단일 수수료 모델을 채택하여 고객과의 진정한 신뢰 관계를 구축합니다. 커미션이나 상품 판매 수수료를 배제함으로써 고객의 이익을 최우선으로 하는 피더(Fiduciary)의 책임을 다하고 있습니다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=_OAkRJ4oGl0&t=6s", "topic": "신뢰받는 자산관리 관계의 출발점과 수수료 명확성"}, {"timestamp": "00:29", "seconds": 29, "url": "https://www.youtube.com/watch?v=_OAkRJ4oGl0&t=29s", "topic": "단일 수수료 기반의 피이 온리(Fee-Only) 자문 체계"}, {"timestamp": "00:46", "seconds": 46, "url": "https://www.youtube.com/watch?v=_OAkRJ4oGl0&t=46s", "topic": "고객과 자산관리사의 이해관계 일치를 통한 동반 성장"}, {"timestamp": "00:56", "seconds": 56, "url": "https://www.youtube.com/watch?v=_OAkRJ4oGl0&t=56s", "topic": "리서치와 장기 투자 철학에 기반한 독립적 투자 결정"}], "keywords": ["주식·자산배분", "미국경제"], "category": "거시경제·금융시장"}, {"video_id": "kB9jH9WWeyI", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "How Fisher Investments Helps Clients During Uncertain Markets", "url": "https://www.youtube.com/watch?v=kB9jH9WWeyI", "thumbnail": "https://i.ytimg.com/vi/kB9jH9WWeyI/hqdefault.jpg", "published_iso": "2026-12-24T09:11:34+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:11 KST", "headline": "변동성 장세 속 투자 원칙: 단기 노이즈에 흔들리지 않는 법", "subheadline": "시장이 불안정할 때 직관적인 매도나 공포성 대응은 장기 자산 계획을 해치는 주원인이 됩니다.", "executive_summary": "시장 변동성이 커질 때 투자자의 본능적인 대응은 종종 손실로 이어집니다. 피셔 인베스트먼트는 장기적인 목표에 집중하고 노이즈를 차단하는 전문적인 포트폴리오 관리와 소통이 불확실성 속에서 자산을 지키는 핵심이라고 조언합니다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=kB9jH9WWeyI&t=6s", "topic": "시장 불안 시 직관적 대응이 가져오는 위험과 손실 요인"}, {"timestamp": "00:42", "seconds": 42, "url": "https://www.youtube.com/watch?v=kB9jH9WWeyI&t=42s", "topic": "변동성 장세에서 노이즈를 차단하고 장기 목표에 집중하는 방법"}, {"timestamp": "01:05", "seconds": 65, "url": "https://www.youtube.com/watch?v=kB9jH9WWeyI&t=65s", "topic": "고객에게 적시 마켓 코멘터리와 맞춤형 가이드를 제공하는 자산관리 서비스"}, {"timestamp": "02:13", "seconds": 133, "url": "https://www.youtube.com/watch?v=kB9jH9WWeyI&t=133s", "topic": "단기 헤드라인 대신 장기 전망에 기반한 철저한 포트폴리오 관리의 가치"}], "keywords": ["주식·자산배분", "미국경제", "금리·채권"], "category": "거시경제·금융시장"}, {"video_id": "ypgJVhR3df4", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "More Than a Risk Score: How Your Goals Guide Your Portfolio", "url": "https://www.youtube.com/watch?v=ypgJVhR3df4", "thumbnail": "https://i.ytimg.com/vi/ypgJVhR3df4/hqdefault.jpg", "published_iso": "2026-12-24T09:11:21+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:11 KST", "headline": "단순 리스크 점수를 넘어: 개인의 목표 중심 자산배분", "subheadline": "투자자의 위험 감수 성향뿐만 아니라 삶의 목표와 장기적인 재정 계획을 반영한 포트폴리오 설계 전략을 제시합니다.", "executive_summary": "단순한 리스크 점수 측정 방식을 넘어 개인의 장기적인 재정 목표와 삶의 계획을 중심에 둔 자산배분 전략을 소개합니다. 은퇴 준비, 가족 부양, 자산 승계 등 변화하는 삶의 단계에 맞춰 포트폴리오를 유연하게 조정하고 장기적인 안정을 도모하는 방안을 다룹니다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=ypgJVhR3df4&t=6s", "topic": "리스크 점수의 한계와 투자자 개인에 대한 이해의 중요성"}, {"timestamp": "00:51", "seconds": 51, "url": "https://www.youtube.com/watch?v=ypgJVhR3df4&t=51s", "topic": "획일적 모델 탈피 및 은퇴·가족 우선순위를 반영한 포트폴리오 구축"}, {"timestamp": "01:21", "seconds": 81, "url": "https://www.youtube.com/watch?v=ypgJVhR3df4&t=81s", "topic": "인생의 변화에 따른 지속적인 포트폴리오 점검과 맞춤형 조정"}, {"timestamp": "01:43", "seconds": 103, "url": "https://www.youtube.com/watch?v=ypgJVhR3df4&t=103s", "topic": "시장 변동성 속에서도 장기적 전략을 유지하는 자산관리 원칙"}], "keywords": ["주식·자산배분", "미국경제"], "category": "거시경제·금융시장"}, {"video_id": "LF340jNo87M", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Fisher Investments", "original_title": "How Fisher Investments Helps Clients During Uncertain Markets", "url": "https://www.youtube.com/watch?v=LF340jNo87M", "thumbnail": "https://i.ytimg.com/vi/LF340jNo87M/hqdefault.jpg", "published_iso": "2026-12-24T09:11:02+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 09:11 KST", "headline": "변동성 장세 속 투자 함정: 감정적 매매를 경계하라", "subheadline": "시장 하락 시 패닉 매도를 피하고 장기적인 투자 목표와 원칙을 유지하는 것이 자산 보호의 핵심이다.", "executive_summary": "시장 변동성이 커질 때 본능에 따라 움직이며 패닉 매도나 투매를 하는 것은 장기적으로 투자자에게 큰 해를 끼친다. 따라서 노이즈를 차단하고 장기적인 관점에서 포트폴리오를 관리하며, 신뢰할 수 있는 파트너와 함께 원칙을 지키는 것이 불확실성을 극복하는 최선의 방법이다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=LF340jNo87M&t=6s", "topic": "시장 변동성 속 감정적 투자 판단의 위험성과 본능 억제의 필요성"}, {"timestamp": "00:30", "seconds": 30, "url": "https://www.youtube.com/watch?v=LF340jNo87M&t=30s", "topic": "불확실한 장세에서 투자 노이즈를 차단하고 장기 목표에 집중하는 방법"}, {"timestamp": "01:07", "seconds": 67, "url": "https://www.youtube.com/watch?v=LF340jNo87M&t=67s", "topic": "단기 헤드라인에 흔들리지 않고 일관된 투자 코스를 유지하는 규율의 중요성"}, {"timestamp": "01:37", "seconds": 97, "url": "https://www.youtube.com/watch?v=LF340jNo87M&t=97s", "topic": "정보에 밝은 투자자가 더 큰 자신감을 가지고 장기적 안정을 누리는 방식"}], "keywords": ["주식·자산배분", "미국경제"], "category": "거시경제·금융시장"}, {"video_id": "QzdbkjyI-zE", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "The Robot Almanac: Big Tech's Physical AI Journey (Ep. 8)", "url": "https://www.youtube.com/watch?v=QzdbkjyI-zE", "thumbnail": "https://i.ytimg.com/vi/QzdbkjyI-zE/hqdefault.jpg", "published_iso": "2026-12-24T04:42:50+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 04:42 KST", "headline": "빅테크의 피지컬 AI 진입, 로봇 산업의 미래", "subheadline": "모건스탠리가 분석하는 빅테크 기업들의 물리적 AI 및 로보틱스 시장 진출 전략과 전망.", "executive_summary": "빅테크 기업들이 거대한 주소가능시장을 겨냥해 로보틱스와 물리적 AI 시장으로 진입하고 있습니다. 구글, 메타, 아마존, 애플, 테슬라 등 주요 기업들의 차세대 로봇 및 AI 전략이 글로벌 공급망과 산업 구조에 미칠 영향을 심층 분석합니다.", "key_topics": [{"timestamp": "00:06", "seconds": 6, "url": "https://www.youtube.com/watch?v=QzdbkjyI-zE&t=6s", "topic": "빅테크와 피지컬 AI의 진화 과정 개요"}, {"timestamp": "00:56", "seconds": 56, "url": "https://www.youtube.com/watch?v=QzdbkjyI-zE&t=56s", "topic": "구글의 자율주행과 로보틱스 상용화 전략"}, {"timestamp": "01:37", "seconds": 97, "url": "https://www.youtube.com/watch?v=QzdbkjyI-zE&t=97s", "topic": "메타의 시뮬레이션 및 메타버스 기반 로봇 학습"}, {"timestamp": "02:56", "seconds": 176, "url": "https://www.youtube.com/watch?v=QzdbkjyI-zE&t=176s", "topic": "아마존 물류센터의 로봇 자동화 및 비용 절감"}, {"timestamp": "03:45", "seconds": 225, "url": "https://www.youtube.com/watch?v=QzdbkjyI-zE&t=225s", "topic": "애플의 로보틱스 R&D 및 하드웨어 생태계 진입"}], "keywords": ["AI·반도체", "산업정책", "미국경제"], "category": "AI·테크·산업"}, {"video_id": "L380hP3oXdA", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "No Holiday Miracle for the U.S. Housing Market", "url": "https://www.youtube.com/watch?v=L380hP3oXdA", "thumbnail": "https://i.ytimg.com/vi/L380hP3oXdA/hqdefault.jpg", "published_iso": "2026-12-24T03:08:02+09:00", "published_date": "2026.12.24", "published_short": "12월 24일 (Thu)", "published_full": "2026년 12월 24일 03:08 KST", "headline": "미국 주택시장, 연내 금리 인하 기대감 무색해", "subheadline": "모건스탠리는 고금리 장기화와 주택 공급 부족으로 미국 주택시장 affordability 개선이 어려울 것으로 전망했다.", "executive_summary": "모건스탠리 애널리스트들은 미국 주택시장이 7%를 웃도는 모기지 금리와 높은 가격 부담으로 인해 당분간 뚜렷한 반등이나 '홀리데이 기적'을 기대하기 어렵다고 진단했습니다. 소득 대비 주택 가격이 역사적 평균에 비해 여전히 두 표준편차 이상 높으며, 강한 주택 수요 대비 공급 부족과 낮은 연체율로 인해 주택 가격의 급격한 하락 가능성도 낮다고 분석했습니다.", "key_topics": [{"timestamp": "00:32", "seconds": 32, "url": "https://www.youtube.com/watch?v=L380hP3oXdA&t=32s", "topic": "미국 주택시장의 심각한 affordability(구매력) 도전과 모기지 금리 전망"}, {"timestamp": "01:42", "seconds": 102, "url": "https://www.youtube.com/watch?v=L380hP3oXdA&t=102s", "topic": "2027년까지 7%를 상회할 것으로 예상되는 모기지 금리와 불확실성 밴드"}, {"timestamp": "02:40", "seconds": 160, "url": "https://www.youtube.com/watch?v=L380hP3oXdA&t=160s", "topic": "낮은 연체율과 주택 공급 부족으로 인해 견고하게 지지되는 주택 가격 구조"}, {"timestamp": "04:02", "seconds": 242, "url": "https://www.youtube.com/watch?v=L380hP3oXdA&t=242s", "topic": "주택 소유율의 의미와 최근 은행 규정 변화 및 모기지 서비스 시장의 구조적 변화"}], "keywords": ["미국경제", "금리·채권"], "category": "거시경제·금융시장"}, {"video_id": "tQLc9bcLgZ0", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "DoubleLine Capital", "original_title": "Ed Yardeni and Jeffrey Sherman: Normal for Longer", "url": "https://www.youtube.com/watch?v=tQLc9bcLgZ0", "thumbnail": "https://i.ytimg.com/vi/tQLc9bcLgZ0/hqdefault.jpg", "published_iso": "2026-12-23T08:59:27+09:00", "published_date": "2026.12.23", "published_short": "12월 23일 (Wed)", "published_full": "2026년 12월 23일 08:59 KST", "headline": "2026년 이후 고금리·정상화 시대의 도래", "subheadline": "야르데니와 셔먼이 진단하는 미국 경제의 인구 구조적 변화와 자산시장 전망.", "executive_summary": "더블라인 캐피털의 제프리 셔먼과 야르데니 리서치의 에드 야르데니가 대담을 나누며, 금리 인하 기대가 약화되고 '더 높은 금리가 더 오래 지속되는(Higher for Longer)' 환경이 뉴노멀로 자리 잡고 있음을 진단합니다. 베이비부머 은퇴에 따른 노동력 부족, AI 기반 생산성 향상, 그리고 연준의 금리 정책이 금융시장에 미칠 영향과 자산 배분 전략을 다각도로 분석합니다.", "key_topics": [{"timestamp": "00:03", "seconds": 3, "url": "https://www.youtube.com/watch?v=tQLc9bcLgZ0&t=3s", "topic": "2026 라운드업: '더 오래 지속될 뉴노멀' 거시 경제 전망"}, {"timestamp": "03:55", "seconds": 235, "url": "https://www.youtube.com/watch?v=tQLc9bcLgZ0&t=235s", "topic": "베이비부머 은퇴와 노동력 부족이 미국 경제에 미치는 영향"}, {"timestamp": "11:23", "seconds": 683, "url": "https://www.youtube.com/watch?v=tQLc9bcLgZ0&t=683s", "topic": "연준의 금리 인하 기대와 채권 시장의 실제 금리 경로 분석"}, {"timestamp": "22:22", "seconds": 1342, "url": "https://www.youtube.com/watch?v=tQLc9bcLgZ0&t=1342s", "topic": "AI 혁신과 데이터 센터 붐이 가져올 생산성과 자본 지출의 변화"}, {"timestamp": "50:52", "seconds": 3052, "url": "https://www.youtube.com/watch?v=tQLc9bcLgZ0&t=3052s", "topic": "미국 경제의 밸류에이션 평가와 향후 투자 자산 배분 전략"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분", "AI·반도체"], "category": "거시경제·금융시장"}, {"video_id": "S-q-QeAh2Bc", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Council on Foreign Relations (CFR)", "original_title": "What Israel’s New Government Means for Gaza, Iran, and the Middle East", "url": "https://www.youtube.com/watch?v=S-q-QeAh2Bc", "thumbnail": "https://i.ytimg.com/vi/S-q-QeAh2Bc/hqdefault.jpg", "published_iso": "2026-12-23T07:38:07+09:00", "published_date": "2026.12.23", "published_short": "12월 23일 (Wed)", "published_full": "2026년 12월 23일 07:38 KST", "headline": "이스라엘 새 정부의 출범과 중동 지정학적 리스크", "subheadline": "네타냐후 극우 연정의 안정성과 미국-이스라엘 관계의 향방을 진단하다", "executive_summary": "이스라엘 역사상 최초의 소수 정부로 출발한 네타냐후 연정의 안정성과 향후 대외 정책을 분석한다. 이란 핵 문제와 가자지구 대응, 그리고 미국 바이든 행정부와의 관계 설정이 중동 정세에 미칠 파장을 다각도로 짚어본다.", "key_topics": [{"timestamp": "00:11", "seconds": 11, "url": "https://www.youtube.com/watch?v=S-q-QeAh2Bc&t=11s", "topic": "이스라엘 새 정부의 구성과 연정의 안정성 분석"}, {"timestamp": "05:32", "seconds": 332, "url": "https://www.youtube.com/watch?v=S-q-QeAh2Bc&t=332s", "topic": "네타냐후 신임 총리와 미국 바이든 행정부의 관계 전망"}, {"timestamp": "13:34", "seconds": 814, "url": "https://www.youtube.com/watch?v=S-q-QeAh2Bc&t=814s", "topic": "이란 정책 및 핵 프로그램 대응을 둘러싼 전략적 딜레마"}, {"timestamp": "15:18", "seconds": 918, "url": "https://www.youtube.com/watch?v=S-q-QeAh2Bc&t=918s", "topic": "팔레스타인 자치정부와의 관계 및 서안지구 정착촌 이슈"}], "keywords": ["이란·중동", "공급망", "산업정책"], "category": "중동·이란"}, {"video_id": "3rY8zsxqBSE", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "AI Debt Supply Set to Peak in 2027", "url": "https://www.youtube.com/watch?v=3rY8zsxqBSE", "thumbnail": "https://i.ytimg.com/vi/3rY8zsxqBSE/hqdefault.jpg", "published_iso": "2026-12-23T01:35:18+09:00", "published_date": "2026.12.23", "published_short": "12월 23일 (Wed)", "published_full": "2026년 12월 23일 01:35 KST", "headline": "2027년 AI 인프라 부채 공급 정점 전망과 시장 시사점", "subheadline": "모건스탠리는 2027년 AI 관련 채권 발행이 정점에 달하며 신용시장의 구조적 변화와 질적 격차가 심화될 것으로 전망했다.", "executive_summary": "2026년 대규모 AI 인프라 투자와 신용시장 활용에 이어, 2027년에는 AI 부채 발행 규모가 1조 6천억 달러를 넘어 피크를 기록할 전망입니다. 이에 따라 우량 하이퍼스케러와 일반 기업 간의 신용 스펙트럼 격차와 자금 조달 조건의 차별화가 더욱 뚜렷해지고 있습니다.", "key_topics": [{"timestamp": "00:19", "seconds": 19, "url": "https://www.youtube.com/watch?v=3rY8zsxqBSE&t=19s", "topic": "2026년 AI 인프라 구축과 신용시장 확장 평가"}, {"timestamp": "01:44", "seconds": 104, "url": "https://www.youtube.com/watch?v=3rY8zsxqBSE&t=104s", "topic": "신용시장 내 하이퍼스케러와 중소 발행사 간 질적 격차 심화"}, {"timestamp": "02:20", "seconds": 140, "url": "https://www.youtube.com/watch?v=3rY8zsxqBSE&t=140s", "topic": "2027년 AI 부채 공급 정점 도달 및 조달 규모 전망"}, {"timestamp": "03:12", "seconds": 192, "url": "https://www.youtube.com/watch?v=3rY8zsxqBSE&t=192s", "topic": "데이터센터 전력 시설에서 IT 하드웨어 및 칩으로의 자금 조달 이동"}], "keywords": ["AI·반도체", "금리·채권", "산업정책"], "category": "AI·테크·산업"}, {"video_id": "xiprjujV1gM", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "CSIS", "original_title": "Who’s Really in Your Wallet? China, Crypto Theft, and U.S. Financial Security", "url": "https://www.youtube.com/watch?v=xiprjujV1gM", "thumbnail": "https://i.ytimg.com/vi/xiprjujV1gM/hqdefault.jpg", "published_iso": "2026-12-23T01:15:54+09:00", "published_date": "2026.12.23", "published_short": "12월 23일 (Wed)", "published_full": "2026년 12월 23일 01:15 KST", "headline": "가상자산 해킹과 금융 안보: 미중 기술 경쟁의 새로운 전선", "subheadline": "북한의 가상자산 탈취와 중국의 금융 플랫폼 침투가 미국의 국가 안보를 어떻게 위협하는지 분석합니다.", "executive_summary": "본 영상은 북한의 암호화폐 해킹과 중국계 금융 플랫폼을 통한 정보 유출이 미국의 국가 및 경제 안보에 미치는 위협을 심층 분석합니다. 개방된 미 금융 시스템의 취약점이 적대국의 자금 조달과 스파이 활동에 악용되고 있으며, 이에 대응하기 위한 새로운 국가 안보 전략과 규제 강화의 필요성을 강조합니다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=xiprjujV1gM&t=0s", "topic": "북한의 바이낸스 해킹과 가상자산 자금 세탁 구조"}, {"timestamp": "00:43", "seconds": 43, "url": "https://www.youtube.com/watch?v=xiprjujV1gM&t=43s", "topic": "중국계 금융 플랫폼의 미국 시장 침투와 정보 공유 리스크"}, {"timestamp": "06:08", "seconds": 368, "url": "https://www.youtube.com/watch?v=xiprjujV1gM&t=368s", "topic": "미국의 개방적 금융 시스템이 가지는 구조적 취약점"}, {"timestamp": "16:09", "seconds": 969, "url": "https://www.youtube.com/watch?v=xiprjujV1gM&t=969s", "topic": "기존 금융 규제 기관과 국가 안보 체계의 괴리"}, {"timestamp": "27:34", "seconds": 1654, "url": "https://www.youtube.com/watch?v=xiprjujV1gM&t=1654s", "topic": "미국 정부와 의회의 향후 정책적 대응 방향과 과제"}], "keywords": ["미중갈등", "미국경제", "공급망", "산업정책"], "category": "미중·인도태평양"}, {"video_id": "T_x0pPjuNVw", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "CSIS", "original_title": "China and the G20 Summit with Isaac Stone Fish", "url": "https://www.youtube.com/watch?v=T_x0pPjuNVw", "thumbnail": "https://i.ytimg.com/vi/T_x0pPjuNVw/hqdefault.jpg", "published_iso": "2026-12-23T01:14:04+09:00", "published_date": "2026.12.23", "published_short": "12월 23일 (Wed)", "published_full": "2026년 12월 23일 01:14 KST", "headline": "G20 이후의 미·중 관계와 중국 리스크", "subheadline": "G20 정상회의 이후 미·중 무역 갈등과 글로벌 기업들의 중국 리스크 대응 전략을 심층 분석합니다.", "executive_summary": "최근 G20 정상회의 결과를 바탕으로 미·중 관계의 변화와 글로벌 기업들이 마주한 중국 투자 및 공급망 리스크를 점검합니다. 트럼프 행정부의 정책 기조와 중국 시장 내 불확실성 속에서 기업들이 취해야 할 실질적인 대응 방안과 전략적 시사점을 논의합니다.", "key_topics": [{"timestamp": "00:49", "seconds": 49, "url": "https://www.youtube.com/watch?v=T_x0pPjuNVw&t=49s", "topic": "G20 정상회의와 미·중 관계의 배경"}, {"timestamp": "05:21", "seconds": 321, "url": "https://www.youtube.com/watch?v=T_x0pPjuNVw&t=321s", "topic": "중국 시장 진출 기업의 딜레마와 리스크 관리"}, {"timestamp": "13:03", "seconds": 783, "url": "https://www.youtube.com/watch?v=T_x0pPjuNVw&t=783s", "topic": "미국 의회의 대중국 규제 강화와 입법 동향"}, {"timestamp": "21:00", "seconds": 1260, "url": "https://www.youtube.com/watch?v=T_x0pPjuNVw&t=1260s", "topic": "트럼프 행정부의 대외 정책과 대만 문제의 함의"}], "keywords": ["미중갈등", "공급망", "중국경제"], "category": "미중·인도태평양"}, {"video_id": "QAIrXVFqBlM", "agent_id": "geopolitics_trade", "agent_name": "국제통상·지정학 유튜브 요약 에이전트", "institution": "Council on Foreign Relations (CFR)", "original_title": "AI Hackers, Hormuz, and a “Godzilla” El Niño: The Energy Outlook for 2027 | The Spillover", "url": "https://www.youtube.com/watch?v=QAIrXVFqBlM", "thumbnail": "https://i.ytimg.com/vi/QAIrXVFqBlM/hqdefault.jpg", "published_iso": "2026-12-22T21:00:13+09:00", "published_date": "2026.12.22", "published_short": "12월 22일 (Tue)", "published_full": "2026년 12월 22일 21:00 KST", "headline": "2027년 에너지 전망: 지정학 리스크와 AI가 뒤흔드는 글로벌 시장", "subheadline": "이란 전쟁과 우크라이나 사태, 기후 위기 및 AI 인프라 확장이 2027년 글로벌 에너지 안보와 인플레이션에 미칠 충격", "executive_summary": "본 영상은 2027년 글로벌 에너지 시장을 위협하는 복합적 요인들을 심층 분석한다. 지속되는 중동 갈등과 우-러 전쟁이 원유 공급과 인플레이션에 미치는 영향은 물론, 급증하는 AI 전력 수요와 기록적인 엘니뇨 현상이 가져올 거시경제적 파장을 진단한다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=QAIrXVFqBlM&t=0s", "topic": "2027년 글로벌 에너지 전망과 주요 리스크 요인 소개"}, {"timestamp": "05:15", "seconds": 315, "url": "https://www.youtube.com/watch?v=QAIrXVFqBlM&t=315s", "topic": "이란 전쟁 및 러시아-우크라이나 에너지 인프라 타격의 영향"}, {"timestamp": "12:30", "seconds": 750, "url": "https://www.youtube.com/watch?v=QAIrXVFqBlM&t=750s", "topic": "AI 데이터센터 확장에 따른 전력 수요 급증과 에너지 시장의 과제"}, {"timestamp": "20:00", "seconds": 1200, "url": "https://www.youtube.com/watch?v=QAIrXVFqBlM&t=1200s", "topic": "엘니뇨 등 기후 변화가 에너지 공급망과 경제에 미치는 잠재적 충격"}], "keywords": ["이란·중동", "우-러 전쟁", "AI·반도체", "공급망"], "category": "AI·테크·산업"}, {"video_id": "gVajIFae8sQ", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Goldman Sachs", "original_title": "What Rising Rates and AI Mean for US Banks and Asset Managers in 2027", "url": "https://www.youtube.com/watch?v=gVajIFae8sQ", "thumbnail": "https://i.ytimg.com/vi/gVajIFae8sQ/hqdefault.jpg", "published_iso": "2026-12-22T20:00:28+09:00", "published_date": "2026.12.22", "published_short": "12월 22일 (Tue)", "published_full": "2026년 12월 22일 20:00 KST", "headline": "고금리 장기화 속 은행·자산운용업의 2027년 전망", "subheadline": "골드만삭스 리서치 전문가들이 진단한 고금리 국면 속 금융 섹터의 명암과 AI 투자 사이클의 명과 암.", "executive_summary": "골드만삭스 애널리스트들은 고금리와 지정학적 불확실성 속에서도 소비자와 기업의 재무 건전성이 예상을 뛰어넘는 회복력을 보이고 있다고 진단합니다. 그러나 연준의 과도한 금리 인상 리스크와 AI 인프라 투자 확대로 인한 자산운용 및 사모시장 재편 가능성에 주목해야 합니다.", "key_topics": [{"timestamp": "01:18", "seconds": 78, "url": "https://www.youtube.com/watch?v=gVajIFae8sQ&t=78s", "topic": "고금리 장기화 속 은행 및 기업의 경제 전망과 소비자 회복력 진단"}, {"timestamp": "05:46", "seconds": 346, "url": "https://www.youtube.com/watch?v=gVajIFae8sQ&t=346s", "topic": "사모시장과 자산관리 부문의 2027년 아웃룩과 재편 가능성"}, {"timestamp": "08:39", "seconds": 519, "url": "https://www.youtube.com/watch?v=gVajIFae8sQ&t=519s", "topic": "연준 정책 변화에 따른 은행의 대출 수요, 예대마진 및 순이자이익 분석"}, {"timestamp": "17:16", "seconds": 1036, "url": "https://www.youtube.com/watch?v=gVajIFae8sQ&t=1036s", "topic": "사모펀드와 대체투자 매니저들의 펀드레이징 및 밸류에이션 리스크"}, {"timestamp": "19:12", "seconds": 1152, "url": "https://www.youtube.com/watch?v=gVajIFae8sQ&t=1152s", "topic": "AI 인프라 투자 붐과 자본 조달 환경이 금융·테크 생태계에 미치는 파급효과"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분", "AI·반도체"], "category": "거시경제·금융시장"}, {"video_id": "QTKICP-W9vs", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "AI and Quantum Raise the Cyber Stakes", "url": "https://www.youtube.com/watch?v=QTKICP-W9vs", "thumbnail": "https://i.ytimg.com/vi/QTKICP-W9vs/hqdefault.jpg", "published_iso": "2026-12-22T08:24:22+09:00", "published_date": "2026.12.22", "published_short": "12월 22일 (Tue)", "published_full": "2026년 12월 22일 08:24 KST", "headline": "AI와 양자 컴퓨팅, 가속화되는 사이버 보안 리스크", "subheadline": "모건스탠리는 인공지능과 양자 기술의 발전이 암호화폐와 금융 자산의 보안 위협을 고조시키고 있다고 경고했다.", "executive_summary": "미 국가안보국의 양자 보안 업그레이드 경고와 AI를 악용한 데이터 유출 사건 등 급변하는 사이버 위협 속에서 기업과 투자자들은 보안 체계 전면 개편의 기로에 섰다. 탈중앙화된 블록체인 구조와 디지털 자산 시장은 강화된 보안 표준 적용과 가속화된 투자라는 새로운 과제에 직면했다.", "key_topics": [{"timestamp": "00:23", "seconds": 23, "url": "https://www.youtube.com/watch?v=QTKICP-W9vs&t=23s", "topic": "국가안보국의 양자컴퓨팅 보안 업그레이드 경고와 AI 해킹 위협 대두"}, {"timestamp": "01:59", "seconds": 119, "url": "https://www.youtube.com/watch?v=QTKICP-W9vs&t=119s", "topic": "암호화폐의 '비대칭 키' 보안 취약성과 탈중앙화 거버넌스의 한계"}, {"timestamp": "05:24", "seconds": 324, "url": "https://www.youtube.com/watch?v=QTKICP-W9vs&t=324s", "topic": "기술 부채 해소, AI 보안, 양자 암호화 대응 등 세 가지 핵심 투자 영역"}, {"timestamp": "09:09", "seconds": 549, "url": "https://www.youtube.com/watch?v=QTKICP-W9vs&t=549s", "topic": "기업들의 사이버 보안 예산 집행 추세와 2027년까지의 구조적 변화"}], "keywords": ["AI·반도체", "주식·자산배분", "산업정책"], "category": "AI·테크·산업"}, {"video_id": "c5ORtx5PrEI", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Goldman Sachs", "original_title": "World Cup Star Sir Geoff Hurst and Grassroot Soccer's Rachel Riley MBE: The Power of Sport", "url": "https://www.youtube.com/watch?v=c5ORtx5PrEI", "thumbnail": "https://i.ytimg.com/vi/c5ORtx5PrEI/hqdefault.jpg", "published_iso": "2026-12-22T02:00:03+09:00", "published_date": "2026.12.22", "published_short": "12월 22일 (Tue)", "published_full": "2026년 12월 22일 02:00 KST", "headline": "축구의 사회적 임팩트와 리더십의 본질", "subheadline": "월드컵 영웅 제프 허스트 경과 레이첼 라일리가 전하는 스포츠가 지닌 연대와 헌신의 힘", "executive_summary": "본 영상은 1966년 월드컵 결승전 해트트릭 주역인 제프 허스트 경과 그래스루트 사커(Grassroot Soccer) 글로벌 대사 레이첼 라일리가 참석한 골드만삭스 토크 행사입니다. 스포츠가 지역사회와 전 세계 청소년들의 삶에 미치는 지속적인 긍정적 영향력, 멘탈헬스 문제 해결 기여도, 그리고 진정한 리더십과 팀워크의 가치를 조명합니다.", "key_topics": [{"timestamp": "01:02", "seconds": 62, "url": "https://www.youtube.com/watch?v=c5ORtx5PrEI&t=62s", "topic": "1966년 월드컵 결승전 해트트릭의 기억과 역사적 의미 조명"}, {"timestamp": "04:30", "seconds": 270, "url": "https://www.youtube.com/watch?v=c5ORtx5PrEI&t=270s", "topic": "웨스트햄 유나이티드 시절과 바비 무어의 리더십 및 팀워크 회고"}, {"timestamp": "05:56", "seconds": 356, "url": "https://www.youtube.com/watch?v=c5ORtx5PrEI&t=356s", "topic": "그래스루트 사커 재단의 설립 배경과 HIV·에이즈 예방 교육 활동 소개"}, {"timestamp": "08:20", "seconds": 500, "url": "https://www.youtube.com/watch?v=c5ORtx5PrEI&t=500s", "topic": "선수에서 코치로의 전환 과정과 축구계 멘탈헬스 인식 변화 논의"}], "keywords": ["산업정책", "주식·자산배분"], "category": "AI·테크·산업"}, {"video_id": "3fh6FvIxpwg", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "Morgan Stanley", "original_title": "Invested at Work: Off the Cuff With Ana White", "url": "https://www.youtube.com/watch?v=3fh6FvIxpwg", "thumbnail": "https://i.ytimg.com/vi/3fh6FvIxpwg/hqdefault.jpg", "published_iso": "2026-12-21T23:00:38+09:00", "published_date": "2026.12.21", "published_short": "12월 21일 (Mon)", "published_full": "2026년 12월 21일 23:00 KST", "headline": "루멘 애나 화이트 최고인사책임자가 말하는 AI 시대의 리더십", "subheadline": "불확실성과 인공지능 전환의 시대에 조직을 이끄는 리더의 핵심 자질과 소통 전략을 조명한다.", "executive_summary": "루멘의 애나 화이트 최고인사책임자(CHRO)는 기업 변화 관리 과정에서 투명하고 신속한 소통이 불확실성을 줄이는 핵심이라고 강조합니다. 또한 AI 솔루션 도입 시 직원의 주체적 참여와 학습 적응력의 중요성을 역설하며, 위기 속에서 리더가 갖추어야 할 공감 능력과 인내심을 짚어봅니다.", "key_topics": [{"timestamp": "00:24", "seconds": 24, "url": "https://www.youtube.com/watch?v=3fh6FvIxpwg&t=24s", "topic": "조직 변화 관리와 불확실성 속 투명한 소통의 중요성"}, {"timestamp": "00:56", "seconds": 56, "url": "https://www.youtube.com/watch?v=3fh6FvIxpwg&t=56s", "topic": "AI 도입의 미신과 직원의 주체적 결과물 소유권"}, {"timestamp": "01:38", "seconds": 98, "url": "https://www.youtube.com/watch?v=3fh6FvIxpwg&t=98s", "topic": "압박 속에서 리더가 보여야 할 인내심과 직원 복지"}, {"timestamp": "02:46", "seconds": 166, "url": "https://www.youtube.com/watch?v=3fh6FvIxpwg&t=166s", "topic": "향후 5년간 조직원에게 요구되는 학습 적응력과 미래 역량"}], "keywords": ["AI·반도체", "산업정책"], "category": "AI·테크·산업"}, {"video_id": "xALpl8ryZ6E", "agent_id": "economy", "agent_name": "경제 유튜브 요약 에이전트", "institution": "DoubleLine Capital", "original_title": "Santa Claus Rally Sneaks In Before Year-End", "url": "https://www.youtube.com/watch?v=xALpl8ryZ6E", "thumbnail": "https://i.ytimg.com/vi/xALpl8ryZ6E/hqdefault.jpg", "published_iso": "2026-12-19T11:06:10+09:00", "published_date": "2026.12.19", "published_short": "12월 19일 (Sat)", "published_full": "2026년 12월 19일 11:06 KST", "headline": "연말 앞서 찾아온 산타랠리… 증시·채권·상품시장 동향", "subheadline": "기술주 주도 브로드베이스 랠리 전개 속 미 연준 금리 경로와 주요 경제지표 평가", "executive_summary": "12월 중순 S&P 500이 기술주 강세에 힘입어 산타랠리를 보이며 상승세를 기록했습니다. 연준의 긴축 기조 지속과 지정학적 리스크 속에서도 채권, 원자재, 환율 등 주요 자산군의 한 주간 흐름과 향후 시사점을 점검합니다.", "key_topics": [{"timestamp": "00:37", "seconds": 37, "url": "https://www.youtube.com/watch?v=xALpl8ryZ6E&t=37s", "topic": "S&P 500 주간 3% 상승 및 기술주 중심의 브로드베이스 랠리"}, {"timestamp": "03:10", "seconds": 190, "url": "https://www.youtube.com/watch?v=xALpl8ryZ6E&t=190s", "topic": "미국 국채 금리 밴드 등락과 고수익 회사채 강세 및 모기지 채권 약세"}, {"timestamp": "06:34", "seconds": 394, "url": "https://www.youtube.com/watch?v=xALpl8ryZ6E&t=394s", "topic": "에너지 반등과 지정학적 리스크 속 원자재 및 금 시장 동향"}, {"timestamp": "12:03", "seconds": 723, "url": "https://www.youtube.com/watch?v=xALpl8ryZ6E&t=723s", "topic": "11월 생산자·소비자 물가 및 소매판매 등 주요 경제 지표 리뷰"}], "keywords": ["금리·채권", "미국경제", "주식·자산배분"], "category": "거시경제·금융시장"}];
+    const META = {"total_articles": 32, "total_institutions": 8, "total_keywords": 11, "top_keywords": ["주식·자산배분", "미국경제", "AI·반도체", "산업정책", "금리·채권", "공급망"], "date_range": "2026년 12월 19일 — 2026년 12월 26일", "generated_at": "2026.12.26 11:08 KST", "days": 7};
+
+    const state = {
+      view: 'grid',         // 'grid' | 'institution' | 'keyword'
+      agent: 'all',         // 'all' | 'economy' | 'geopolitics_trade'
+      institution: null,    // string | null
+      keyword: null,        // string | null
+      query: '',
+      showThumbs: false
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFilteredArticles() {
+      const q = state.query.trim().toLowerCase();
+      return ARTICLES.filter(art => {
+        if (state.agent !== 'all' && art.agent_id !== state.agent) return false;
+        if (state.institution && art.institution !== state.institution) return false;
+        if (state.keyword && !art.keywords.includes(state.keyword)) return false;
+        if (q) {
+          const haystack = [
+            art.headline,
+            art.subheadline,
+            art.executive_summary,
+            art.institution,
+            art.original_title,
+            art.category,
+            ...art.keywords,
+            ...art.key_topics.map(t => t.topic)
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function buildFilterChips() {
+      const econPool = ARTICLES.filter(a => a.agent_id === 'economy');
+      const geoPool = ARTICLES.filter(a => a.agent_id !== 'economy');
+      const basePool = state.agent === 'all'
+        ? ARTICLES
+        : (state.agent === 'economy' ? econPool : geoPool);
+
+      const countInst = list => {
+        const m = new Map();
+        list.forEach(a => m.set(a.institution, (m.get(a.institution) || 0) + 1));
+        return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      };
+
+      const countKw = list => {
+        const m = new Map();
+        list.forEach(a => a.keywords.forEach(k => m.set(k, (m.get(k) || 0) + 1)));
+        return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      };
+
+      const renderInstBtns = entries => entries.map(([inst, count]) => {
+        const activeClass = state.institution === inst ? 'active-inst' : '';
+        return `<button type="button" class="chip ${activeClass}" data-inst="${escapeHtml(inst)}">${escapeHtml(inst)} <span class="chip-count">${count}</span></button>`;
+      }).join('');
+
+      const renderKwBtns = entries => entries.map(([kw, count]) => {
+        const activeClass = state.keyword === kw ? 'active-kw' : '';
+        return `<button type="button" class="chip ${activeClass}" data-kw="${escapeHtml(kw)}">#${escapeHtml(kw)} <span class="chip-count">${count}</span></button>`;
+      }).join('');
+
+      const instContainer = document.getElementById('institutionChips');
+      const allInstActive = state.institution === null ? 'active-inst' : '';
+      const allInstChip = `<button type="button" class="chip ${allInstActive}" data-inst="">전체보기 <span class="chip-count">${basePool.length}</span></button>`;
+
+      if (state.agent === 'all') {
+        instContainer.innerHTML =
+          `<div class="chip-subrow">${allInstChip}<span class="chip-domain-badge econ">금융</span>${renderInstBtns(countInst(econPool))}</div>` +
+          `<div class="chip-subrow"><span class="chip-domain-badge geo">국제통상/지정학</span>${renderInstBtns(countInst(geoPool))}</div>`;
+      } else {
+        const badge = state.agent === 'economy'
+          ? '<span class="chip-domain-badge econ">금융</span>'
+          : '<span class="chip-domain-badge geo">국제통상/지정학</span>';
+        instContainer.innerHTML = `<div class="chip-subrow">${allInstChip}${badge}${renderInstBtns(countInst(basePool))}</div>`;
+      }
+
+      const kwContainer = document.getElementById('keywordChips');
+      const allKwActive = state.keyword === null ? 'active-kw' : '';
+      const allKwChip = `<button type="button" class="chip ${allKwActive}" data-kw="">전체보기 <span class="chip-count">${basePool.length}</span></button>`;
+
+      if (state.agent === 'all') {
+        kwContainer.innerHTML =
+          `<div class="chip-subrow">${allKwChip}<span class="chip-domain-badge econ">금융</span>${renderKwBtns(countKw(econPool))}</div>` +
+          `<div class="chip-subrow"><span class="chip-domain-badge geo">국제통상/지정학</span>${renderKwBtns(countKw(geoPool))}</div>`;
+      } else {
+        const badge = state.agent === 'economy'
+          ? '<span class="chip-domain-badge econ">금융</span>'
+          : '<span class="chip-domain-badge geo">국제통상/지정학</span>';
+        kwContainer.innerHTML = `<div class="chip-subrow">${allKwChip}${badge}${renderKwBtns(countKw(basePool))}</div>`;
+      }
+    }
+
+    function renderTile(art, isLead = false) {
+      const agentClass = art.agent_id === 'economy' ? 'agent-economy' : 'agent-geopolitics';
+      const leadClass = isLead ? 'is-lead' : '';
+
+      const topicsHtml = art.key_topics.map(t => `
+        <li class="topic-item">
+          <a class="ts-link" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" title="유튜브 ${escapeHtml(t.timestamp)} 구간으로 이동">▶ ${escapeHtml(t.timestamp)}</a>
+          <span class="topic-text">${escapeHtml(t.topic)}</span>
+        </li>
+      `).join('');
+
+      const kwHtml = art.keywords.map(k => `
+        <button type="button" class="kw-tag" data-kw-tag="${escapeHtml(k)}">#${escapeHtml(k)}</button>
+      `).join('');
+
+      return `
+        <article class="news-tile ${agentClass} ${leadClass}">
+          <div class="tile-meta">
+            <div class="tile-kicker-wrap">
+              <span class="tile-institution" data-inst-click="${escapeHtml(art.institution)}" title="이 기관 기사만 보기">${escapeHtml(art.institution)}</span>
+              <span class="tile-category">${escapeHtml(art.category)}</span>
+            </div>
+            <time class="tile-date" datetime="${escapeHtml(art.published_iso)}" title="${escapeHtml(art.published_full)}">${escapeHtml(art.published_date)}</time>
+          </div>
+
+          <div class="tile-thumb-wrap">
+            <a href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer">
+              <img src="${escapeHtml(art.thumbnail)}" alt="${escapeHtml(art.original_title)}" loading="lazy" />
+            </a>
+          </div>
+
+          <h3 class="tile-headline">
+            <a href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(art.headline)}</a>
+          </h3>
+
+          <p class="tile-subheadline">${escapeHtml(art.subheadline)}</p>
+          <p class="tile-summary">${escapeHtml(art.executive_summary)}</p>
+
+          <div class="topics-box">
+            <div class="topics-heading">
+              <span>주요 내용 · 타임스탬프 바로가기</span>
+              <span>${art.key_topics.length}개 구간</span>
+            </div>
+            <ul class="topic-list">
+              ${topicsHtml}
+            </ul>
+          </div>
+
+          <div class="tile-footer">
+            <div class="tile-keywords">${kwHtml}</div>
+            <div class="tile-source-row">
+              <span class="original-title" title="${escapeHtml(art.original_title)}">원제: ${escapeHtml(art.original_title)}</span>
+              <a class="watch-link" href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer">영상 보기 ↗</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      buildFilterChips();
+      const filtered = getFilteredArticles();
+      const container = document.getElementById('newspaperContent');
+      const statusEl = document.getElementById('statusSummary');
+
+      // Status text
+      const filtersDesc = [];
+      if (state.agent === 'economy') filtersDesc.push('거시경제·금융시장');
+      if (state.agent === 'geopolitics_trade') filtersDesc.push('국제통상·지정학');
+      if (state.institution) filtersDesc.push(`기관: ${state.institution}`);
+      if (state.keyword) filtersDesc.push(`키워드: #${state.keyword}`);
+      if (state.query.trim()) filtersDesc.push(`검색: "${state.query.trim()}"`);
+
+      const filterText = filtersDesc.length ? ` (${filtersDesc.join(' · ')})` : '';
+      statusEl.innerHTML = `총 <strong>${filtered.length}편</strong>의 기사 표시 중${escapeHtml(filterText)}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>조건에 일치하는 기사가 없습니다</h3>
+            <p>선택한 기관·키워드 필터나 검색어를 초기화해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === 'grid') {
+        const useLead = filtered.length >= 3 && !state.institution && !state.keyword && !state.query.trim();
+        const tilesHtml = filtered.map((art, idx) => renderTile(art, useLead && idx === 0)).join('');
+        container.innerHTML = `<div class="news-grid">${tilesHtml}</div>`;
+      } else if (state.view === 'institution') {
+        const groups = new Map();
+        filtered.forEach(art => {
+          if (!groups.has(art.institution)) groups.set(art.institution, []);
+          groups.get(art.institution).push(art);
+        });
+        const sortedGroups = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+        container.innerHTML = sortedGroups.map(([inst, list]) => `
+          <section class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">
+                <span class="group-kicker">INSTITUTION</span>
+                ${escapeHtml(inst)}
+              </h2>
+              <span class="group-count">${list.length}편의 브리핑</span>
+            </div>
+            <div class="news-grid">
+              ${list.map(art => renderTile(art, false)).join('')}
+            </div>
+          </section>
+        `).join('');
+      } else if (state.view === 'keyword') {
+        const groups = new Map();
+        filtered.forEach(art => {
+          const kws = art.keywords.length ? art.keywords : ['기타'];
+          kws.forEach(k => {
+            if (state.keyword && k !== state.keyword) return;
+            if (!groups.has(k)) groups.set(k, []);
+            groups.get(k).push(art);
+          });
+        });
+        const sortedGroups = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+        container.innerHTML = sortedGroups.map(([kw, list]) => `
+          <section class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">
+                <span class="group-kicker">KEYWORD</span>
+                #${escapeHtml(kw)}
+              </h2>
+              <span class="group-count">${list.length}편의 관련 기사</span>
+            </div>
+            <div class="news-grid">
+              ${list.map(art => renderTile(art, false)).join('')}
+            </div>
+          </section>
+        `).join('');
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.view = btn.dataset.view;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.section-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.agent = tab.dataset.agent;
+        state.institution = null;
+        render();
+      });
+    });
+
+    document.getElementById('institutionChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-inst]');
+      if (!btn) return;
+      const val = btn.dataset.inst;
+      state.institution = !val || state.institution === val ? null : val;
+      render();
+    });
+
+    document.getElementById('keywordChips').addEventListener('click', e => {
+      const btn = e.target.closest('[data-kw]');
+      if (!btn) return;
+      const val = btn.dataset.kw;
+      state.keyword = !val || state.keyword === val ? null : val;
+      render();
+    });
+
+    document.getElementById('newspaperContent').addEventListener('click', e => {
+      const kwBtn = e.target.closest('[data-kw-tag]');
+      if (kwBtn) {
+        const val = kwBtn.dataset.kwTag;
+        state.keyword = state.keyword === val ? null : val;
+        render();
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+        return;
+      }
+      const instEl = e.target.closest('[data-inst-click]');
+      if (instEl) {
+        const val = instEl.dataset.instClick;
+        state.institution = state.institution === val ? null : val;
+        render();
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.query = e.target.value;
+      render();
+    });
+
+    document.getElementById('toggleThumbBtn').addEventListener('click', e => {
+      state.showThumbs = !state.showThumbs;
+      document.body.classList.toggle('show-thumbs', state.showThumbs);
+      e.currentTarget.classList.toggle('active', state.showThumbs);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state.agent = 'all';
+      state.institution = null;
+      state.keyword = null;
+      state.query = '';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.section-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.agent === 'all');
+      });
+      render();
+    });
+
+    // Initial render
+    render();
+  </script>
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      var labelFt = document.getElementById('label-ft');
+      var labelWsj = document.getElementById('label-wsj');
+      function syncLinks(mode) {
+        document.querySelectorAll('.edition-switcher-link').forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?theme=' + mode);
+        });
+      }
+      function applyTheme(t) {
+        var mode = t === 'wsj' ? 'wsj' : 'ft';
+        htmlEl.setAttribute('data-theme', mode);
+        if (toggle) toggle.checked = (mode === 'wsj');
+        if (labelFt) labelFt.classList.toggle('active', mode === 'ft');
+        if (labelWsj) labelWsj.classList.toggle('active', mode === 'wsj');
+        syncLinks(mode);
+        try { localStorage.setItem('yc_theme', mode); } catch (e) {}
+      }
+      var urlTheme = new URLSearchParams(window.location.search).get('theme');
+      applyTheme(urlTheme || htmlEl.getAttribute('data-theme') || 'ft');
+      if (toggle) toggle.addEventListener('change', function () { applyTheme(toggle.checked ? 'wsj' : 'ft'); });
+      if (labelFt) labelFt.addEventListener('click', function () { applyTheme('ft'); });
+      if (labelWsj) labelWsj.addEventListener('click', function () { applyTheme('wsj'); });
+
+      var fsDec = document.getElementById('fs-dec');
+      var fsInc = document.getElementById('fs-inc');
+      var fsVal = document.getElementById('fs-val');
+      var fsTarget = document.querySelector('.paper-shell');
+      var FS_MIN = 80, FS_MAX = 150, FS_STEP = 10, currentFs = 100;
+      try {
+        var savedFs = parseInt(localStorage.getItem('yc_font_scale') || '100', 10);
+        if (!isNaN(savedFs) && savedFs >= FS_MIN && savedFs <= FS_MAX) currentFs = savedFs;
+      } catch (e) {}
+      function applyFontScale(pct) {
+        currentFs = Math.max(FS_MIN, Math.min(FS_MAX, Math.round(pct / FS_STEP) * FS_STEP));
+        if (fsTarget) fsTarget.style.zoom = (currentFs === 100) ? '' : (currentFs / 100).toFixed(2);
+        if (fsVal) fsVal.textContent = currentFs + '%';
+        if (fsDec) fsDec.disabled = (currentFs <= FS_MIN);
+        if (fsInc) fsInc.disabled = (currentFs >= FS_MAX);
+        try { localStorage.setItem('yc_font_scale', String(currentFs)); } catch (e) {}
+      }
+      applyFontScale(currentFs);
+      if (fsDec) fsDec.addEventListener('click', function () { applyFontScale(currentFs - FS_STEP); });
+      if (fsInc) fsInc.addEventListener('click', function () { applyFontScale(currentFs + FS_STEP); });
+      if (fsVal) fsVal.addEventListener('click', function () { applyFontScale(100); });
+    })();
+  </script>
+</body>
+</html>
