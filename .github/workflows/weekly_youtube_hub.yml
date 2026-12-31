@@ -68,14 +68,26 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Restore weekly newspaper cache
+        uses: actions/cache@v4
+        with:
+          path: data/weekly_newspaper_cache.json
+          key: yt-cache-channels-${{ github.run_id }}
+          restore-keys: |
+            yt-cache-channels-
+
       - name: Generate Weekly YouTube Curation HTML
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          YOUTUBE_VIDEO_FPS: "0.1"
+          YOUTUBE_MAX_VIDEO_SECONDS: "1800"
+          VIDEO_MEDIA_RESOLUTION: "LOW"
+          ROUTINE_THINKING_BUDGET: "0"
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
-          ARGS="--days $DAYS --output output/weekly-youtube-curation.html"
+          ARGS="--days $DAYS --workers 2 --output output/weekly-youtube-curation.html"
           if [ "${{ github.event.inputs.since_last_saturday || 'true' }}" = "true" ]; then
             ARGS="$ARGS --since-last-saturday"
           fi
@@ -93,9 +105,10 @@ jobs:
             output/weekly-youtube-curation_*.html
           if-no-files-found: error
 
-  # Stage 1B: Multi-Agent Editorial Weekly Curation (runs in parallel with 1A)
+  # Stage 1B: Multi-Agent Editorial Weekly Curation (runs sequentially after 1A to avoid 429)
   curation-agent:
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'agent_only' }}
+    needs: [curation-channels]
+    if: ${{ always() && (github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'agent_only') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -112,14 +125,27 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Restore editorial draft cache
+        uses: actions/cache@v4
+        with:
+          path: data/editorial_draft_cache.json
+          key: yt-cache-agent-${{ github.run_id }}
+          restore-keys: |
+            yt-cache-agent-
+
       - name: Run Multi-Agent Editorial Weekly Curation
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_EDITOR_MODEL: ${{ secrets.GEMINI_EDITOR_MODEL || secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          YOUTUBE_VIDEO_FPS: "0.1"
+          YOUTUBE_MAX_VIDEO_SECONDS: "1800"
+          VIDEO_MEDIA_RESOLUTION: "LOW"
+          ROUTINE_THINKING_BUDGET: "0"
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
-          ARGS="--days $DAYS --output output/weekly_youtube_curation_agent.html"
+          ARGS="--days $DAYS --workers 2 --output output/weekly_youtube_curation_agent.html"
           if [ "${{ github.event.inputs.since_last_saturday || 'true' }}" = "true" ]; then
             ARGS="$ARGS --since-last-saturday"
           fi
@@ -138,9 +164,10 @@ jobs:
             output/weekly_youtube_curation_agent_*.eml
           if-no-files-found: error
 
-  # Stage 1C: Standalone Weekly AI Technology Brief (Videos + Papers, runs in parallel)
+  # Stage 1C: Standalone Weekly AI Technology Brief (runs sequentially after 1B to avoid 429)
   curation-ai-tech:
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'ai_tech_only' }}
+    needs: [curation-agent]
+    if: ${{ always() && (github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'ai_tech_only') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -157,15 +184,30 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Restore AI tech brief caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/ai_tech_video_cache.json
+            data/ai_tech_paper_cache.json
+          key: yt-cache-aitech-${{ github.run_id }}
+          restore-keys: |
+            yt-cache-aitech-
+
       - name: Run Weekly AI Technology Brief (Videos + Papers)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_EDITOR_MODEL: ${{ secrets.GEMINI_EDITOR_MODEL || secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          YOUTUBE_VIDEO_FPS: "0.1"
+          YOUTUBE_MAX_VIDEO_SECONDS: "1800"
+          VIDEO_MEDIA_RESOLUTION: "LOW"
+          ROUTINE_THINKING_BUDGET: "0"
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
-          ARGS="--days $DAYS --output output/weekly_ai_tech_brief.html"
+          ARGS="--days $DAYS --workers 2 --output output/weekly_ai_tech_brief.html"
           if [ "${{ github.event.inputs.since_last_saturday || 'true' }}" = "true" ]; then
             ARGS="$ARGS --since-last-saturday"
           fi

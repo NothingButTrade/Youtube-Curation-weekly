@@ -14,7 +14,9 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
 
+from core.gemini_cost_config import build_youtube_video_part, routine_generate_config
 from core.gemini_summarizer import _fetch_transcript_text
+from core.token_tracker import record_token_usage
 from core.models import AgentConfig, KeyTopic, VideoItem
 
 logger = logging.getLogger(__name__)
@@ -198,11 +200,18 @@ class NewspaperSummarizer:
         response = self.client.models.generate_content(
             model=self.model,
             contents=prompt,
-            config=types.GenerateContentConfig(
+            config=routine_generate_config(
                 response_mime_type="application/json",
                 response_schema=NewspaperArticleLLM,
                 temperature=0.25,
             ),
+        )
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage="weekly_newspaper_transcript",
+            model=self.model,
+            response=response,
+            input_mode="transcript",
         )
         if response.parsed is None:
             raise ValueError("Empty structured response from Gemini (transcript).")
@@ -215,14 +224,22 @@ class NewspaperSummarizer:
         response = self.client.models.generate_content(
             model=self.model,
             contents=[
-                types.Part.from_uri(file_uri=video.url, mime_type="video/*"),
+                build_youtube_video_part(video.url),
                 prompt,
             ],
-            config=types.GenerateContentConfig(
+            config=routine_generate_config(
                 response_mime_type="application/json",
                 response_schema=NewspaperArticleLLM,
                 temperature=0.25,
+                low_media_resolution=True,
             ),
+        )
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage="weekly_newspaper_video_url",
+            model=self.model,
+            response=response,
+            input_mode="video_url",
         )
         if response.parsed is None:
             raise ValueError("Empty structured response from Gemini (video URL).")

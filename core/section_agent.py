@@ -19,10 +19,12 @@ from core.editorial_models import (
     SectionArticleDraft,
     SectionDeskReport,
 )
+from core.gemini_cost_config import build_youtube_video_part, routine_generate_config
 from core.gemini_summarizer import _fetch_transcript_text
 from core.models import KeyTopic
 from core.newspaper_summarizer import normalize_timestamp
 from core.youtube_discovery import YouTubeDiscoveryEngine
+from core.token_tracker import record_token_usage
 
 logger = logging.getLogger(__name__)
 KST = timezone(timedelta(hours=9))
@@ -198,7 +200,7 @@ class SectionReporterAgent:
         response = self.client.models.generate_content(
             model=self.model,
             contents=prompt,
-            config=types.GenerateContentConfig(
+            config=routine_generate_config(
                 response_mime_type="application/json",
                 response_schema=SectionSelectionLLM,
                 temperature=0.2,
@@ -206,6 +208,13 @@ class SectionReporterAgent:
         )
         if response.parsed is None:
             raise ValueError(f"[{self.config.id}] Empty selection response from Gemini.")
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage=f"section_select_{self.config.id}",
+            model=self.model,
+            response=response,
+            input_mode="text",
+        )
         return response.parsed
 
     def _build_article_prompt(self, video: DiscoveredVideo) -> str:
@@ -252,11 +261,18 @@ class SectionReporterAgent:
                 resp = self.client.models.generate_content(
                     model=self.model,
                     contents=prompt,
-                    config=types.GenerateContentConfig(
+                    config=routine_generate_config(
                         response_mime_type="application/json",
                         response_schema=SectionArticleLLM,
                         temperature=0.25,
                     ),
+                )
+                record_token_usage(
+                    project="Youtube-Curation-weekly",
+                    stage=f"section_draft_{self.config.id}",
+                    model=self.model,
+                    response=resp,
+                    input_mode="transcript",
                 )
                 article = resp.parsed
             except Exception as exc:
@@ -278,14 +294,22 @@ class SectionReporterAgent:
                 resp = self.client.models.generate_content(
                     model=self.model,
                     contents=[
-                        types.Part.from_uri(file_uri=video.url, mime_type="video/*"),
+                        build_youtube_video_part(video.url),
                         self._build_article_prompt(video),
                     ],
-                    config=types.GenerateContentConfig(
+                    config=routine_generate_config(
                         response_mime_type="application/json",
                         response_schema=SectionArticleLLM,
                         temperature=0.25,
+                        low_media_resolution=True,
                     ),
+                )
+                record_token_usage(
+                    project="Youtube-Curation-weekly",
+                    stage=f"section_draft_{self.config.id}",
+                    model=self.model,
+                    response=resp,
+                    input_mode="video_url",
                 )
                 article = resp.parsed
             except Exception as exc:
@@ -303,11 +327,18 @@ class SectionReporterAgent:
                 resp = self.client.models.generate_content(
                     model=self.model,
                     contents=fallback_prompt,
-                    config=types.GenerateContentConfig(
+                    config=routine_generate_config(
                         response_mime_type="application/json",
                         response_schema=SectionArticleLLM,
                         temperature=0.25,
                     ),
+                )
+                record_token_usage(
+                    project="Youtube-Curation-weekly",
+                    stage=f"section_draft_fallback_{self.config.id}",
+                    model=self.model,
+                    response=resp,
+                    input_mode="text",
                 )
                 article = resp.parsed
 

@@ -21,6 +21,7 @@ import yaml
 from dotenv import load_dotenv
 
 from core.editor_agent import EditorInChiefAgent
+from core.gemini_cost_config import get_editor_model
 from core.editorial_models import (
     EditorAgentConfig,
     EditorialEdition,
@@ -216,12 +217,13 @@ def main() -> int:
             )
             section_reports.append(report)
 
-        # Phase 2: Convene Editor-in-Chief Agent for cross-section coordination & curation
+        # Phase 2: Convene Editor-in-Chief Agent on higher-tier model (full reasoning preserved)
+        editor_model = get_editor_model(fallback=gemini_model)
         editor = EditorInChiefAgent(
             config=editor_config,
             section_configs=section_configs,
             gemini_api_key=gemini_api_key,
-            model=gemini_model,
+            model=editor_model,
         )
         edition = editor.curate_edition(reports=section_reports, days=args.days)
 

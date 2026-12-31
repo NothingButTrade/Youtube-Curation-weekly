@@ -8,7 +8,9 @@ from typing import Optional
 from google import genai
 from google.genai import types
 
+from core.gemini_cost_config import build_youtube_video_part, routine_generate_config
 from core.models import SummaryConfig, VideoItem, VideoSummary
+from core.token_tracker import record_token_usage
 
 logger = logging.getLogger(__name__)
 
@@ -94,14 +96,22 @@ class GeminiSummarizer:
         response = self.client.models.generate_content(
             model=self.model,
             contents=[
-                types.Part.from_uri(file_uri=video.url, mime_type="video/*"),
+                build_youtube_video_part(video.url),
                 prompt,
             ],
-            config=types.GenerateContentConfig(
+            config=routine_generate_config(
                 response_mime_type="application/json",
                 response_schema=VideoSummary,
                 temperature=0.2,
+                low_media_resolution=True,
             ),
+        )
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage="gemini_summarizer_video_url",
+            model=self.model,
+            response=response,
+            input_mode="video_url",
         )
         if response.parsed is None:
             raise ValueError("Gemini returned empty structured response for video URL.")
@@ -120,11 +130,18 @@ class GeminiSummarizer:
         response = self.client.models.generate_content(
             model=self.model,
             contents=prompt,
-            config=types.GenerateContentConfig(
+            config=routine_generate_config(
                 response_mime_type="application/json",
                 response_schema=VideoSummary,
                 temperature=0.2,
             ),
+        )
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage="gemini_summarizer_transcript",
+            model=self.model,
+            response=response,
+            input_mode="transcript",
         )
         if response.parsed is None:
             raise ValueError("Gemini returned empty structured response for transcript.")
@@ -143,7 +160,14 @@ class GeminiSummarizer:
         response = self.client.models.generate_content(
             model=self.model,
             contents=prompt,
-            config=types.GenerateContentConfig(temperature=0.1),
+            config=routine_generate_config(temperature=0.1),
+        )
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage="gemini_summarizer_compress",
+            model=self.model,
+            response=response,
+            input_mode="text",
         )
         compressed = (response.text or "").strip()
         return compressed if compressed else body

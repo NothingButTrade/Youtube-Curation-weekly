@@ -30,10 +30,16 @@ from core.ai_tech_models import (
     DroppedTechItem,
 )
 from core.editorial_models import DiscoveredVideo, SectionAgentConfig
+from core.gemini_cost_config import (
+    build_youtube_video_part,
+    get_editor_model,
+    routine_generate_config,
+)
 from core.gemini_summarizer import _fetch_transcript_text
 from core.models import KeyTopic
 from core.newspaper_summarizer import normalize_timestamp
 from core.youtube_discovery import YouTubeDiscoveryEngine
+from core.token_tracker import record_token_usage
 
 logger = logging.getLogger(__name__)
 KST = timezone(timedelta(hours=9))
@@ -379,6 +385,13 @@ class XVideoDiscoveryEngine:
                     temperature=0.1,
                 ),
             )
+            record_token_usage(
+                project="Youtube-Curation-weekly",
+                stage="ai_tech_x_search_grounding",
+                model=self.model,
+                response=search_resp,
+                input_mode="grounding",
+            )
             grounded_text = (search_resp.text or "").strip()
             if not X_STATUS_URL_RE.search(grounded_text):
                 return []
@@ -393,10 +406,17 @@ class XVideoDiscoveryEngine:
             ext_resp = self.client.models.generate_content(
                 model=self.model,
                 contents=extract_prompt,
-                config=types.GenerateContentConfig(
+                config=routine_generate_config(
                     response_mime_type="application/json",
                     temperature=0.0,
                 ),
+            )
+            record_token_usage(
+                project="Youtube-Curation-weekly",
+                stage="ai_tech_x_extract",
+                model=self.model,
+                response=ext_resp,
+                input_mode="text",
             )
             raw_json = (ext_resp.text or "").strip()
             items = json.loads(raw_json)
@@ -678,6 +698,7 @@ class AITechBriefAgent:
         self.config = config
         self.client = genai.Client(api_key=clean_gemini)
         self.model = gemini_model
+        self.editor_model = get_editor_model(fallback=gemini_model)
         self.yt_discovery = YouTubeDiscoveryEngine(youtube_api_key=youtube_api_key)
         self.x_discovery = XVideoDiscoveryEngine(
             gemini_client=self.client,
@@ -742,11 +763,18 @@ class AITechBriefAgent:
         resp = self.client.models.generate_content(
             model=self.model,
             contents=prompt,
-            config=types.GenerateContentConfig(
+            config=routine_generate_config(
                 response_mime_type="application/json",
                 response_schema=VideoSelectionLLM,
                 temperature=0.2,
             ),
+        )
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage="ai_tech_video_select",
+            model=self.model,
+            response=resp,
+            input_mode="text",
         )
         if resp.parsed is None:
             raise ValueError("Empty video selection response from Gemini.")
@@ -783,11 +811,18 @@ class AITechBriefAgent:
                     resp = self.client.models.generate_content(
                         model=self.model,
                         contents=f"{self._build_video_prompt(video)}\n--- 영상 자막 (타임스탬프 포함) ---\n{transcript}",
-                        config=types.GenerateContentConfig(
+                        config=routine_generate_config(
                             response_mime_type="application/json",
                             response_schema=VideoArticleDraftLLM,
                             temperature=0.25,
                         ),
+                    )
+                    record_token_usage(
+                        project="Youtube-Curation-weekly",
+                        stage="ai_tech_video_draft",
+                        model=self.model,
+                        response=resp,
+                        input_mode="transcript",
                     )
                     article = resp.parsed
                 except Exception as exc:
@@ -798,14 +833,22 @@ class AITechBriefAgent:
                     resp = self.client.models.generate_content(
                         model=self.model,
                         contents=[
-                            types.Part.from_uri(file_uri=video.url, mime_type="video/*"),
+                            build_youtube_video_part(video.url),
                             self._build_video_prompt(video),
                         ],
-                        config=types.GenerateContentConfig(
+                        config=routine_generate_config(
                             response_mime_type="application/json",
                             response_schema=VideoArticleDraftLLM,
                             temperature=0.25,
+                            low_media_resolution=True,
                         ),
+                    )
+                    record_token_usage(
+                        project="Youtube-Curation-weekly",
+                        stage="ai_tech_video_draft",
+                        model=self.model,
+                        response=resp,
+                        input_mode="video_url",
                     )
                     article = resp.parsed
                 except Exception as exc:
@@ -820,11 +863,18 @@ class AITechBriefAgent:
             resp = self.client.models.generate_content(
                 model=self.model,
                 contents=fallback_prompt,
-                config=types.GenerateContentConfig(
+                config=routine_generate_config(
                     response_mime_type="application/json",
                     response_schema=VideoArticleDraftLLM,
                     temperature=0.25,
                 ),
+            )
+            record_token_usage(
+                project="Youtube-Curation-weekly",
+                stage="ai_tech_video_draft_fallback",
+                model=self.model,
+                response=resp,
+                input_mode="text",
             )
             article = resp.parsed
 
@@ -897,11 +947,18 @@ class AITechBriefAgent:
         resp = self.client.models.generate_content(
             model=self.model,
             contents=prompt,
-            config=types.GenerateContentConfig(
+            config=routine_generate_config(
                 response_mime_type="application/json",
                 response_schema=PaperSelectionLLM,
                 temperature=0.2,
             ),
+        )
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage="ai_tech_paper_select",
+            model=self.model,
+            response=resp,
+            input_mode="text",
         )
         if resp.parsed is None:
             raise ValueError("Empty paper selection response from Gemini.")
@@ -926,11 +983,18 @@ class AITechBriefAgent:
         resp = self.client.models.generate_content(
             model=self.model,
             contents=prompt,
-            config=types.GenerateContentConfig(
+            config=routine_generate_config(
                 response_mime_type="application/json",
                 response_schema=PaperSummaryLLM,
                 temperature=0.2,
             ),
+        )
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage="ai_tech_paper_summary",
+            model=self.model,
+            response=resp,
+            input_mode="text",
         )
         parsed: Optional[PaperSummaryLLM] = resp.parsed
         if parsed is None:
@@ -1000,14 +1064,22 @@ class AITechBriefAgent:
             + ("\n".join(p_lines) if p_lines else "(제출된 논문 없음)")
         )
 
+        # Editor-in-Chief stays on higher-tier editor_model with full thinking enabled
         resp = self.client.models.generate_content(
-            model=self.model,
+            model=self.editor_model,
             contents=prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
                 response_schema=AITechEditorReviewLLM,
                 temperature=0.2,
             ),
+        )
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage="ai_tech_editor_in_chief",
+            model=self.editor_model,
+            response=resp,
+            input_mode="text",
         )
         if resp.parsed is None:
             raise ValueError("Empty Editor-in-Chief review response from Gemini.")

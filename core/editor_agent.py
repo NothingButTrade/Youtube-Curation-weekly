@@ -19,6 +19,7 @@ from core.editorial_models import (
     SectionArticleDraft,
     SectionDeskReport,
 )
+from core.token_tracker import record_token_usage
 
 logger = logging.getLogger(__name__)
 
@@ -228,6 +229,13 @@ class EditorInChiefAgent:
                 response_schema=EditorialBoardDecisionLLM,
                 temperature=0.25,
             ),
+        )
+        record_token_usage(
+            project="Youtube-Curation-weekly",
+            stage="editorial_editor_in_chief",
+            model=self.model,
+            response=resp,
+            input_mode="text",
         )
         decision: EditorialBoardDecisionLLM | None = resp.parsed
         if decision is None:
