@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="ft">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE AI FRONTIER REVIEW — AI 기술 큐레이션 브리프</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yc_theme');
+        if (saved === 'wsj' || saved === 'ft') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5,700;0,5..1200,87.5,900&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    html[data-theme="ft"] {
+      --ft-paper: #FFF1E5;
+      --ft-paper-light: #FFF8F2;
+      --ft-wheat: #F2DFCE;
+      --ft-wheat-dark: #E6D0BC;
+      --ft-ink: #1A1816;
+      --ft-body: #33302E;
+      --ft-muted: #66605C;
+      --ft-rule: #CCC1B7;
+      --ft-rule-dark: #33302E;
+      --ft-claret: #990F3D;
+      --ft-claret-soft: #F7DFE6;
+      --ft-oxford: #0D7680;
+      --ft-oxford-soft: #DCEEEF;
+      --ft-slate: #262A33;
+      --ft-gold: #8A6518;
+      --font-display: 'Cormorant Garamond', 'Gowun Batang', Georgia, 'Times New Roman', serif;
+      --font-serif: Georgia, 'Gowun Batang', 'Times New Roman', serif;
+      --font-sans: 'DM Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[data-theme="wsj"] {
+      --ft-paper: #FFFFFF;
+      --ft-paper-light: #FFFFFF;
+      --ft-wheat: #F4F4F4;
+      --ft-wheat-dark: #E6E6E6;
+      --ft-ink: #111111;
+      --ft-body: #222222;
+      --ft-muted: #555555;
+      --ft-rule: #D6D6D6;
+      --ft-rule-dark: #111111;
+      --ft-claret: #C00000;
+      --ft-claret-soft: #F7EFEF;
+      --ft-oxford: #111111;
+      --ft-oxford-soft: #F4F4F4;
+      --ft-slate: #111111;
+      --ft-gold: #555555;
+      --font-display: 'Playfair', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Barlow Condensed', 'Gothic A1', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--ft-paper);
+      color: var(--ft-body);
+      font-family: var(--font-serif);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Shared Edition Switcher Bar */
+    .edition-switcher {
+      background-color: #1A1D24;
+      border-bottom: 1px solid #3A3F4B;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 0 20px;
+    }
+    .edition-switcher-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .edition-switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .edition-switcher-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .edition-switcher-brand {
+      color: #CCC1B7;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11px;
+      padding: 9px 0;
+    }
+    .edition-switcher-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .edition-switcher-link {
+      color: #D8CFC7;
+      text-decoration: none;
+      padding: 9px 14px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .edition-switcher-link:hover {
+      color: #FFF1E5;
+      background-color: rgba(255, 241, 229, 0.08);
+    }
+    .edition-switcher-link.active {
+      color: #FFF1E5;
+      font-weight: 700;
+      border-bottom-color: var(--ft-claret);
+      background-color: rgba(153, 15, 61, 0.22);
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      background: var(--ft-slate);
+      color: #F2DFCE;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 8px 20px;
+      border-bottom: 2px solid var(--ft-oxford);
+    }
+    .top-bar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pipeline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 241, 229, 0.12);
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+    .pipeline-pill strong { color: #FFF8F2; }
+
+    /* Masthead */
+    .masthead {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 26px 20px 18px;
+      text-align: center;
+      border-bottom: 4px double var(--ft-rule-dark);
+    }
+    .masthead-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ft-oxford);
+      margin-bottom: 6px;
+    }
+    .masthead-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.2vw, 52px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--ft-ink);
+      line-height: 1.1;
+    }
+    .masthead-sub {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ft-muted);
+      margin-top: 8px;
+    }
+    .edition-banner {
+      margin-top: 14px;
+      padding: 12px 18px;
+      background: var(--ft-wheat);
+      border-top: 1px solid var(--ft-rule-dark);
+      border-bottom: 1px solid var(--ft-rule-dark);
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 2.2vw, 25px);
+      font-weight: 900;
+      color: var(--ft-ink);
+    }
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+    }
+
+    /* Sticky Tab Navigation + Controls */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 241, 229, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--ft-rule);
+    }
+    .nav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-tab {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { border-color: var(--ft-ink); }
+    .nav-tab.active {
+      background: var(--ft-oxford);
+      color: #FFF8F2;
+      border-color: var(--ft-oxford);
+    }
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input, .sort-select {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 7px 11px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-ink);
+    }
+    .search-input { width: 250px; }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    /* Editor's Note */
+    .editorial-box {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-left: 5px solid var(--ft-oxford);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .editorial-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .editorial-label {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ft-oxford);
+    }
+    .editorial-text {
+      font-size: 15px;
+      color: var(--ft-ink);
+      line-height: 1.76;
+    }
+
+    /* Filter Bar (Platform, Category & Keyword Filter) */
+    .filter-panel {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-family: var(--font-sans);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ft-muted);
+      margin-right: 4px;
+      min-width: 78px;
+    }
+    .filter-pill {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper);
+      color: var(--ft-body);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .filter-pill:hover { border-color: var(--ft-ink); color: var(--ft-ink); }
+    .filter-pill.active {
+      background: var(--ft-claret);
+      border-color: var(--ft-claret);
+      color: #FFF8F2;
+    }
+    .filter-pill.cat-pill.active {
+      background: var(--ft-oxford);
+      border-color: var(--ft-oxford);
+      color: #FFF8F2;
+    }
+    .filter-count {
+      opacity: 0.78;
+      font-size: 11px;
+      margin-left: 3px;
+    }
+    .active-filter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--ft-oxford-soft);
+      border: 1px solid rgba(13, 118, 128, 0.3);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-ink);
+      margin-bottom: 18px;
+    }
+    .reset-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border: 1px solid var(--ft-ink);
+      background: transparent;
+      color: var(--ft-ink);
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: var(--ft-ink); color: #FFF8F2; }
+
+    /* Front Page Layout (Videos Tab) */
+    .front-page {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      padding-bottom: 28px;
+      margin-bottom: 30px;
+      border-bottom: 3px double var(--ft-rule-dark);
+    }
+    @media (max-width: 980px) {
+      .front-page { grid-template-columns: 1fr; }
+    }
+    .lead-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-pill {
+      padding: 3px 8px;
+      color: #FFF8F2;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .platform-badge {
+      padding: 2px 8px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--ft-rule-dark);
+    }
+    .platform-badge.yt { background: #990F3D; color: #FFF8F2; border-color: #990F3D; }
+    .platform-badge.x { background: #1A1816; color: #FFFFFF; border-color: #1A1816; }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #1A1816;
+      border: 1px solid var(--ft-rule);
+      display: block;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .thumb-wrap:hover img { transform: scale(1.03); }
+    .x-poster {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1A1D24 0%, #262A33 100%);
+      color: #FFF8F2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      font-family: var(--font-sans);
+      gap: 8px;
+    }
+    .x-poster-mark { font-size: 28px; font-weight: 900; letter-spacing: 0.08em; }
+    .x-poster-sub { font-size: 13px; color: #D8CFC7; max-width: 85%; }
+    .duration-tag {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(26, 24, 22, 0.88);
+      color: #FFF8F2;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+    }
+
+    .lead-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--ft-ink);
+    }
+    .lead-headline:hover { color: var(--ft-claret); }
+    .subheadline {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ft-muted);
+      line-height: 1.5;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ft-wheat-dark);
+    }
+    .score-chip {
+      background: var(--ft-wheat);
+      color: var(--ft-ink);
+      font-weight: 700;
+      padding: 2px 7px;
+      border: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+    }
+    .summary-text {
+      font-size: 14.5px;
+      line-height: 1.74;
+      color: var(--ft-body);
+    }
+    .takeaway-box {
+      background: var(--ft-wheat);
+      border-left: 3px solid var(--ft-oxford);
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ft-ink);
+      line-height: 1.55;
+    }
+    .editor-callout {
+      background: var(--ft-claret-soft);
+      border-left: 3px solid var(--ft-claret);
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: #4A0D22;
+      line-height: 1.55;
+    }
+    .agent-reason {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      padding-top: 6px;
+      border-top: 1px dashed var(--ft-rule);
+    }
+
+    /* Timestamps */
+    .topics-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .topics-list li {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .ts-link {
+      flex-shrink: 0;
+      font-family: 'Consolas', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ft-oxford);
+      background: var(--ft-oxford-soft);
+      padding: 1px 6px;
+      border: 1px solid rgba(13, 118, 128, 0.25);
+    }
+    .ts-link:hover { background: var(--ft-oxford); color: #FFF8F2; }
+
+    /* Front Page Highlights */
+    .highlights-col { display: flex; flex-direction: column; gap: 16px; }
+    .highlights-header {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ft-ink);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--ft-ink);
+    }
+    .highlight-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .highlight-top {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 560px) { .highlight-top { grid-template-columns: 1fr; } }
+    .highlight-headline {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ft-ink);
+    }
+    .highlight-headline:hover { color: var(--ft-claret); }
+
+    /* Section Header & Grid */
+    .section-header {
+      border-top: 4px solid var(--ft-oxford);
+      border-bottom: 1px solid var(--ft-rule-dark);
+      padding: 12px 0 10px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .section-title-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .section-title { font-family: var(--font-serif); font-size: 24px; font-weight: 900; color: var(--ft-ink); }
+    .section-title-en { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--ft-muted); }
+    .section-funnel { font-family: var(--font-sans); font-size: 12px; color: var(--ft-muted); }
+    .desk-brief-box {
+      background: var(--ft-wheat);
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ft-ink);
+      border-left: 4px solid var(--ft-oxford);
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 860px) { .articles-grid { grid-template-columns: 1fr; } }
+    .article-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .article-headline {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ft-ink);
+    }
+    .article-headline:hover { color: var(--ft-claret); }
+
+    /* Paper Cards (Tab 2) */
+    .papers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .papers-grid { grid-template-columns: 1fr; } }
+    .paper-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-top: 3px solid var(--ft-oxford);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .paper-title-ko {
+      font-family: var(--font-serif);
+      font-size: 19.5px;
+      font-weight: 800;
+      line-height: 1.36;
+      color: var(--ft-ink);
+    }
+    .paper-title-ko:hover { color: var(--ft-claret); }
+    .paper-title-en {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-muted);
+      line-height: 1.45;
+      font-style: italic;
+    }
+    .paper-summary {
+      font-size: 14.2px;
+      line-height: 1.78;
+      color: var(--ft-body);
+      text-align: justify;
+    }
+    .paper-contribs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 12px;
+      background: var(--ft-paper);
+      border: 1px solid var(--ft-wheat-dark);
+      font-family: var(--font-sans);
+      font-size: 12.8px;
+      color: var(--ft-body);
+    }
+    .paper-contribs li::before {
+      content: "▪ ";
+      color: var(--ft-oxford);
+      font-weight: 700;
+    }
+    .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--ft-wheat-dark);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .paper-link-btn {
+      padding: 5px 11px;
+      border: 1px solid var(--ft-rule-dark);
+      color: var(--ft-ink);
+      background: transparent;
+      transition: all 0.14s ease;
+    }
+    .paper-link-btn:hover { background: var(--ft-ink); color: #FFF8F2; }
+    .paper-link-btn.primary { background: var(--ft-oxford); border-color: var(--ft-oxford); color: #FFF8F2; }
+    .paper-link-btn.primary:hover { opacity: 0.9; }
+
+    .keywords-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .kw-tag {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      background: var(--ft-wheat);
+      color: var(--ft-body);
+      border: 1px solid var(--ft-wheat-dark);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .kw-tag:hover, .kw-tag.active {
+      background: var(--ft-claret);
+      border-color: var(--ft-claret);
+      color: #FFF8F2;
+    }
+    .char-badge {
+      font-family: 'Consolas', monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      background: var(--ft-oxford-soft);
+      color: var(--ft-oxford);
+      border: 1px solid rgba(13, 118, 128, 0.25);
+    }
+
+    .empty-state {
+      padding: 36px;
+      text-align: center;
+      font-family: var(--font-sans);
+      color: var(--ft-muted);
+      background: var(--ft-paper-light);
+      border: 1px dashed var(--ft-rule);
+    }
+
+    .coordination-note {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-muted);
+      background: var(--ft-wheat);
+      padding: 8px 12px;
+      margin-top: 10px;
+    }
+    .board-section {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-top: 4px solid var(--ft-slate);
+      padding: 22px 24px;
+      margin-top: 16px;
+    }
+    .board-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      margin: 14px 0 22px;
+    }
+    .board-table th, .board-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--ft-rule);
+      text-align: left;
+    }
+    .board-table th {
+      background: var(--ft-wheat);
+      font-weight: 700;
+      color: var(--ft-ink);
+    }
+    .dropped-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .dropped-item {
+      padding: 10px 12px;
+      background: var(--ft-paper);
+      border: 1px solid var(--ft-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .drop-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: var(--ft-wheat-dark);
+      color: var(--ft-ink);
+      text-transform: uppercase;
+    }
+
+    footer {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+      border-top: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* WSJ Theme Overrides */
+    html[data-theme="wsj"] body { line-height: 1.58; }
+    html[data-theme="wsj"] .edition-switcher { background-color: #111111; border-bottom-color: #333333; }
+    html[data-theme="wsj"] .edition-switcher-link.active { color: #FFFFFF; border-bottom-color: #C00000; background-color: rgba(192, 0, 0, 0.18); }
+    html[data-theme="wsj"] .top-bar { background-color: #F4F4F4; color: #111111; border-bottom: 1.5px solid #111111; }
+    html[data-theme="wsj"] .pipeline-pill { background: #EAEAEA !important; color: #111111 !important; border: 1px solid #D6D6D6; border-radius: 0 !important; }
+    html[data-theme="wsj"] .pipeline-pill strong { color: #C00000 !important; }
+    html[data-theme="wsj"] .masthead { border-top: 2px solid #111111; border-bottom: 3px double #111111; padding-top: 16px; }
+    html[data-theme="wsj"] .masthead-title { font-family: 'Playfair', 'Noto Serif KR', Georgia, serif; font-variation-settings: 'wdth' 87.5, 'opsz' 72; font-weight: 900; letter-spacing: 0.05em; transform: scaleY(1.08); display: inline-block; }
+    html[data-theme="wsj"] .nav-wrap { background: rgba(255, 255, 255, 0.98) !important; }
+    html[data-theme="wsj"] .article-card,
+    html[data-theme="wsj"] .highlight-card,
+    html[data-theme="wsj"] .lead-card,
+    html[data-theme="wsj"] .paper-card { background: #FFFFFF !important; border: 1px solid #D6D6D6 !important; border-top: 2px solid #111111 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .editorial-box,
+    html[data-theme="wsj"] .desk-brief-box { background: #F4F4F4 !important; border: 1px solid #D6D6D6 !important; border-top: 2px solid #C00000 !important; border-left: 1px solid #D6D6D6 !important; }
+    html[data-theme="wsj"] .takeaway-box,
+    html[data-theme="wsj"] .editor-callout { background: #F4F4F4 !important; color: #111111 !important; border-left: 2px solid #C00000 !important; }
+    html[data-theme="wsj"] .theme-label.active { color: #FF6B6B; }
+    html[data-theme="wsj"] .switch-track input:checked + .switch-thumb { background-color: #C00000; }
+
+    /* Header Controls (Theme Switch + Font Scale) */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      user-select: none;
+    }
+    .theme-label { font-weight: 700; letter-spacing: 0.5px; color: #9EA3AE; cursor: pointer; transition: color 0.2s ease; }
+    .theme-label.active { color: #FFF1E5; }
+    .switch-track { position: relative; display: inline-block; width: 34px; height: 18px; cursor: pointer; }
+    .switch-track input { opacity: 0; width: 0; height: 0; }
+    .switch-thumb { position: absolute; inset: 0; background-color: #990F3D; border-radius: 999px; transition: background-color 0.2s ease; }
+    .switch-thumb::before { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background-color: #FFF1E5; border-radius: 50%; transition: transform 0.2s ease; }
+    .switch-track input:checked + .switch-thumb { background-color: #0274B6; }
+    .switch-track input:checked + .switch-thumb::before { transform: translateX(16px); background-color: #FFFFFF; }
+
+    .font-scale-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #CCC1B7;
+      padding: 2px;
+      border-radius: 999px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      user-select: none;
+    }
+    html[data-theme="wsj"] .font-scale-ctrl,
+    html[data-theme="wsj"] .fs-btn { border-radius: 0; border-color: #D6D6D6; }
+    .fs-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #1A1A1A;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      width: 22px;
+      height: 20px;
+      line-height: 1;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fs-btn:hover:not(:disabled) { background: #990F3D; color: #FFFFFF; }
+    html[data-theme="wsj"] .fs-btn:hover:not(:disabled) { background: #111111; color: #FFFFFF; }
+    .fs-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .fs-val {
+      min-width: 36px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #33302E;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    @media print { .edition-switcher, .top-bar, .font-scale-ctrl { display: none !important; } }
+  </style>
+</head>
+<body>
+  <nav class="edition-switcher" aria-label="에디션 전환">
+    <div class="edition-switcher-inner">
+      <div class="edition-switcher-left">
+        <span class="edition-switcher-brand">YouTube Curation Portal</span>
+      </div>
+      <div class="edition-switcher-right">
+        <div class="edition-switcher-nav">
+          <a class="edition-switcher-link" href="index.html">허브 홈</a>
+          <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제 · 지정학 채널 브리프</a>
+          <a class="edition-switcher-link" href="weekly_youtube_curation_agent.html">경제 · 지정학 · AI 산업 큐레이션 브리프</a>
+          <a class="edition-switcher-link active" href="weekly_ai_tech_brief.html" aria-current="page">AI 기술 큐레이션 브리프</a>
+        </div>
+        <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
+          <span class="fs-val" id="fs-val" title="클릭하여 100% 기본 크기로 복원">100%</span>
+          <button type="button" class="fs-btn" id="fs-inc" title="글자 크게" aria-label="글자 크게">+</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="디자인 테마 전환 (FT / WSJ)">
+          <span class="theme-label active" id="label-ft">FT</span>
+          <label class="switch-track" title="Financial Times ↔ Wall Street Journal 디자인 전환">
+            <input type="checkbox" id="theme-toggle" />
+            <span class="switch-thumb"></span>
+          </label>
+          <span class="theme-label" id="label-wsj">WSJ</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div>AI TECH MULTI-AGENT EDITION · ISSUE #53 · 2026년 12월 26일 — 2027년 01월 02일</div>
+      <div class="pipeline-pill">
+        <span>AI 기술 영상 <strong>1</strong>편 (후보 3)</span>
+        <span>|</span>
+        <span>AI 기술 논문 <strong>12</strong>편 (후보 45)</span>
+        <span>|</span>
+        <span>편집장 보류 <strong>1</strong>건</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-kicker">AI MULTI-AGENT CURATED LECTURES, TALKS &amp; PAPERS</div>
+    <h1 class="masthead-title" id="pub-title"></h1>
+    <p class="masthead-sub" id="pub-sub"></p>
+    <div class="edition-banner" id="edition-headline"></div>
+    <div class="masthead-meta">
+      <span>수집 기간: 2026년 12월 26일 — 2027년 01월 02일 (최근 7일)</span>
+      <span>편집국 구성: AI 기술 영상 데스크 / AI 기술 논문 데스크 + AI 기술 총괄 편집장 에이전트</span>
+      <span>생성 시각: 2027.01.02 11:09 KST</span>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-inner">
+      <div class="nav-tabs" id="nav-tabs"></div>
+      <div class="nav-controls">
+        <input id="search-input" class="search-input" type="search" placeholder="연사·논문·키워드 검색..." />
+        <select id="sort-select" class="sort-select"></select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="app-root"></main>
+
+  <footer>
+    <span>THE AI FRONTIER REVIEW — Frontier AI Technical Videos &amp; Research Papers</span>
+    <span>YouTube · X · Hugging Face Daily Papers · arXiv · Generated 2027.01.02 11:09 KST</span>
+  </footer>
+
+  <script id="edition-data" type="application/json">{"publication_title": "THE AI FRONTIER REVIEW", "publication_subtitle": "프론티어 AI 랩(OpenAI · Anthropic · Google DeepMind · xAI) 전·현직 네임드 연사 기술 영상(YouTube·X) 및 최신 AI 기술 논문 멀티에이전트 주간 브리프", "issue_number": 53, "date_range": "2026년 12월 26일 — 2027년 01월 02일", "generated_at": "2027.01.02 11:09 KST", "days": 7, "edition_headline": "지연의 한계를 넘고 보안을 재편하는 AI: 듀얼 스피드 에이전트에서 월드-액션 모델까지", "editors_note": "이번 주 AI 기술계는 거대 모델의 연산을 실전 속도와 효율로 바꾸는 아키텍처 전환에 집중했습니다. SkyCUA와 Reflex-RUA의 계층형 제어, R-DiT의 재귀적 가중치 공유, CIPS의 롤아웃 없는 추론 개선은 모두 비용 대비 성능을 극대화하는 해법입니다. 여기에 비디오 상상으로 자기 개선하는 DreamOne이 더해지며 자율 에이전트가 한 단계 도약했습니다. 아울러 영상이 짚은 AI 취약점 탐지·암호화 공방과 webProgramBench는 블랙박스 분석과 보안 설계의 중요성을 함께 보여줍니다.", "coordination_summary": "영상 1편은 정책·규제 논쟁이 아닌 암호화와 자동화 취약점 공방 기술 대담으로 검증되어 승인했습니다. 논문 13편은 핵심 아키텍처·추론 기여도를 기준으로 재배치해 상위 12편만 채택하고, 영상의 보안 이슈와 블랙박스 앱 재구축 연구를 연계했습니다.", "video_desk_brief": "이번 주 AI 기술 영상 데스크에서는 프론티어 AI 모델의 보안 취약점 분석 및 사이버 공격 대응 아키텍처에 대한 심층 대담을 핵심으로 선별했습니다. 순수 AI 기술 엔지니어링 및 아키텍처 관점에서 실무적 가치가 높은 콘텐츠를 중점적으로 다루었습니다.", "paper_desk_brief": "이번 주 AI 연구 데스크에서는 LLM 추론 및 에이전트 성능 극대화를 위한 듀얼 스피드 프레임워크와 비전-언어-액션 모델의 효율적 정렬 연구들이 주목받았습니다. 또한 멀티모달 월드 모델 및 로보틱스 분야의 최신 고도화 방법론들이 고르게 선정되었습니다.", "cross_themes": ["듀얼 스피드·계층형 실시간 에이전트 제어", "월드-액션 모델과 테스트 타임 자기 개선", "파라미터 효율적 아키텍처와 경량 추론 최적화", "검증 루프·RLVR 기반 실험적 추론 강화", "블랙박스 소프트웨어 재구축과 AI 보안 공방"], "stats": {"yt_discovered": 3, "x_discovered": 0, "videos_discovered": 3, "videos_approved": 1, "papers_discovered": 45, "papers_approved": 12, "total_dropped": 1}, "lead_video": {"video_id": "NljjYWP_4g0", "platform": "youtube", "channel_name": "Lex Fridman", "original_title": "AI Cyberattacks, Breaking Encryption, Spying, Hacking & Software Exploits | Lex Fridman Podcast #508", "url": "https://www.youtube.com/watch?v=NljjYWP_4g0", "thumbnail": "https://i.ytimg.com/vi/NljjYWP_4g0/hqdefault.jpg", "published_iso": "2027-01-01T08:18:28+09:00", "published_date": "2027.01.01", "duration_seconds": 9581, "duration_label": "2:39:41", "view_count": 476482, "view_label": "47.6만회", "authority_type": "authority_channel", "authority_match": "권위 채널: Lex Fridman Podcast", "speaker_or_institution": "Bruce Schneier · Lex Fridman Podcast", "authority_tier": "A", "placement": "lead", "rank": 1, "impact_score": 85, "editor_score": 80, "selection_reason": "AI 시대의 시스템 보안 취약점 및 소프트웨어 익스플로잇 구조를 심층적으로 분석하여 엔지니어링 관점에서 큰 가치를 제공합니다.", "editor_note": "AI 기반 취약점 탐지·패치 자동화와 암호화 체계의 수학적 한계를 다룬 대담으로, webProgramBench의 블랙박스 분석 흐름과 맞닿아 있습니다.", "headline": "AI 시대의 암호화와 소프트웨어 보안의 새로운 균형", "subheadline": "생성형 AI 모델이 가져온 취약점 탐지 자동화와 보안 패러다임의 급격한 구조적 변화를 조명한다", "executive_summary": "최신 AI 모델은 소프트웨어 취약점 탐지와 패치 속도를 획기적으로 단축시키는 동시에 공격자와 방어자 간의 공방 구도를 재편하고 있습니다. 본 대담은 암호화 알고리즘의 한계, AI 기반 자동화 공방, 그리고 수학적 가정에 의존하는 보안 시스템의 미래를 심층 분석합니다.", "key_takeaway": "AI는 취약점 탐지와 패치의 속도를 극적으로 높여 보안 엔지니어링의 근본적인 주기와 균형을 재정의하고 있습니다.", "key_topics": [{"timestamp": "01:00", "seconds": 60, "url": "https://www.youtube.com/watch?v=NljjYWP_4g0&t=60s", "topic": "AI가 촉발한 소프트웨어 엔지니어링 및 수학 난제 해결의 가속화"}, {"timestamp": "13:38", "seconds": 818, "url": "https://www.youtube.com/watch?v=NljjYWP_4g0&t=818s", "topic": "소프트웨어 버그와 크리덴셜 탈취 등 공격 벡터의 AI 자동화"}, {"timestamp": "16:38", "seconds": 998, "url": "https://www.youtube.com/watch?v=NljjYWP_4g0&t=998s", "topic": "앤트로픽과 OpenAI의 공동 성명을 통한 암호화 수학적 취약점 대두"}, {"timestamp": "21:23", "seconds": 1283, "url": "https://www.youtube.com/watch?v=NljjYWP_4g0&t=1283s", "topic": "암호화 시스템의 보안 마진과 양자 컴퓨팅 대비 알고리즘 전환의 과제"}], "keywords": ["소프트웨어 보안", "암호화 알고리즘", "AI 취약점 탐지", "사이버 공방"]}, "front_highlights": [], "videos": [{"video_id": "NljjYWP_4g0", "platform": "youtube", "channel_name": "Lex Fridman", "original_title": "AI Cyberattacks, Breaking Encryption, Spying, Hacking & Software Exploits | Lex Fridman Podcast #508", "url": "https://www.youtube.com/watch?v=NljjYWP_4g0", "thumbnail": "https://i.ytimg.com/vi/NljjYWP_4g0/hqdefault.jpg", "published_iso": "2027-01-01T08:18:28+09:00", "published_date": "2027.01.01", "duration_seconds": 9581, "duration_label": "2:39:41", "view_count": 476482, "view_label": "47.6만회", "authority_type": "authority_channel", "authority_match": "권위 채널: Lex Fridman Podcast", "speaker_or_institution": "Bruce Schneier · Lex Fridman Podcast", "authority_tier": "A", "placement": "lead", "rank": 1, "impact_score": 85, "editor_score": 80, "selection_reason": "AI 시대의 시스템 보안 취약점 및 소프트웨어 익스플로잇 구조를 심층적으로 분석하여 엔지니어링 관점에서 큰 가치를 제공합니다.", "editor_note": "AI 기반 취약점 탐지·패치 자동화와 암호화 체계의 수학적 한계를 다룬 대담으로, webProgramBench의 블랙박스 분석 흐름과 맞닿아 있습니다.", "headline": "AI 시대의 암호화와 소프트웨어 보안의 새로운 균형", "subheadline": "생성형 AI 모델이 가져온 취약점 탐지 자동화와 보안 패러다임의 급격한 구조적 변화를 조명한다", "executive_summary": "최신 AI 모델은 소프트웨어 취약점 탐지와 패치 속도를 획기적으로 단축시키는 동시에 공격자와 방어자 간의 공방 구도를 재편하고 있습니다. 본 대담은 암호화 알고리즘의 한계, AI 기반 자동화 공방, 그리고 수학적 가정에 의존하는 보안 시스템의 미래를 심층 분석합니다.", "key_takeaway": "AI는 취약점 탐지와 패치의 속도를 극적으로 높여 보안 엔지니어링의 근본적인 주기와 균형을 재정의하고 있습니다.", "key_topics": [{"timestamp": "01:00", "seconds": 60, "url": "https://www.youtube.com/watch?v=NljjYWP_4g0&t=60s", "topic": "AI가 촉발한 소프트웨어 엔지니어링 및 수학 난제 해결의 가속화"}, {"timestamp": "13:38", "seconds": 818, "url": "https://www.youtube.com/watch?v=NljjYWP_4g0&t=818s", "topic": "소프트웨어 버그와 크리덴셜 탈취 등 공격 벡터의 AI 자동화"}, {"timestamp": "16:38", "seconds": 998, "url": "https://www.youtube.com/watch?v=NljjYWP_4g0&t=998s", "topic": "앤트로픽과 OpenAI의 공동 성명을 통한 암호화 수학적 취약점 대두"}, {"timestamp": "21:23", "seconds": 1283, "url": "https://www.youtube.com/watch?v=NljjYWP_4g0&t=1283s", "topic": "암호화 시스템의 보안 마진과 양자 컴퓨팅 대비 알고리즘 전환의 과제"}], "keywords": ["소프트웨어 보안", "암호화 알고리즘", "AI 취약점 탐지", "사이버 공방"]}], "papers": [{"arxiv_id": "2612.48821", "title_ko": "실시간 컴퓨터 사용 에이전트를 위한 듀얼 스피드 프레임워크 SkyCUA", "title_en": "SkyCUA: Towards Real-Time Computer-Use Agents", "authors_short": "Yuhan Guo, Pengfei Wang, Qiankun Shi, Feng Ji, Wang Qi et al.", "affiliation": "Accio", "category": "AI 에이전트", "published_iso": "2026-12-31T09:00:00+09:00", "published_date": "2026.12.31", "arxiv_url": "https://arxiv.org/abs/2612.48821", "pdf_url": "https://arxiv.org/pdf/2612.48821.pdf", "project_url": "https://accio-org.github.io/SkyCUA", "github_url": "https://github.com/Accio-org/SkyCUA", "upvotes": 84, "github_stars": 846, "source": "huggingface", "impact_score": 95, "editor_score": 95, "rank": 1, "placement": "featured", "editor_note": "직접 행동 예측과 교사 증류로 추론 지연을 해소한 핵심 성과로, 실시간 컴퓨터 사용 에이전트의 실용화 기준선을 새로 세웠습니다.", "one_line_takeaway": "SkyCUA는 추론 과정을 생략한 직접 행동 예측과 느린 교사의 지식 증류를 결합하여 실시간으로 작동하는 듀얼 스피드 컴퓨터 사용 에이전트 프레임워크를 제안합니다.", "summary_ko": "컴퓨터 사용 에이전트는 스크린샷을 행동으로 매핑하기 위해 비전 언어 모델에 의존하지만 모든 클릭 전에 추론 과정을 생성하는 것은 실행 지연을 유발합니다. 이를 해결하기 위해 본 논문에서는 공유된 고정 백본 위에서 명시적 추론을 유지하면서 직접 행동 예측을 학습하는 듀얼 스피드 프레임워크인 SkyCUA를 소개합니다. 첫째, 학습된 사고 슬롯과 구조화된 헤드를 통해 빠른 정책이 단 한 번의 순전파로 클릭을 예측할 수 있도록 합니다. 둘째, 느린 교사 모델의 사전 행동 은닉 상태를 빠른 행동 슬롯에 증류하여 빠른 정책이 근거를 생성하지 않고도 행동할 수 있게 합니다. 셋째, 빠르고 느린 협업을 통해 어려운 단계를 고정된 모델로 라우팅하여 행동하고 후속의 빠른 단계를 위한 짧은 계획을 남깁니다. 결과적으로 SkyCUA는 반응형 작업과 실시간 게임에서 응답 시간을 단축하며 데스크톱, 웹, 모바일 웹 작업 전반에 걸쳐 추론 시간을 일관되게 줄이고 대부분의 다단계 벤치마크에서 네이티브 추론 성능을 뛰어넘습니다.", "summary_char_count": 509, "key_contributions": ["학습된 사고 슬롯과 구조화된 헤드를 통한 단일 순전파 직접 행동 예측", "느린 교사 모델의 은닉 상태 증류로 추론 생성 없는 빠른 실행 구현", "빠르고 느린 모델 간의 협업 라우팅을 통한 실시간 응답 시간 단축"], "keywords": ["AI 에이전트", "멀티모달", "효율화·경량화", "벤치마크"]}, {"arxiv_id": "2612.51192", "title_ko": "DreamOne: 비디오 기반 상상을 통한 자기 개선형 통합 월드-액션 모델", "title_en": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models", "authors_short": "Junyu Zhang, Mingtong Zhang, Runpei Dong, Xialin He, Edison Zhu et al.", "affiliation": "Amazon Frontier AI & Robotics", "category": "로보틱스", "published_iso": "2027-01-01T09:00:00+09:00", "published_date": "2027.01.01", "arxiv_url": "https://arxiv.org/abs/2612.51192", "pdf_url": "https://arxiv.org/pdf/2612.51192.pdf", "project_url": "https://projects.thelabone.org/dreamone/", "github_url": "https://github.com/jyzhang1208/DreamOne", "upvotes": 34, "github_stars": 3, "source": "both", "impact_score": 90, "editor_score": 93, "rank": 2, "placement": "featured", "editor_note": "물리 실행 대신 비디오 상상과 평가로 테스트 타임 자기 개선을 달성해 로보틱스와 월드 모델 결합의 파급력을 입증했습니다.", "one_line_takeaway": "로봇의 물리적 실행 없이 비디오 상상과 평가를 활용해 미지의 태스크 일반화 능력을 향상시키는 테스트 타임 자기 개선 프레임워크인 DreamOne을 제안한다.", "summary_ko": "본 연구는 월드-액션 모델이 지닌 물리적 상호작용과 언어 기반 지식의 잠재력을 로봇 행동으로 이전하여 새로운 태스크에 대한 일반화 성능을 극대화하는 것을 목표로 한다. 기존 방식의 한계를 극복하기 위해, 성공적인 미래 비디오를 상상하는 능력이 행동 예측도 향상시킨다는 점과 비디오의 정확도가 물리적 실행 없이 멀티모달 이해를 통해 평가하기 더 쉽다는 두 가지 핵심 통찰에 착안했다. 이를 바탕으로 제안된 DreamOne은 통합 월드-액션 모델의 비디오 생성 및 이해 능력을 활용하는 테스트 타임 자기 개선 프레임워크이다. DreamOne은 미지의 태스크에 대해 미래 궤적을 비디오로 생성하고, 비디오 이해를 통해 성공적인 롤아웃을 평가 및 선택한다. 이렇게 선택된 비디오는 추가적인 행동 시연이나 물리적 상호작용 없이 테스트 타임 미세조정에 통합된다. 시뮬레이션과 실제 로봇 조작 실험에서 DreamOne은 기존 능력을 보존하면서 미지의 태스크 일반화 능력을 크게 향상시켰으며, 반복적인 자기 개선을 통해 추가적인 성능 향상을 이뤄냄을 입증했다.", "summary_char_count": 529, "key_contributions": ["비디오 생성과 멀티모달 이해를 결합한 테스트 타임 자기 개선 프레임워크 DreamOne 제안", "추가적인 행동 시연이나 물리적 상호작용 없이 비디오 상상만으로 로봇 정책 최적화 수행", "시뮬레이션과 실제 로봇 조작 실험을 통해 미지의 태스크에 대한 우수한 일반화 성능 입증"], "keywords": ["로보틱스", "월드모델", "멀티모달", "자기 개선"]}, {"arxiv_id": "2612.48479", "title_ko": "재귀적 확산 트랜스포머(R-DiT)를 통한 고효율 생성 모델링", "title_en": "R-DiT: Recursive Diffusion Transformers", "authors_short": "Hojung Jung, Youngrok Park, Sihyun Yu, Jaehyeong Jo, Sangwon Jang et al.", "affiliation": "KAIST AI", "category": "멀티모달", "published_iso": "2026-12-31T09:00:00+09:00", "published_date": "2026.12.31", "arxiv_url": "https://arxiv.org/abs/2612.48479", "pdf_url": "https://arxiv.org/pdf/2612.48479.pdf", "project_url": "", "github_url": "https://github.com/cosmosjhj/R-DiT", "upvotes": 27, "github_stars": 5, "source": "huggingface", "impact_score": 88, "editor_score": 90, "rank": 3, "placement": "featured", "editor_note": "가중치 공유 기반 재귀 모듈화로 파라미터 증가 없이 생성 깊이를 확장해 효율적 확산 모델 아키텍처의 정석을 제시합니다.", "one_line_takeaway": "공유 트랜스포머 블록과 재귀 모듈화를 활용해 파라미터 증가 없이 연산 깊이를 확장하는 R-DiT 모델을 제안합니다.", "summary_ko": "확산 모델은 주로 샘플링 깊이 증가와 노이즈 제거기 용량 확대라는 두 가지 축으로 확장되어 왔습니다. 그러나 샘플링 깊이는 한계 효익을 보이고, 용량 확대는 파라미터와 메모리 부담을 가중시킵니다. 본 논문에서는 새로운 연산 확장 축으로 재귀 깊이를 도입한 재귀적 확산 트랜스포머(R-DiT)를 제안합니다. R-DiT는 공유된 트랜스포머 블록을 통해 숨겨진 표현을 반복적으로 개선하여 고유 파라미터의 비례적 증가 없이 단계 내 연산 깊이를 높입니다. 공유 연산의 효율성을 극대화하기 위해 확산 시간과 재귀 시간을 동시에 조건화하는 재귀 모듈화를 도입했습니다. 또한 고정된 연산 예산 내에서 노이즈 제거 궤적에 따라 재귀 연산량을 다르게 할당하는 시간 적응형 재귀를 제안합니다. 실험 결과, ImageNet 256x256에서 단 1개와 3개의 트랜스포머 블록만으로 각각 2.25와 1.65의 FID를 달성했습니다. 텍스트-이미지 생성에서도 단일 멀티모달 블록 내에서 재귀를 확장하여 GenEval 성능을 13.46에서 81.12로 대폭 개선했습니다. 결과적으로 이미지, 언어, 분자 확산 전반에 걸쳐 품질, 연산, 파라미터 간의 트레이드오프를 일관되게 향상시킵니다.", "summary_char_count": 594, "key_contributions": ["공유 트랜스포머 블록을 활용해 파라미터 증가 없이 재귀 깊이 기반의 연산 확장 축 도입", "확산 시간과 재귀 시간을 함께 조건화하는 재귀 모듈화 및 시간 적응형 재귀 제안", "ImageNet 및 텍스트-이미지 생성 등 다양한 도메인에서 우수한 품질-연산 효율성 입증"], "keywords": ["멀티모달", "효율화·경량화", "벤치마크"]}, {"arxiv_id": "2612.48633", "title_ko": "Youtu-VL-GUI: 고성능 컴퓨터 제어를 위한 소형 GUI 전용 에이전트", "title_en": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use", "authors_short": "Zhixiang Wei, Yongxiang Hua, Yunhang Shen, Zhangquan Chen, Mingkong Tang et al.", "affiliation": "Tencent", "category": "AI 에이전트", "published_iso": "2026-12-31T09:00:00+09:00", "published_date": "2026.12.31", "arxiv_url": "https://arxiv.org/abs/2612.48633", "pdf_url": "https://arxiv.org/pdf/2612.48633.pdf", "project_url": "https://tencentcloudadp.github.io/youtu-vl/", "github_url": "", "upvotes": 46, "github_stars": 0, "source": "huggingface", "impact_score": 92, "editor_score": 89, "rank": 4, "placement": "standard", "editor_note": "화면과 입력 인터페이스만으로 대형 모델에 맞먹는 데스크톱 제어 성능을 구현해 소형 특화 GUI 에이전트의 가능성을 높였습니다.", "one_line_takeaway": "스크린샷과 마우스, 키보드만으로 주요 데스크톱 환경을 제어하며 대형 모델과 경쟁하는 고성능 소형 GUI 에이전트입니다.", "summary_ko": "대형 언어 모델의 발전과 함께 컴퓨터를 직접 조작하는 에이전트에 대한 연구가 활발해지고 있습니다. 기존의 많은 오픈소스 모델들은 셸 스크립트나 API를 활용하거나 폐쇄형 시스템에 비해 성능이 뒤처지는 한계를 보였습니다. 본 연구에서는 인터페이스 화면만을 인식하고 마우스와 키보드로만 동작하는 GUI 전용 에이전트인 Youtu-VL-GUI를 제안합니다. 이 에이전트는 사람이 사용하는 것과 동일한 화면 공유 방식을 채택하여 사용자가 쉽게 관찰하고 개입할 수 있습니다. 연구팀은 프로그램이 결과를 검증할 수 있는 태스크를 구축하고, 검증된 시연을 바탕으로 단기 컨텍스트에서 장기 컨텍스트로 점진적인 지도학습 파인튜닝을 적용하였습니다. 또한 라이브 데스크톱 환경에서 강화학습을 수행하고 접두사 트리를 활용하여 개별 턴에 대한 보상을 효과적으로 할당했습니다. macOS, Windows, Ubuntu 등 세 가지 주요 데스크톱 플랫폼에서 평가를 진행한 결과, Youtu-VL-GUI는 훨씬 더 큰 파라미터를 가진 기존 오픈소스 에이전트들과 비교하여 매우 경쟁력 있는 성능을 달성했습니다. 특히 macOS의 MacAgentBench와 MacArena, Ubuntu의 OSWorld2.1, Windows Agent Arena 등 다양한 벤치마크에서 뛰어난 점수를 기록하며 소형 모델의 한계를 극복했습니다.", "summary_char_count": 668, "key_contributions": ["스크린샷과 마우스 및 키보드만을 사용하는 고성능 GUI 전용 에이전트 개발", "접두사 트리를 활용한 강화학습과 점진적 지도학습 파인튜닝 방법론 적용", "macOS, Windows, Ubuntu 전반에서 대형 오픈소스 모델과 견주는 뛰어난 벤치마크 성과 달성"], "keywords": ["AI 에이전트", "GUI 제어", "멀티모달", "강화학습(RL)", "벤치마크"]}, {"arxiv_id": "2612.49973", "title_ko": "ABForge: 검증 대상에서 통제된 제거 실험 설계로 LLM의 실험적 추론 능력 향상", "title_en": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design", "authors_short": "Cai Xu, Zheyuan Yang, Yilun Zhao", "affiliation": "", "category": "LLM·추론", "published_iso": "2027-01-01T09:00:00+09:00", "published_date": "2027.01.01", "arxiv_url": "https://arxiv.org/abs/2612.49973", "pdf_url": "https://arxiv.org/pdf/2612.49973.pdf", "project_url": "", "github_url": "https://github.com/SlowGuess/Abforge", "upvotes": 27, "github_stars": 0, "source": "huggingface", "impact_score": 87, "editor_score": 87, "rank": 5, "placement": "standard", "editor_note": "검증 루프 기반 사후 학습으로 LLM이 스스로 통제된 제거 실험을 설계하도록 끌어올려 과학적 추론 자동화를 앞당깁니다.", "one_line_takeaway": "ABForge는 논문 기반 사후 학습과 검증 루프를 통해 대형 언어 모델의 제거 실험 설계 및 추론 능력을 획기적으로 향상시킵니다.", "summary_ko": "인공지능 연구에서 제거 실험은 특정 방법론의 구성 요소가 결과에 미치는 영향을 검증하는 데 필수적이나, 기존 언어 모델은 무엇을 테스트하고 어떻게 통제된 비교를 수행해야 하는지 설계하는 데 한계가 있었다. 본 논문에서는 이러한 문제를 해결하기 위해 제거 실험 설계를 두 가지 작업인 '제거 목적 식별'과 '제거 실험 합성'으로 정립하고, 이를 위한 새로운 사후 학습 프레임워크인 ABForge를 제안한다. ABForge는 논문으로부터 누락된 기준선과 프로토콜을 복원하여 완전한 제거 실험 명세를 재구성하며, 생성기와 감사기로 구성된 감사 루프를 통해 추론 트레이스를 합성한다. 연구진은 이를 활용해 Qwen-3-8B 모델을 지도학습과 태스크 특화 보상이 적용된 GRPO로 학습시켜 ABForge-8B를 개발했다. 1,000개의 전문가 주석 인스턴스로 구성된 새로운 벤치마크인 Ablation-Eval을 통한 평가 결과, ABForge-8B는 목적 식별 성능을 크게 향상시키고 실험 합성 성능을 높이며 기존 공개된 오픈소스 모델들을 능가하는 성과를 거두었다. 특히 감사 루프를 제거했을 때 실험 합성 성능이 크게 하락하는 것을 확인하여 본 프레임워크의 유효성을 입증했다. 본 연구는 신뢰할 수 있는 실험을 스스로 설계하는 에이전트 및 LLM 연구의 중요한 진전을 보여준다.", "summary_char_count": 655, "key_contributions": ["제거 실험 설계를 '목적 식별'과 '실험 합성'의 두 가지 작업으로 정립하고 ABForge 프레임워크 개발", "생성기와 감사기로 구성된 감사 루프를 활용해 논문 기반의 고품질 추론 트레이스 합성", "1,000개 인스턴스의 Ablation-Eval 벤치마크를 구축하고 기존 오픈소스 모델 대비 우수한 성능 입증"], "keywords": ["LLM 추론", "제거 실험", "사후 학습", "벤치마크"]}, {"arxiv_id": "2612.36549", "title_ko": "검증 가능한 보상을 통한 강화학습을 위한 올바르고 틀린 프리픽스 점수(CIPS)", "title_en": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards", "authors_short": "Alexander Weers, Daniel Rueckert, Martin J. Menten", "affiliation": "Technical University of Munich", "category": "LLM·추론", "published_iso": "2026-12-31T09:00:00+09:00", "published_date": "2026.12.31", "arxiv_url": "https://arxiv.org/abs/2612.36549", "pdf_url": "https://arxiv.org/pdf/2612.36549.pdf", "project_url": "https://aweers.de/blog/2026/cips/", "github_url": "https://github.com/aweers/cips", "upvotes": 3, "github_stars": 0, "source": "huggingface", "impact_score": 81, "editor_score": 86, "rank": 6, "placement": "standard", "editor_note": "추가 학습이나 롤아웃 없이 프리픽스 가능도 차이만으로 추론을 개선해 RLVR 파이프라인의 연산 부담을 크게 낮춘 영리한 기준선입니다.", "one_line_takeaway": "CIPS는 추가적인 모델 학습이나 롤아웃 없이 정답과 오답 프리픽스의 가능도 차이를 활용해 추론 능력을 효율적으로 향상시키는 새로운 기준선입니다.", "summary_ko": "대규모 언어 모델의 추론 능력을 향상시키기 위해 검증 가능한 보상을 사용하는 강화학습 방법이 널리 쓰이지만, 시퀀스 단위의 보상은 세부적인 크레딧 할당에 한계가 있습니다. 기존의 프리픽스 기반 대안들은 정답의 가능도를 활용하지만 이는 추론 과정뿐만 아니라 불필요한 문맥과 구문까지 반영한다는 문제가 있습니다. 본 논문에서는 동일한 롤아웃 그룹 내의 타당한 오답 가능도를 통제 변수로 활용하는 CIPS를 제안합니다. CIPS는 오답 대비 정답의 가능도를 높이는 프리픽스만을 진정한 추론 진척도로 간주합니다. 실험 결과, CIPS는 불필요한 프리픽스 내용에 강건하며 그룹 평균 기준선의 프롬프트 난이도 정보를 유지하면서도 그룹 내 롤아웃을 효과적으로 구분합니다. 추가적인 보상 모델이나 롤아웃 없이 적용 가능하며, 다양한 모델 규모와 작업에서 기존의 결과 기반 학습 및 밀집 크레딧 방식을 지속적으로 능가합니다. 특히 스텝 시간의 변화 없이 기존 방식 대비 약 25% 단축된 학습 시간으로 우수한 최종 성능에 도달합니다.", "summary_char_count": 513, "key_contributions": ["동일 롤아웃 그룹의 오답 가능도를 통제 변수로 활용하는 CIPS 프리픽스 점수 제안", "학습된 보상 모델이나 추가 롤아웃 없이 프리픽스 종속형 베이스라인으로 활용 가능", "추가 시간 소모 없이 기존 방식 대비 약 25% 단축된 학습 시간으로 최고 성능 달성"], "keywords": ["LLM 추론", "강화학습(RL)", "효율화·경량화", "벤치마크"]}, {"arxiv_id": "2612.44359", "title_ko": "webProgramBench: 블랙박스 상호작용을 통한 실시간 애플리케이션 제로베이스 재구축", "title_en": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?", "authors_short": "Xuanwang Zhang, Yuteng Han, Xinyu Liu, Junze Zhu, Kaiyuan Peng et al.", "affiliation": "Nanjing University", "category": "코드·SW", "published_iso": "2027-01-01T09:00:00+09:00", "published_date": "2027.01.01", "arxiv_url": "https://arxiv.org/abs/2612.44359", "pdf_url": "https://arxiv.org/pdf/2612.44359.pdf", "project_url": "https://webprogrambench.com/", "github_url": "https://github.com/NJUNLP/webProgramBench", "upvotes": 22, "github_stars": 20, "source": "huggingface", "impact_score": 86, "editor_score": 85, "rank": 7, "placement": "standard", "editor_note": "소스코드 없이 실행 관찰만으로 앱을 재구축하는 최초 벤치마크로, 이번 주 AI 보안·취약점 공방 대담과 맞물리는 핵심 지표입니다.", "one_line_takeaway": "소스코드 없이 실시간 레퍼런스 애플리케이션을 탐색하고 재구축하는 능력을 검증하는 최초의 실행 기반 벤치마크 webProgramBench를 제안합니다.", "summary_ko": "최근 코딩 에이전트는 기존 레포지토리의 버그 수정과 기능 구현에서 큰 진전을 이루었으나 소스코드 없이 완전히 새로운 실제 애플리케이션을 제로베이스에서 구축하는 것은 여전히 미해결 과제입니다. 기존 벤치마크는 시각적 유사성이나 제한된 기능 검증에 치중하여 단축 경로 솔루션을 허용하는 한계가 있습니다. 이러한 문제를 해결하고자 본 연구에서는 LLM이 블랙박스 상호작용을 통해 실제 라이브 애플리케이션을 처음부터 재구축할 수 있는지 평가하는 최초의 실행 기반 벤치마크인 webProgramBench를 도입합니다. 제안된 방법은 에이전트가 라이브 레퍼런스 애플리케이션을 능동적으로 탐색하고 배포 가능한 구현으로 그 동작을 재구축하도록 요구합니다. 성능 평가를 위해 인터페이스, 서비스, 지속성 동작을 종합적으로 검증하는 교차 계층 프로토콜을 도입하여 프론트엔드 모의 객체만으로는 통과할 수 없도록 설계되었습니다. 이 벤치마크는 6개 도메인에 걸친 40개의 실제 애플리케이션을 포함하며, 14,302개의 자동 생성된 검증 테스트를 활용합니다. 5개의 주요 LLM을 대상으로 한 실험 결과, 프론티어 모델조차 완전한 실제 애플리케이션 재구축에는 여전히 한참 못 미치는 것으로 나타났으며, 이는 자율적이고 폐쇄 루프 형태의 소프트웨어 공학 역량을 측정하기 위한 엄격한 기준을 제시합니다.", "summary_char_count": 658, "key_contributions": ["블랙박스 상호작용 기반의 최초 실시간 애플리케이션 재구축 벤치마크 webProgramBench 제안", "인터페이스, 서비스, 지속성 동작을 종합 검증하는 새로운 교차 계층 평가 프로토콜 개발", "6개 도메인 40개 실제 애플리케이션과 14,302개의 자동 생성 검증 테스트를 통한 엄격한 LLM 평가"], "keywords": ["코드 생성", "AI 에이전트", "LLM 추론", "벤치마크"]}, {"arxiv_id": "2612.47935", "title_ko": "Reflex-RUA: 고속·저비용 로봇 제어를 위한 공동 진화 래퍼와 정책 혼합 기반 계층형 에이전트", "title_en": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies", "authors_short": "Weifeng Lin, Xuecheng Wu, Ruiqi Yan, Chaojun Ni, Haotian Hou et al.", "affiliation": "", "category": "로보틱스", "published_iso": "2027-01-01T09:00:00+09:00", "published_date": "2027.01.01", "arxiv_url": "https://arxiv.org/abs/2612.47935", "pdf_url": "https://arxiv.org/pdf/2612.47935.pdf", "project_url": "", "github_url": "", "upvotes": 13, "github_stars": 0, "source": "huggingface", "impact_score": 84, "editor_score": 84, "rank": 8, "placement": "standard", "editor_note": "고속 월드-액션 모델과 경량 래퍼를 결합해 VLM 호출 병목을 줄인 계층형 제어 구조로, SkyCUA와 같은 속도 혁신 축을 잇습니다.", "one_line_takeaway": "대형 VLM 호출 비용과 지연 시간을 획기적으로 줄이기 위해 고속 월드액션 모델과 경량 래퍼를 결합한 고효율 계층형 로봇 에이전트 프레임워크를 제안합니다.", "summary_ko": "로봇 사용 에이전트(RUA)는 시각-언어 모델(VLM)이 로봇을 제어하도록 돕지만, 매 제어 단계마다 대형 VLM을 호출하는 것은 속도가 느리고 비용이 많이 듭니다. 기존의 계층적 접근법은 지시사항 불일치, 잦은 검증 비용, 그리고 새로운 환경에서의 복구력 부족 문제를 겪어왔습니다. 본 논문에서는 이러한 한계를 극복하기 위해 Reflex-RUA를 제안합니다. Reflex-RUA는 일상적 조작을 고속 월드액션 모델인 ReflexWAM에 할당하고 오류 복구 시에만 느린 VLM 분기로 전환하는 고속-저속 정책 혼합 방식을 사용합니다. 또한, 두 개의 경량 VLM으로 구성된 학습 가능한 래퍼를 통해 VLM 오버헤드를 줄이며, 오프라인 재귀적 공동 진화를 통해 시스템을 반복적으로 개선합니다. 실험 결과, RoboDojo 벤치마크에서 Reflex-RUA-Turbo는 높은 정확도를 달성하면서도 API 비용을 대폭 절감하였으며, Reflex-RUA-Flash는 뛰어난 실행 속도와 비용 효율성을 동시에 입증했습니다. 본 연구는 향후 프론티어 AI와 로보틱스 생태계에서 고비용 구조를 해결하고 실시간성을 확보하는 데 중요한 실무적 시사점을 제공합니다.", "summary_char_count": 585, "key_contributions": ["1.56만 개의 세부 태스크로 학습된 고속 월드액션 모델 기반의 고속-저속 정책 혼합 라우팅 설계", "두 개의 경량 VLM 학습 래퍼를 통한 VLM 실행 오버헤드 최소화 및 실시간 모니터링 구현", "오프라인 재귀적 공동 진화와 데이터 플라이휠을 통한 지속적인 에이전트 성능 개선"], "keywords": ["AI 에이전트", "로보틱스", "멀티모달", "효율화·경량화", "벤치마크"]}, {"arxiv_id": "2612.51119", "title_ko": "시뮬레이션과 실제 환경의 로봇 실패 재조합 학습을 위한 RoboITT", "title_en": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers", "authors_short": "Zengyi Wo, Yukang Cao, Shiyu Zhang, Zeyu Lou, Chengjing Yuan et al.", "affiliation": "", "category": "로보틱스", "published_iso": "2027-01-01T09:00:00+09:00", "published_date": "2027.01.01", "arxiv_url": "https://arxiv.org/abs/2612.51119", "pdf_url": "https://arxiv.org/pdf/2612.51119.pdf", "project_url": "https://wozengyi.github.io/RoboITT/", "github_url": "", "upvotes": 20, "github_stars": 0, "source": "both", "impact_score": 85, "editor_score": 83, "rank": 9, "placement": "standard", "editor_note": "로봇 실패를 예방과 복구 시점으로 분해해 재조합 학습함으로써 실전 환경에서의 VLA 정책 강건성을 효과적으로 높였습니다.", "one_line_takeaway": "로봇의 실패 사례를 사전 예방과 사후 복구 시점으로 나누어 재실행하고 학습함으로써 비전-언어-행동 정책의 성공률을 획기적으로 향상시킵니다.", "summary_ko": "비전-언어-행동 정책은 실패한 시행을 통해 취약점을 파악할 수 있으나 더 나은 행동에 대한 직접적인 시연 데이터를 얻기 어렵다는 한계가 있습니다. 이를 해결하기 위해 본 논문에서는 실패한 시행을 두 가지 시점으로 나누어 재실행하는 사후 학습 방법론인 RoboITT를 제안합니다. 프로액티브 테이크오버는 첫 번째 가시적인 오류 발생 이전에 예방을 가르치고 리액티브 테이크오버는 오류가 시작되는 시점에 복구를 학습시킵니다. 시뮬레이션에서는 동결된 정책이나 프로그램이 새로운 행동을 공급하고 하드웨어 환경에서는 정책이나 인간이 제어권을 넘겨받습니다. 재실행된 행동과 국소적 결함을 마스킹한 뒤 기존 시연 및 이전 교정 데이터와 함께 학습을 진행하며 업데이트된 정책으로 이를 반복합니다. 실험 결과, 50개의 RoboTwin 2.0 작업에서 두 차례의 라운드 만에 성공률이 크게 향상되었으며 다섯 가지 물리적 작업에서도 평균 성공률이 14%에서 84%까지 대폭 상승하는 뛰어난 성과를 기록하였습니다.", "summary_char_count": 499, "key_contributions": ["실패한 로봇 시행을 사전 예방과 사후 복구 시점으로 나누어 재실행하는 RoboITT 방법론 제안", "시뮬레이션과 실제 하드웨어 환경 모두에서 정책, 프로그램, 인간의 개입을 활용한 유연한 테이크오버 구현", "다양한 RoboTwin 2.0 작업과 실제 물리적 태스크 실험을 통해 로봇 정책의 성공률을 대폭 향상"], "keywords": ["로보틱스", "멀티모달", "학습·최적화", "벤치마크"]}, {"arxiv_id": "2612.48314", "title_ko": "통합 프로그래밍 표현을 활용한 전모달 컴파일 방법론", "title_en": "Compiling Omni-Modality via Unified Programmatic Representation", "authors_short": "Yanlin Li, Hongzhan Lin, Meng Luo, Mong-Li Lee, Wynne Hsu", "affiliation": "National University of Singapore", "category": "멀티모달", "published_iso": "2027-01-01T09:00:00+09:00", "published_date": "2027.01.01", "arxiv_url": "https://arxiv.org/abs/2612.48314", "pdf_url": "https://arxiv.org/pdf/2612.48314.pdf", "project_url": "https://omni-galaxies.github.io/UniPR/", "github_url": "https://github.com/Omni-Galaxies/UniPR", "upvotes": 9, "github_stars": 2, "source": "huggingface", "impact_score": 82, "editor_score": 82, "rank": 10, "placement": "standard", "editor_note": "이해와 생성을 단일 실행 가능 프로그램 표현으로 통합해 전모달 정렬과 제어성을 동시에 개선한 깔끔한 설계입니다.", "one_line_takeaway": "이해와 생성을 하나의 실행 가능한 프로그램으로 통합하여 전모달의 의미적 정렬과 제어 가능성을 높인 UniPR을 제안합니다.", "summary_ko": "최근 멀티모달 대형 언어모델은 임의의 모달리티 간 이해와 생성을 아우르는 전모달(omni-modality)로 진화하고 있습니다. 하지만 기존 통합 모델은 양측의 의미적 정렬이 부족하며, 에이전트 시스템은 프롬프트에 의존해 한계를 보입니다. 본 연구는 이해와 생성이 공유하는 단 하나의 실행 가능한 프로그램인 통합 프로그래밍 표현 UniPR을 제안합니다. UniPR의 선언적 계층은 사실, 개체, 관계, 시간별 이벤트를 명시하고, 실현 계층은 코드를 통해 각 모달리티로 이를 렌더링합니다. 사전 학습된 단일 멀티모달 모델을 활용해 입력을 프로그램으로 역컴파일하고, 이를 전모달 출력으로 컴파일하며, 턴에 걸쳐 수정하는 학습프리 시스템을 구축했습니다. 실험 결과에 따르면 UniPR은 전용 생성 모델을 갖춘 시스템과 대등한 수준의 의미적 품질을 달성했으며, 기존 통합 모델보다 더 강력한 시너지 효과를 보이며 모달리티 간 콘텐츠를 안정적으로 보존합니다. 결과적으로 실행 가능한 프로그램은 전모달을 위한 통합 표현으로 기능하여 멀티모달 생성을 더욱 투명하고 제어 가능하며 편집 가능하게 만듭니다.", "summary_char_count": 554, "key_contributions": ["이해와 생성을 연결하는 단일 실행 가능 프로그램인 UniPR 제안", "사실과 이벤트를 다루는 선언적 계층과 코드로 렌더링하는 실현 계층 도입", "학습이 필요 없는 시스템을 통해 전모달 콘텐츠의 투명성과 제어 가능성 확보"], "keywords": ["멀티모달", "전모달", "프로그램 표현", "콘텐츠 생성", "벤치마크"]}, {"arxiv_id": "2612.46057", "title_ko": "픽셀에서 사운드로: 네이티브 옴니모달 이해를 위한 NEO-Omni 모델", "title_en": "From Pixels to Sounds -- Towards Native Omni-Modal Understanding", "authors_short": "Ningning Wang, Zhiyuan Han, Wenwen Tong, Hewei Guo, Haiwen Diao et al.", "affiliation": "", "category": "멀티모달", "published_iso": "2026-12-31T09:00:00+09:00", "published_date": "2026.12.31", "arxiv_url": "https://arxiv.org/abs/2612.46057", "pdf_url": "https://arxiv.org/pdf/2612.46057.pdf", "project_url": "https://beierlab.github.io/NEO-Omni/", "github_url": "https://github.com/BeierLab/NEO-Omni", "upvotes": 9, "github_stars": 27, "source": "huggingface", "impact_score": 83, "editor_score": 81, "rank": 11, "placement": "standard", "editor_note": "오디오·비주얼·텍스트 토큰을 단일 백본에서 직접 처리해 네이티브 옴니모달 이해 구조의 통합 가능성을 확장했습니다.", "one_line_takeaway": "오디오, 비주얼, 텍스트 토큰을 단일 백본에서 통합 처리하는 네이티브 옴니모달 모델 NEO-Omni를 제안합니다.", "summary_ko": "기존 멀티모달 모델은 개별 모달리티 인코더에 의존하여 모달리티 간 세밀한 시간적 및 의미적 관계를 포착하는 데 한계가 있었습니다. 본 연구는 오디오, 비주얼, 텍스트 토큰 간의 교차 모달 상호작용이 인코더 없는 단일 백본 내에서 직접 발생하도록 설계된 네이티브 옴니모달 모델인 NEO-Omni를 소개합니다. 제안된 방법론은 오디오와 비디오 토큰을 시간 순서대로 인터리빙하고 확장된 Native RoPE를 적용하여 공통 타임라인에서 정렬합니다. 810억 개의 추가 학습 토큰을 활용한 점진적 학습 레시피를 통해 음성-텍스트 정렬부터 일반 오디오 이해 및 오디오-비주얼 추론까지 발전합니다. 2B와 9B 두 가지 규모로 평가된 NEO-Omni-9B는 10개의 오디오 및 오디오-비디오 벤치마크에서 인코더 없는 Gemma 4 12B Unified를 평균 9.58점 차이로 능가했습니다. 컴팩트한 NEO-Omni-2B 역시 8개의 벤치마크에서 우수한 성과를 보였으며, 이는 네이티브 옴니모달 아키텍처의 강력한 잠재력을 입증합니다.", "summary_char_count": 516, "key_contributions": ["인코더 없는 통합 백본을 통해 오디오, 비주얼, 텍스트 토큰의 직접적인 교차 모달 상호작용을 구현함", "오디오와 비디오 토큰을 시간 순서로 인터리빙하고 확장된 Native RoPE로 공통 타임라인에 정렬함", "점진적 학습 레시피를 적용하여 음성-텍스트 정렬부터 고도화된 오디오-비주얼 추론까지 성공적으로 학습함"], "keywords": ["멀티모달", "오디오-비주얼", "네이티브 아키텍처", "벤치마크"]}, {"arxiv_id": "2612.48018", "title_ko": "기억은 망각을 낳는다: LLM의 선행 간섭 해결을 위한 인출 유도 억제(RII) 메커니즘", "title_en": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs", "authors_short": "Arya Fayyazi, Saeid Shokoufa, Seyedarmin Azizi, Erfan Baghaei Portaghloo, Mehdi Kamal et al.", "affiliation": "University of Southern California", "category": "LLM·추론", "published_iso": "2027-01-01T09:00:00+09:00", "published_date": "2027.01.01", "arxiv_url": "https://arxiv.org/abs/2612.48018", "pdf_url": "https://arxiv.org/pdf/2612.48018.pdf", "project_url": "", "github_url": "", "upvotes": 1, "github_stars": 0, "source": "huggingface", "impact_score": 80, "editor_score": 79, "rank": 12, "placement": "standard", "editor_note": "인간 기억의 인출 유도 억제를 어텐션에 이식해 별도 학습 없이 LLM의 선행 간섭 문제를 완화한 독창적 접근입니다.", "one_line_takeaway": "인간의 기억 메커니즘에서 착안한 훈련 불필요 어텐션 수정 기법을 통해 대형 언어 모델의 선행 간섭 문제를 효과적으로 해결합니다.", "summary_ko": "텍스트 내에서 사실이 변경될 때 대형 언어 모델은 최신 값 대신 오래된 값을 출력하는 경향이 있으며, 사실이 자주 바뀔수록 이러한 선행 간섭 현상은 심해지고 단순 프롬프팅으로는 해결이 어렵습니다. 본 논문은 인간이 하나의 기억을 인출할 때 경쟁하는 다른 기억을 억제하는 현상에서 영감을 받아, 추가 학습이나 라벨 없이도 사전 훈련된 모델의 어텐션을 수정하는 인출 유도 억제(RII) 기법을 제안합니다. RII는 일부 어텐션 헤드가 현재 단어가 과거에 등장했을 때 그 뒤에 무엇이 왔는지를 참조하도록 만들고, 모델이 읽는 동안 헤드가 본 내용을 기록한 뒤 해당 내용에 대한 후속 어텐션을 낮추는 방식을 사용합니다. 실험 결과, 24번 업데이트된 리스트에서 Qwen2.5-7B의 정확도는 0.017에서 0.733으로, Qwen2.5-72B는 0.457에서 0.664로 크게 상승했습니다. 또한 수정된 사실에 대한 질문에서 테스트된 14개 모델 중 10개 모델의 성능이 최대 0.48까지 향상되었으며, 기존의 훈련 불필요 방법들의 성과를 상회했습니다. 다만 변경된 것과 유사한 유효 사실에도 영향이 갈 수 있다는 한계가 존재합니다.", "summary_char_count": 574, "key_contributions": ["인간의 인출 유도 억제 원리를 모방하여 추가 학습과 라벨이 필요 없는 RII 기법 제안", "키가 24번 업데이트되는 상황에서 Qwen2.5 모델군의 정확도를 대폭 향상", "패러프레이즈된 업데이트와 외부 벤치마크에서도 기존의 무훈련 방법들을 뛰어넘는 성능 입증"], "keywords": ["LLM 추론", "선행 간섭", "어텐션 메커니즘", "벤치마크"]}], "desk_reports": [{"desk_id": "ai_tech_videos", "desk_name": "AI 기술 영상", "agent_name": "AI 기술 영상 데스크 에이전트", "candidates_discovered": 3, "candidates_submitted": 1, "final_approved": 1, "desk_brief": "이번 주 AI 기술 영상 데스크에서는 프론티어 AI 모델의 보안 취약점 분석 및 사이버 공격 대응 아키텍처에 대한 심층 대담을 핵심으로 선별했습니다. 순수 AI 기술 엔지니어링 및 아키텍처 관점에서 실무적 가치가 높은 콘텐츠를 중점적으로 다루었습니다."}, {"desk_id": "ai_tech_papers", "desk_name": "AI 기술 논문", "agent_name": "AI 기술 논문 데스크 에이전트", "candidates_discovered": 45, "candidates_submitted": 13, "final_approved": 12, "desk_brief": "이번 주 AI 연구 데스크에서는 LLM 추론 및 에이전트 성능 극대화를 위한 듀얼 스피드 프레임워크와 비전-언어-액션 모델의 효율적 정렬 연구들이 주목받았습니다. 또한 멀티모달 월드 모델 및 로보틱스 분야의 최신 고도화 방법론들이 고르게 선정되었습니다."}], "dropped_items": [{"item_id": "2612.46643", "item_type": "paper", "title": "VividWorld: 텍스트 기반 탐색 가능 동적 3D 월드 생성 멀티에이전트 프레임워크", "source_name": "Alaya Lab", "drop_category": "quota", "reason": "지면 정원(12편) 초과로 탈락했습니다. 동적 3D 월드 생성의 응용 가치는 있으나 핵심 아키텍처·추론·제어 혁신 비중이 상대적으로 낮습니다."}]}</script>
+  <script>
+    const EDITION = JSON.parse(document.getElementById('edition-data').textContent);
+
+    const state = {
+      activeTab: 'videos',   // 'videos' | 'papers' | 'board'
+      search: '',
+      videoPlatform: 'all',  // 'all' | 'youtube' | 'x'
+      videoKeyword: null,
+      videoSort: 'rank',
+      paperCategory: 'all',
+      paperKeyword: null,
+      paperSort: 'rank',
+    };
+
+    const DROP_LABELS = {
+      non_technical: '비기술·규제·재앙론 탈락',
+      unverified_source: '비권위 소스 탈락',
+      duplicate: '중복 통합',
+      overlap: '주제 겹침',
+      lower_impact: '중요도 조정',
+      quota: '지면 정원',
+    };
+
+    function esc(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function countKeywords(items) {
+      const map = new Map();
+      for (const item of items || []) {
+        for (const kw of item.keywords || []) {
+          const clean = kw.trim();
+          if (!clean) continue;
+          map.set(clean, (map.get(clean) || 0) + 1);
+        }
+      }
+      return Array.from(map.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    }
+
+    function countCategories(papers) {
+      const map = new Map();
+      for (const p of papers || []) {
+        const c = (p.category || '기타').trim();
+        map.set(c, (map.get(c) || 0) + 1);
+      }
+      return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
+    }
+
+    function renderTopics(topics) {
+      if (!topics || !topics.length) return '';
+      return `<ul class="topics-list">${
+        topics.map(t => `
+          <li>
+            <a class="ts-link" href="${esc(t.url)}" target="_blank" rel="noopener">[${esc(t.timestamp)}]</a>
+            <span>${esc(t.topic)}</span>
+          </li>
+        `).join('')
+      }</ul>`;
+    }
+
+    function renderThumb(v) {
+      if (v.thumbnail) {
+        return `
+          <a class="thumb-wrap" href="${esc(v.url)}" target="_blank" rel="noopener">
+            <img src="${esc(v.thumbnail)}" alt="${esc(v.headline)}" loading="lazy" />
+            ${v.duration_label ? `<span class="duration-tag">${esc(v.duration_label)}</span>` : ''}
+          </a>
+        `;
+      }
+      return `
+        <a class="thumb-wrap" href="${esc(v.url)}" target="_blank" rel="noopener">
+          <div class="x-poster">
+            <div class="x-poster-mark">𝕏 VIDEO</div>
+            <div class="x-poster-sub">${esc(v.channel_name)}</div>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderPlatformBadge(platform) {
+      if (platform === 'x') {
+        return `<span class="platform-badge x">𝕏 (Twitter)</span>`;
+      }
+      return `<span class="platform-badge yt">YouTube</span>`;
+    }
+
+    function renderLeadVideoCard(v) {
+      if (!v) return '';
+      return `
+        <article class="lead-card">
+          <div class="lead-badge">
+            <span class="badge-pill" style="background:#990F3D;">FRONT PAGE LEAD STORY</span>
+            ${renderPlatformBadge(v.platform)}
+            <span class="badge-pill" style="background:#0D7680;">Tier ${esc(v.authority_tier)}</span>
+          </div>
+          ${renderThumb(v)}
+          <a href="${esc(v.url)}" target="_blank" rel="noopener">
+            <h2 class="lead-headline">${esc(v.headline)}</h2>
+          </a>
+          <p class="subheadline">${esc(v.subheadline)}</p>
+          <div class="meta-row">
+            <strong>${esc(v.speaker_or_institution)}</strong>
+            <span>· ${esc(v.channel_name)}</span>
+            <span>· ${esc(v.published_date)}</span>
+            <span class="score-chip">에디터 ${v.editor_score}점 / 영향력 ${v.impact_score}점</span>
+          </div>
+          <p class="summary-text">${esc(v.executive_summary)}</p>
+          ${v.key_takeaway ? `<div class="takeaway-box"><strong>핵심 시사점:</strong> ${esc(v.key_takeaway)}</div>` : ''}
+          ${v.editor_note ? `<div class="editor-callout"><strong>에디터 한줄평:</strong> ${esc(v.editor_note)}</div>` : ''}
+          ${renderTopics(v.key_topics)}
+          ${v.selection_reason ? `<div class="agent-reason"><strong>선별 사유:</strong> ${esc(v.selection_reason)}</div>` : ''}
+        </article>
+      `;
+    }
+
+    function renderHighlightVideoCard(v) {
+      return `
+        <article class="highlight-card">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            ${renderPlatformBadge(v.platform)}
+            <span class="score-chip" style="font-size:11px;">에디터 ${v.editor_score}점</span>
+            <span style="font-family:var(--font-sans); font-size:11.5px; color:var(--ft-muted);">${esc(v.speaker_or_institution)} · ${esc(v.published_date)}</span>
+          </div>
+          <div class="highlight-top">
+            ${renderThumb(v)}
+            <div>
+              <a href="${esc(v.url)}" target="_blank" rel="noopener">
+                <h3 class="highlight-headline">${esc(v.headline)}</h3>
+              </a>
+              <p class="summary-text" style="font-size:13.5px; margin-top:5px;">${esc(v.executive_summary)}</p>
+            </div>
+          </div>
+          ${v.editor_note ? `<div class="editor-callout" style="font-size:12px;"><strong>에디터:</strong> ${esc(v.editor_note)}</div>` : ''}
+          ${renderTopics((v.key_topics || []).slice(0, 3))}
+        </article>
+      `;
+    }
+
+    function renderVideoArticleCard(v) {
+      return `
+        <article class="article-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <span class="badge-pill" style="background:#0D7680;">#${v.rank}</span>
+              ${renderPlatformBadge(v.platform)}
+              <span class="score-chip">에디터 ${v.editor_score}점 · 영향력 ${v.impact_score}점</span>
+            </div>
+            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">${esc(v.published_date)}</span>
+          </div>
+          ${renderThumb(v)}
+          <a href="${esc(v.url)}" target="_blank" rel="noopener">
+            <h3 class="article-headline">${esc(v.headline)}</h3>
+          </a>
+          <p class="subheadline" style="font-size:14px;">${esc(v.subheadline)}</p>
+          <div class="meta-row">
+            <strong>${esc(v.speaker_or_institution)}</strong>
+            <span class="score-chip" style="background:#262A33; color:#FFF8F2; border-color:#262A33;">Tier ${esc(v.authority_tier)}</span>
+            <span>· ${esc(v.channel_name)}</span>
+            ${v.authority_match ? `<span>· ${esc(v.authority_match)}</span>` : ''}
+          </div>
+          <p class="summary-text">${esc(v.executive_summary)}</p>
+          ${v.key_takeaway ? `<div class="takeaway-box"><strong>핵심 시사점:</strong> ${esc(v.key_takeaway)}</div>` : ''}
+          ${v.editor_note ? `<div class="editor-callout"><strong>에디터 한줄평:</strong> ${esc(v.editor_note)}</div>` : ''}
+          ${renderTopics(v.key_topics)}
+          <div class="keywords-row">
+            ${(v.keywords || []).map(k => `<button type="button" class="kw-tag ${state.videoKeyword === k ? 'active' : ''}" data-vkw="${esc(k)}">#${esc(k)}</button>`).join('')}
+          </div>
+          ${v.selection_reason ? `<div class="agent-reason"><strong>데스크 선별 사유:</strong> ${esc(v.selection_reason)}</div>` : ''}
+        </article>
+      `;
+    }
+
+    function renderPaperCard(p) {
+      const contribs = (p.key_contributions || []).length
+        ? `<ul class="paper-contribs">${p.key_contributions.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`
+        : '';
+      return `
+        <article class="paper-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              ${p.placement === 'featured' ? `<span class="badge-pill" style="background:#990F3D;">편집장 핵심 #${p.rank}</span>` : `<span class="badge-pill" style="background:#262A33;">#${p.rank}</span>`}
+              <span class="badge-pill" style="background:#0D7680;">${esc(p.category)}</span>
+              <span class="score-chip">arXiv:${esc(p.arxiv_id)}</span>
+              <span class="score-chip">편집장 ${p.editor_score}점</span>
+              ${p.upvotes > 0 ? `<span class="score-chip">▲ ${p.upvotes}</span>` : ''}
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="char-badge">${p.summary_char_count}자 / 1,000자</span>
+              <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">${esc(p.published_date)}</span>
+            </div>
+          </div>
+
+          <a href="${esc(p.arxiv_url)}" target="_blank" rel="noopener">
+            <h3 class="paper-title-ko">${esc(p.title_ko)}</h3>
+          </a>
+          <div class="paper-title-en">${esc(p.title_en)}</div>
+
+          <div class="meta-row">
+            ${p.affiliation ? `<strong>${esc(p.affiliation)}</strong><span>·</span>` : ''}
+            <span>${esc(p.authors_short)}</span>
+          </div>
+
+          ${p.one_line_takeaway ? `<div class="takeaway-box"><strong>핵심 의의:</strong> ${esc(p.one_line_takeaway)}</div>` : ''}
+          ${p.editor_note ? `<div class="editor-callout"><strong>편집장 한줄평:</strong> ${esc(p.editor_note)}</div>` : ''}
+
+          <p class="paper-summary">${esc(p.summary_ko)}</p>
+
+          ${contribs}
+
+          <div class="keywords-row">
+            ${(p.keywords || []).map(k => `<button type="button" class="kw-tag ${state.paperKeyword === k ? 'active' : ''}" data-pkw="${esc(k)}">#${esc(k)}</button>`).join('')}
+          </div>
+
+          <div class="paper-links">
+            <a class="paper-link-btn primary" href="${esc(p.arxiv_url)}" target="_blank" rel="noopener">arXiv 원문 보기 →</a>
+            <a class="paper-link-btn" href="${esc(p.pdf_url)}" target="_blank" rel="noopener">PDF 다운로드</a>
+            ${p.github_url ? `<a class="paper-link-btn" href="${esc(p.github_url)}" target="_blank" rel="noopener">GitHub${p.github_stars ? ' ★' + p.github_stars : ''}</a>` : ''}
+            ${p.project_url ? `<a class="paper-link-btn" href="${esc(p.project_url)}" target="_blank" rel="noopener">Project Page</a>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEditorialNote() {
+      return `
+        <section class="editorial-box">
+          <div class="editorial-header">
+            <span class="editorial-label">AI TECH EDITOR-IN-CHIEF'S WEEKLY NOTE · 총괄 편집장의 말</span>
+            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">AI 기술 영상 데스크 + AI 기술 논문 데스크 통합 사설</span>
+          </div>
+          <p class="editorial-text">${esc(EDITION.editors_note)}</p>
+          ${EDITION.coordination_summary ? `<div class="coordination-note"><strong>편집회의 조율 요약:</strong> ${esc(EDITION.coordination_summary)}</div>` : ''}
+        </section>
+      `;
+    }
+
+    function renderBoardTab() {
+      const rows = (EDITION.desk_reports || []).map(rep => `
+        <tr>
+          <td><strong style="color:var(--ft-oxford);">${esc(rep.desk_name)}</strong></td>
+          <td>${esc(rep.agent_name)}</td>
+          <td>${rep.candidates_discovered}편</td>
+          <td>${rep.candidates_submitted}편</td>
+          <td><strong>${rep.final_approved}편</strong></td>
+          <td>${esc(rep.desk_brief)}</td>
+        </tr>
+      `).join('');
+
+      const dropped = EDITION.dropped_items || [];
+      const droppedHtml = dropped.length
+        ? dropped.map(d => `
+            <div class="dropped-item">
+              <div>
+                <span class="drop-badge">${esc(DROP_LABELS[d.drop_category] || d.drop_category)}</span>
+                <span class="score-chip" style="margin-left:4px;">${d.item_type === 'video' ? '영상' : '논문'}</span>
+                <strong style="margin-left:6px;">${esc(d.title)}</strong>
+                <span style="color:var(--ft-muted); margin-left:6px;">(${esc(d.source_name)})</span>
+              </div>
+              <div style="color:var(--ft-muted);">${esc(d.reason)}</div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">이번 호에서는 보류/탈락된 초안이 없습니다.</div>`;
+
+      return renderEditorialNote() + `
+        <section class="board-section">
+          <div class="editorial-label" style="color:var(--ft-slate);">EDITORIAL BOARD TRANSPARENCY REPORT</div>
+          <h2 class="section-title" style="margin-top:4px;">AI 기술 편집회의 조율 및 심사 리포트</h2>
+          <p style="font-family:var(--font-sans); font-size:13.5px; color:var(--ft-muted); margin-top:4px;">
+            영상 데스크 에이전트와 논문 데스크 에이전트가 선별 제출한 초안을 AI 기술 총괄 편집장 에이전트가 순수 기술 기준과 중요도로 최종 심사·배치한 내역입니다.
+          </p>
+          <table class="board-table">
+            <thead>
+              <tr>
+                <th>데스크</th>
+                <th>담당 에이전트</th>
+                <th>후보 탐색</th>
+                <th>에이전트 선별 제출</th>
+                <th>편집장 최종 채택</th>
+                <th>데스크 주간 동향</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <h3 style="font-family:var(--font-serif); font-size:18px; margin-bottom:10px;">보류 · 비기술 탈락 내역 (${dropped.length}건)</h3>
+          <div class="dropped-list">${droppedHtml}</div>
+        </section>
+      `;
+    }
+
+    function renderVideosTab() {
+      const allVideos = EDITION.videos || [];
+      const ytCount = allVideos.filter(v => v.platform === 'youtube').length;
+      const xCount = allVideos.filter(v => v.platform === 'x').length;
+      const kwCounts = countKeywords(allVideos);
+
+      const filtered = allVideos.filter(v => {
+        if (state.videoPlatform !== 'all' && v.platform !== state.videoPlatform) return false;
+        if (state.videoKeyword && !(v.keywords || []).includes(state.videoKeyword)) return false;
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          const hay = [
+            v.headline, v.subheadline, v.executive_summary, v.channel_name,
+            v.speaker_or_institution, v.original_title, v.editor_note,
+            ...(v.keywords || []),
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sorted = [...filtered];
+      if (state.videoSort === 'editor_score') {
+        sorted.sort((a, b) => b.editor_score - a.editor_score || a.rank - b.rank);
+      } else if (state.videoSort === 'newest') {
+        sorted.sort((a, b) => b.published_iso.localeCompare(a.published_iso));
+      } else if (state.videoSort === 'views') {
+        sorted.sort((a, b) => b.view_count - a.view_count);
+      } else {
+        sorted.sort((a, b) => a.rank - b.rank);
+      }
+
+      const hasFilter = Boolean(state.search.trim() || state.videoPlatform !== 'all' || state.videoKeyword);
+
+      let html = renderEditorialNote();
+      html += `
+        <div class="filter-panel">
+          <div class="filter-row">
+            <span class="filter-label">플랫폼 필터</span>
+            <button type="button" class="filter-pill cat-pill ${state.videoPlatform === 'all' ? 'active' : ''}" data-vplat="all">전체 <span class="filter-count">(${allVideos.length})</span></button>
+            <button type="button" class="filter-pill cat-pill ${state.videoPlatform === 'youtube' ? 'active' : ''}" data-vplat="youtube">YouTube <span class="filter-count">(${ytCount})</span></button>
+            <button type="button" class="filter-pill cat-pill ${state.videoPlatform === 'x' ? 'active' : ''}" data-vplat="x">𝕏 (Twitter) <span class="filter-count">(${xCount})</span></button>
+          </div>
+          ${kwCounts.length ? `
+          <div class="filter-row">
+            <span class="filter-label">키워드 필터</span>
+            <button type="button" class="filter-pill ${state.videoKeyword === null ? 'active' : ''}" data-vkw="">전체 보기</button>
+            ${kwCounts.slice(0, 18).map(([kw, cnt]) => `
+              <button type="button" class="filter-pill ${state.videoKeyword === kw ? 'active' : ''}" data-vkw="${esc(kw)}">#${esc(kw)} <span class="filter-count">(${cnt})</span></button>
+            `).join('')}
+          </div>` : ''}
+        </div>
+      `;
+
+      if (hasFilter) {
+        html += `
+          <div class="active-filter-banner">
+            <span>필터 적용 결과: <strong>${sorted.length}편</strong> / 전체 ${allVideos.length}편</span>
+            <button type="button" class="reset-btn" id="reset-video-filters">필터 초기화</button>
+          </div>
+        `;
+      }
+
+      if (!hasFilter && EDITION.lead_video) {
+        html += `
+          <section class="front-page">
+            <div>${renderLeadVideoCard(EDITION.lead_video)}</div>
+            <div class="highlights-col">
+              <div class="highlights-header">FRONT PAGE HIGHLIGHTS · 이번 주 핵심 AI 연사 대담</div>
+              ${(EDITION.front_highlights || []).map(renderHighlightVideoCard).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      html += `
+        <section>
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2 class="section-title">AI 기술 영상</h2>
+              <span class="section-title-en">AI TECHNICAL VIDEOS &amp; LECTURES</span>
+            </div>
+            <div class="section-funnel">
+              후보 ${EDITION.stats.videos_discovered}편 (YouTube ${EDITION.stats.yt_discovered} · X ${EDITION.stats.x_discovered}) → 편집장 최종 <strong>${EDITION.stats.videos_approved}</strong>편
+            </div>
+          </div>
+          ${EDITION.video_desk_brief ? `<div class="desk-brief-box"><strong>AI 기술 영상 데스크 브리프:</strong> ${esc(EDITION.video_desk_brief)}</div>` : ''}
+          ${sorted.length
+            ? `<div class="articles-grid">${sorted.map(renderVideoArticleCard).join('')}</div>`
+            : `<div class="empty-state">선택한 필터 조건에 해당하는 AI 기술 영상이 없습니다.</div>`
+          }
+        </section>
+      `;
+      return html;
+    }
+
+    function renderPapersTab() {
+      const allPapers = EDITION.papers || [];
+      const catCounts = countCategories(allPapers);
+      const kwCounts = countKeywords(allPapers);
+
+      const filtered = allPapers.filter(p => {
+        if (state.paperCategory !== 'all' && p.category !== state.paperCategory) return false;
+        if (state.paperKeyword && !(p.keywords || []).includes(state.paperKeyword)) return false;
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          const hay = [
+            p.title_ko, p.title_en, p.summary_ko, p.one_line_takeaway,
+            p.authors_short, p.affiliation, p.category, p.arxiv_id,
+            ...(p.keywords || []),
+            ...(p.key_contributions || []),
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sorted = [...filtered];
+      if (state.paperSort === 'newest') {
+        sorted.sort((a, b) => b.published_iso.localeCompare(a.published_iso));
+      } else if (state.paperSort === 'upvotes') {
+        sorted.sort((a, b) => b.upvotes - a.upvotes || b.editor_score - a.editor_score);
+      } else if (state.paperSort === 'impact') {
+        sorted.sort((a, b) => b.editor_score - a.editor_score || a.rank - b.rank);
+      } else {
+        sorted.sort((a, b) => a.rank - b.rank);
+      }
+
+      const hasFilter = Boolean(state.search.trim() || state.paperCategory !== 'all' || state.paperKeyword);
+
+      let html = renderEditorialNote();
+      html += `
+        <div class="filter-panel">
+          <div class="filter-row">
+            <span class="filter-label">분야 필터</span>
+            <button type="button" class="filter-pill cat-pill ${state.paperCategory === 'all' ? 'active' : ''}" data-pcat="all">전체 분야 <span class="filter-count">(${allPapers.length})</span></button>
+            ${catCounts.map(([cat, cnt]) => `
+              <button type="button" class="filter-pill cat-pill ${state.paperCategory === cat ? 'active' : ''}" data-pcat="${esc(cat)}">${esc(cat)} <span class="filter-count">(${cnt})</span></button>
+            `).join('')}
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">키워드 필터</span>
+            <button type="button" class="filter-pill ${state.paperKeyword === null ? 'active' : ''}" data-pkw="">전체 키워드</button>
+            ${kwCounts.map(([kw, cnt]) => `
+              <button type="button" class="filter-pill ${state.paperKeyword === kw ? 'active' : ''}" data-pkw="${esc(kw)}">#${esc(kw)} <span class="filter-count">(${cnt})</span></button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      if (hasFilter) {
+        html += `
+          <div class="active-filter-banner">
+            <span>논문 필터 결과: <strong>${sorted.length}편</strong> / 전체 ${allPapers.length}편
+              ${state.paperCategory !== 'all' ? ` · 분야: <strong>${esc(state.paperCategory)}</strong>` : ''}
+              ${state.paperKeyword ? ` · 키워드: <strong>#${esc(state.paperKeyword)}</strong>` : ''}
+            </span>
+            <button type="button" class="reset-btn" id="reset-paper-filters">필터 초기화</button>
+          </div>
+        `;
+      }
+
+      html += `
+        <section>
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2 class="section-title">주간 AI 기술 논문 브리프</h2>
+              <span class="section-title-en">AI RESEARCH PAPERS (1,000자 이내 요약)</span>
+            </div>
+            <div class="section-funnel">
+              후보 ${EDITION.stats.papers_discovered}편 (HF Daily Papers · arXiv) → 최종 <strong>${EDITION.stats.papers_approved}</strong>편
+            </div>
+          </div>
+          ${EDITION.paper_desk_brief ? `<div class="desk-brief-box"><strong>논문 데스크 브리프:</strong> ${esc(EDITION.paper_desk_brief)}</div>` : ''}
+          ${sorted.length
+            ? `<div class="papers-grid">${sorted.map(renderPaperCard).join('')}</div>`
+            : `<div class="empty-state">선택한 키워드 또는 검색 조건에 해당하는 논문이 없습니다.</div>`
+          }
+        </section>
+      `;
+      return html;
+    }
+
+    function syncSortSelect() {
+      const sel = document.getElementById('sort-select');
+      const searchInput = document.getElementById('search-input');
+      const ctrlWrap = document.querySelector('.nav-controls');
+      if (state.activeTab === 'board') {
+        if (ctrlWrap) ctrlWrap.style.visibility = 'hidden';
+        return;
+      }
+      if (ctrlWrap) ctrlWrap.style.visibility = 'visible';
+      if (state.activeTab === 'videos') {
+        searchInput.placeholder = '연사·기술 키워드 검색...';
+        sel.innerHTML = `
+          <option value="rank">편집장 중요도순</option>
+          <option value="editor_score">편집장 평점순</option>
+          <option value="newest">최신순</option>
+          <option value="views">조회수순</option>
+        `;
+        sel.value = state.videoSort;
+      } else {
+        searchInput.placeholder = '논문 제목·저자·기관·키워드 검색...';
+        sel.innerHTML = `
+          <option value="rank">편집장 중요도순</option>
+          <option value="impact">편집장 평점순</option>
+          <option value="newest">최신 발행순</option>
+          <option value="upvotes">커뮤니티 추천순</option>
+        `;
+        sel.value = state.paperSort;
+      }
+    }
+
+    function renderNavTabs() {
+      const tabs = [
+        { id: 'videos', label: `AI 기술 영상 (${EDITION.stats.videos_approved})` },
+        { id: 'papers', label: `AI 기술 논문 (${EDITION.stats.papers_approved})` },
+        { id: 'board', label: `편집회의 리포트` },
+      ];
+      const wrap = document.getElementById('nav-tabs');
+      wrap.innerHTML = tabs.map(t => `
+        <button type="button" class="nav-tab ${state.activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">${esc(t.label)}</button>
+      `).join('');
+      wrap.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          state.search = '';
+          document.getElementById('search-input').value = '';
+          syncSortSelect();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function bindDynamicControls() {
+      document.querySelectorAll('[data-vplat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.videoPlatform = btn.dataset.vplat;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-vkw]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.vkw;
+          state.videoKeyword = val ? (state.videoKeyword === val ? null : val) : null;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-pcat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.paperCategory = btn.dataset.pcat;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-pkw]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.pkw;
+          state.paperKeyword = val ? (state.paperKeyword === val ? null : val) : null;
+          render();
+        });
+      });
+      const rv = document.getElementById('reset-video-filters');
+      if (rv) rv.addEventListener('click', () => {
+        state.videoPlatform = 'all';
+        state.videoKeyword = null;
+        state.search = '';
+        document.getElementById('search-input').value = '';
+        render();
+      });
+      const rp = document.getElementById('reset-paper-filters');
+      if (rp) rp.addEventListener('click', () => {
+        state.paperCategory = 'all';
+        state.paperKeyword = null;
+        state.search = '';
+        document.getElementById('search-input').value = '';
+        render();
+      });
+    }
+
+    function render() {
+      renderNavTabs();
+      const root = document.getElementById('app-root');
+      if (state.activeTab === 'videos') root.innerHTML = renderVideosTab();
+      else if (state.activeTab === 'papers') root.innerHTML = renderPapersTab();
+      else root.innerHTML = renderBoardTab();
+      bindDynamicControls();
+    }
+
+    document.getElementById('pub-title').textContent = EDITION.publication_title;
+    document.getElementById('pub-sub').textContent = EDITION.publication_subtitle;
+    document.getElementById('edition-headline').textContent = EDITION.edition_headline;
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      render();
+    });
+    document.getElementById('sort-select').addEventListener('change', e => {
+      if (state.activeTab === 'videos') state.videoSort = e.target.value;
+      else state.paperSort = e.target.value;
+      render();
+    });
+
+    syncSortSelect();
+    render();
+  </script>
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      var labelFt = document.getElementById('label-ft');
+      var labelWsj = document.getElementById('label-wsj');
+      function syncLinks(mode) {
+        document.querySelectorAll('.edition-switcher-link').forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?theme=' + mode);
+        });
+      }
+      function applyTheme(t) {
+        var mode = t === 'wsj' ? 'wsj' : 'ft';
+        htmlEl.setAttribute('data-theme', mode);
+        if (toggle) toggle.checked = (mode === 'wsj');
+        if (labelFt) labelFt.classList.toggle('active', mode === 'ft');
+        if (labelWsj) labelWsj.classList.toggle('active', mode === 'wsj');
+        syncLinks(mode);
+        try { localStorage.setItem('yc_theme', mode); } catch (e) {}
+      }
+      var urlTheme = new URLSearchParams(window.location.search).get('theme');
+      applyTheme(urlTheme || htmlEl.getAttribute('data-theme') || 'ft');
+      if (toggle) toggle.addEventListener('change', function () { applyTheme(toggle.checked ? 'wsj' : 'ft'); });
+      if (labelFt) labelFt.addEventListener('click', function () { applyTheme('ft'); });
+      if (labelWsj) labelWsj.addEventListener('click', function () { applyTheme('wsj'); });
+
+      var fsDec = document.getElementById('fs-dec');
+      var fsInc = document.getElementById('fs-inc');
+      var fsVal = document.getElementById('fs-val');
+      var fsTargets = document.querySelectorAll('body > :not(.edition-switcher):not(.top-bar):not(script)');
+      var FS_MIN = 80, FS_MAX = 150, FS_STEP = 10, currentFs = 100;
+      try {
+        var savedFs = parseInt(localStorage.getItem('yc_font_scale') || '100', 10);
+        if (!isNaN(savedFs) && savedFs >= FS_MIN && savedFs <= FS_MAX) currentFs = savedFs;
+      } catch (e) {}
+      function applyFontScale(pct) {
+        currentFs = Math.max(FS_MIN, Math.min(FS_MAX, Math.round(pct / FS_STEP) * FS_STEP));
+        var z = (currentFs / 100).toFixed(2);
+        fsTargets.forEach(function (el) { el.style.zoom = (currentFs === 100) ? '' : z; });
+        if (fsVal) fsVal.textContent = currentFs + '%';
+        if (fsDec) fsDec.disabled = (currentFs <= FS_MIN);
+        if (fsInc) fsInc.disabled = (currentFs >= FS_MAX);
+        try { localStorage.setItem('yc_font_scale', String(currentFs)); } catch (e) {}
+      }
+      applyFontScale(currentFs);
+      if (fsDec) fsDec.addEventListener('click', function () { applyFontScale(currentFs - FS_STEP); });
+      if (fsInc) fsInc.addEventListener('click', function () { applyFontScale(currentFs + FS_STEP); });
+      if (fsVal) fsVal.addEventListener('click', function () { applyFontScale(100); });
+    })();
+  </script>
+</body>
+</html>

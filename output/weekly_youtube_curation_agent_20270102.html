@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="ft">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE WEEKLY EDITORIAL BRIEFING — 경제 · 지정학 · AI 산업 큐레이션 브리프</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yc_theme');
+        if (saved === 'wsj' || saved === 'ft') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Gothic+A1:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5,700;0,5..1200,87.5,900&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    html[data-theme="ft"] {
+      --ft-paper: #FFF1E5;
+      --ft-paper-light: #FFF8F2;
+      --ft-wheat: #F2DFCE;
+      --ft-wheat-dark: #E6D0BC;
+      --ft-ink: #1A1816;
+      --ft-body: #33302E;
+      --ft-muted: #66605C;
+      --ft-rule: #CCC1B7;
+      --ft-rule-dark: #33302E;
+      --ft-claret: #990F3D;
+      --ft-claret-soft: #F7DFE6;
+      --ft-oxford: #0D7680;
+      --ft-oxford-soft: #DCEEEF;
+      --ft-slate: #262A33;
+      --ft-gold: #8A6518;
+      --ft-cobalt: #2E5A88;
+
+      --font-display: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
+      --font-serif: 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--ft-paper);
+      color: var(--ft-body);
+      font-family: var(--font-serif);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Edition Switcher Bar (shared across Hub & Editions) */
+    .edition-switcher {
+      background-color: #1A1D24;
+      border-bottom: 1px solid #3A3F4B;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 0 20px;
+    }
+
+    .edition-switcher-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .edition-switcher-brand {
+      color: #CCC1B7;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11px;
+      padding: 9px 0;
+    }
+
+    .edition-switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .edition-switcher-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .edition-switcher-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .edition-switcher-link {
+      color: #D8CFC7;
+      text-decoration: none;
+      padding: 9px 14px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .edition-switcher-link:hover {
+      color: #FFF1E5;
+      background-color: rgba(255, 241, 229, 0.08);
+    }
+
+    .edition-switcher-link.active {
+      color: #FFF1E5;
+      font-weight: 700;
+      border-bottom-color: var(--ft-claret);
+      background-color: rgba(153, 15, 61, 0.22);
+    }
+
+    @media print {
+      .edition-switcher, .top-bar {
+        display: none !important;
+      }
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      background: var(--ft-slate);
+      color: #F2DFCE;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 8px 20px;
+      border-bottom: 2px solid var(--ft-claret);
+    }
+    .top-bar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pipeline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 241, 229, 0.12);
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .pipeline-pill strong { color: #FFF8F2; }
+
+    /* Masthead */
+    .masthead {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 26px 20px 18px;
+      text-align: center;
+      border-bottom: 4px double var(--ft-rule-dark);
+    }
+    .masthead-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ft-claret);
+      margin-bottom: 6px;
+    }
+    .masthead-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.2vw, 52px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--ft-ink);
+      line-height: 1.1;
+    }
+    .masthead-sub {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ft-muted);
+      margin-top: 8px;
+    }
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+    }
+    .edition-banner {
+      margin-top: 14px;
+      padding: 12px 18px;
+      background: var(--ft-wheat);
+      border-top: 1px solid var(--ft-rule-dark);
+      border-bottom: 1px solid var(--ft-rule-dark);
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 2.2vw, 25px);
+      font-weight: 900;
+      color: var(--ft-ink);
+    }
+
+    /* Sticky Section Nav + Filter Toolbar */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 241, 229, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--ft-rule);
+    }
+    .nav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-tab {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { border-color: var(--ft-ink); }
+    .nav-tab.active {
+      background: var(--ft-slate);
+      color: #FFF8F2;
+      border-color: var(--ft-slate);
+    }
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input, .sort-select {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 6px 10px;
+      border: 1px solid var(--ft-rule);
+      background: var(--ft-paper-light);
+      color: var(--ft-ink);
+    }
+    .search-input { width: 220px; }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    /* Editor's Note Box */
+    .editorial-box {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-left: 5px solid var(--ft-claret);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .editorial-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .editorial-label {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ft-claret);
+    }
+    .editorial-text {
+      font-size: 15.5px;
+      color: var(--ft-ink);
+      line-height: 1.78;
+      margin-bottom: 12px;
+    }
+    .coordination-note {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ft-muted);
+      background: var(--ft-wheat);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+    }
+    .theme-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid var(--ft-rule-dark);
+      background: transparent;
+      color: var(--ft-ink);
+      cursor: pointer;
+    }
+    .theme-pill.active, .theme-pill:hover {
+      background: var(--ft-claret);
+      border-color: var(--ft-claret);
+      color: #FFF8F2;
+    }
+
+    /* Front Page Layout */
+    .front-page {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      padding-bottom: 30px;
+      margin-bottom: 34px;
+      border-bottom: 3px double var(--ft-rule-dark);
+    }
+    @media (max-width: 980px) {
+      .front-page { grid-template-columns: 1fr; }
+    }
+
+    .lead-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .badge-pill {
+      padding: 3px 8px;
+      color: #FFF8F2;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #1A1816;
+      border: 1px solid var(--ft-rule);
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .thumb-wrap:hover img { transform: scale(1.03); }
+    .duration-tag {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(26, 24, 22, 0.88);
+      color: #FFF8F2;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+    }
+    .lead-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--ft-ink);
+    }
+    .lead-headline:hover { color: var(--ft-claret); }
+    .subheadline {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ft-muted);
+      line-height: 1.5;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ft-wheat-dark);
+    }
+    .score-chip {
+      background: var(--ft-wheat);
+      color: var(--ft-ink);
+      font-weight: 700;
+      padding: 2px 7px;
+      border: 1px solid var(--ft-rule);
+    }
+    .summary-text {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--ft-body);
+    }
+    .takeaway-box {
+      background: var(--ft-wheat);
+      border-left: 3px solid var(--ft-oxford);
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ft-ink);
+    }
+    .editor-callout {
+      background: var(--ft-claret-soft);
+      border-left: 3px solid var(--ft-claret);
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: #4A0D22;
+    }
+    .agent-reason {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      padding-top: 6px;
+      border-top: 1px dashed var(--ft-rule);
+    }
+
+    /* Timestamp Topics */
+    .topics-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .topics-list li {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .ts-link {
+      flex-shrink: 0;
+      font-family: 'Consolas', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ft-oxford);
+      background: var(--ft-oxford-soft);
+      padding: 1px 6px;
+      border: 1px solid rgba(13, 118, 128, 0.25);
+    }
+    .ts-link:hover {
+      background: var(--ft-oxford);
+      color: #FFF8F2;
+    }
+
+    /* Front Page Highlights Column */
+    .highlights-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .highlights-header {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ft-ink);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--ft-ink);
+    }
+    .highlight-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .highlight-top {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 560px) {
+      .highlight-top { grid-template-columns: 1fr; }
+    }
+    .highlight-headline {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ft-ink);
+    }
+    .highlight-headline:hover { color: var(--ft-claret); }
+
+    /* Newspaper Sections */
+    .section-block {
+      margin-bottom: 42px;
+    }
+    .section-header {
+      border-top: 4px solid var(--ft-claret);
+      border-bottom: 1px solid var(--ft-rule-dark);
+      padding: 12px 0 10px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ft-ink);
+    }
+    .section-title-en {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ft-muted);
+    }
+    .section-funnel {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+    }
+    .desk-brief-box {
+      background: var(--ft-wheat);
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ft-ink);
+      border-left: 4px solid var(--ft-slate);
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .articles-grid { grid-template-columns: 1fr; }
+    }
+    .article-card {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .article-headline {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ft-ink);
+    }
+    .article-headline:hover { color: var(--ft-claret); }
+    .keywords-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .kw-tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 2px 8px;
+      background: var(--ft-wheat);
+      color: var(--ft-body);
+      border: 1px solid var(--ft-wheat-dark);
+    }
+    .reassigned-tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      background: #EFE3C8;
+      color: #6B4D0F;
+      border: 1px solid #D4B97B;
+    }
+
+    /* Editorial Board Report */
+    .board-section {
+      background: var(--ft-paper-light);
+      border: 1px solid var(--ft-rule);
+      border-top: 4px solid var(--ft-slate);
+      padding: 22px 24px;
+      margin-top: 24px;
+    }
+    .board-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      margin: 14px 0 22px;
+    }
+    .board-table th, .board-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--ft-rule);
+      text-align: left;
+    }
+    .board-table th {
+      background: var(--ft-wheat);
+      font-weight: 700;
+      color: var(--ft-ink);
+    }
+    .dropped-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .dropped-item {
+      padding: 10px 12px;
+      background: var(--ft-paper);
+      border: 1px solid var(--ft-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .drop-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: var(--ft-wheat-dark);
+      color: var(--ft-ink);
+      text-transform: uppercase;
+    }
+
+    .empty-state {
+      padding: 32px;
+      text-align: center;
+      font-family: var(--font-sans);
+      color: var(--ft-muted);
+      background: var(--ft-paper-light);
+      border: 1px dashed var(--ft-rule);
+    }
+
+    footer {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+      border-top: 1px solid var(--ft-rule);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ft-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    html[data-theme="ft"] {
+      --font-display: 'Cormorant Garamond', 'Gowun Batang', Georgia, 'Times New Roman', serif;
+      --font-serif: Georgia, 'Gowun Batang', 'Times New Roman', serif;
+      --font-sans: 'DM Sans', 'Noto Sans KR', -apple-system, sans-serif;
+    }
+
+    html[data-theme="wsj"] {
+      --ft-paper: #FFFFFF;
+      --ft-paper-light: #FFFFFF;
+      --ft-wheat: #F4F4F4;
+      --ft-wheat-dark: #E6E6E6;
+      --ft-ink: #111111;
+      --ft-body: #222222;
+      --ft-muted: #555555;
+      --ft-rule: #D6D6D6;
+      --ft-rule-dark: #111111;
+      --ft-claret: #C00000;
+      --ft-claret-soft: #F7EFEF;
+      --ft-oxford: #111111;
+      --ft-oxford-soft: #F4F4F4;
+      --ft-slate: #111111;
+      --ft-gold: #555555;
+      --font-display: 'Playfair', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Barlow Condensed', 'Gothic A1', sans-serif;
+    }
+
+    html[data-theme="wsj"] body { line-height: 1.56; }
+    html[data-theme="wsj"] .edition-switcher { background-color: #111111; border-bottom-color: #333333; }
+    html[data-theme="wsj"] .edition-switcher-link.active { color: #FFFFFF; border-bottom-color: #C00000; background-color: rgba(192, 0, 0, 0.18); }
+    html[data-theme="wsj"] .top-bar { background-color: #F4F4F4; color: #111111; border-bottom: 1.5px solid #111111; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    html[data-theme="wsj"] .pipeline-pill { background: #EAEAEA !important; color: #111111 !important; border: 1px solid #D6D6D6; border-radius: 0 !important; }
+    html[data-theme="wsj"] .pipeline-pill strong { color: #C00000 !important; }
+    html[data-theme="wsj"] .masthead { border-top: 2px solid #111111; border-bottom: 3px double #111111; padding-top: 16px; }
+    html[data-theme="wsj"] .masthead-title { font-family: 'Playfair', 'Noto Serif KR', Georgia, serif; font-variation-settings: 'wdth' 87.5, 'opsz' 72; font-weight: 900; letter-spacing: 0.05em; transform: scaleY(1.08); display: inline-block; }
+    html[data-theme="wsj"] .desk-nav,
+    html[data-theme="wsj"] .section-nav,
+    html[data-theme="wsj"] .sticky-nav { background: rgba(255, 255, 255, 0.98) !important; border-color: #D6D6D6; }
+    html[data-theme="wsj"] .article-card,
+    html[data-theme="wsj"] .highlight-card,
+    html[data-theme="wsj"] .lead-card { background: #FFFFFF !important; border: none !important; border-top: 1.5px solid #111111 !important; border-bottom: 1px solid #D6D6D6 !important; border-right: 1px solid #D6D6D6 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .editors-note,
+    html[data-theme="wsj"] .desk-brief { background: #F4F4F4 !important; border: 1px solid #D6D6D6 !important; border-top: 2px solid #C00000 !important; border-left: 1px solid #D6D6D6 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .takeaway-box,
+    html[data-theme="wsj"] .editor-comment { background: #F4F4F4 !important; color: #111111 !important; border-left: 2px solid #C00000 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .tier-badge,
+    html[data-theme="wsj"] .authority-badge { background: transparent !important; color: #111111 !important; border: 1px solid #111111 !important; border-radius: 0 !important; }
+    html[data-theme="wsj"] .theme-label.active { color: #FF6B6B; }
+    html[data-theme="wsj"] .switch-track input:checked + .switch-thumb { background-color: #C00000; }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      user-select: none;
+    }
+    .theme-label { font-weight: 700; letter-spacing: 0.5px; color: #9EA3AE; cursor: pointer; transition: color 0.2s ease; }
+    .theme-label.active { color: #FFF1E5; }
+    html[data-theme="wsj"] .theme-label.active { color: #66C2FF; }
+    .switch-track { position: relative; display: inline-block; width: 34px; height: 18px; cursor: pointer; }
+    .switch-track input { opacity: 0; width: 0; height: 0; }
+    .switch-thumb { position: absolute; inset: 0; background-color: #990F3D; border-radius: 999px; transition: background-color 0.2s ease; }
+    .switch-thumb::before { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background-color: #FFF1E5; border-radius: 50%; transition: transform 0.2s ease; }
+    .switch-track input:checked + .switch-thumb { background-color: #0274B6; }
+    .switch-track input:checked + .switch-thumb::before { transform: translateX(16px); background-color: #FFFFFF; }
+    .font-scale-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #CCC1B7;
+      padding: 2px;
+      border-radius: 999px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      user-select: none;
+    }
+    html[data-theme="wsj"] .font-scale-ctrl,
+    html[data-theme="wsj"] .fs-btn { border-radius: 0; border-color: #D6D6D6; }
+    .fs-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #1A1A1A;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      width: 22px;
+      height: 20px;
+      line-height: 1;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fs-btn:hover:not(:disabled) { background: #990F3D; color: #FFFFFF; }
+    html[data-theme="wsj"] .fs-btn:hover:not(:disabled) { background: #111111; color: #FFFFFF; }
+    .fs-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .fs-val {
+      min-width: 36px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #33302E;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    @media print { .font-scale-ctrl { display: none !important; } }
+  </style>
+</head>
+<body>
+  <nav class="edition-switcher" aria-label="에디션 전환">
+    <div class="edition-switcher-inner">
+      <div class="edition-switcher-left">
+        <span class="edition-switcher-brand">YouTube Curation Portal</span>
+      </div>
+      <div class="edition-switcher-right">
+        <div class="edition-switcher-nav">
+          <a class="edition-switcher-link" href="index.html">허브 홈</a>
+          <a class="edition-switcher-link" href="weekly-youtube-curation.html">경제 · 지정학 채널 브리프</a>
+          <a class="edition-switcher-link active" href="weekly_youtube_curation_agent.html" aria-current="page">경제 · 지정학 · AI 산업 큐레이션 브리프</a>
+          <a class="edition-switcher-link" href="weekly_ai_tech_brief.html">AI 기술 큐레이션 브리프</a>
+        </div>
+        <div class="font-scale-ctrl" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="fs-btn" id="fs-dec" title="글자 작게" aria-label="글자 작게">−</button>
+          <span class="fs-val" id="fs-val" title="클릭하여 100% 기본 크기로 복원">100%</span>
+          <button type="button" class="fs-btn" id="fs-inc" title="글자 크게" aria-label="글자 크게">+</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="디자인 테마 전환 (FT / WSJ)">
+          <span class="theme-label active" id="label-ft">FT</span>
+          <label class="switch-track" title="Financial Times ↔ Wall Street Journal 디자인 전환">
+            <input type="checkbox" id="theme-toggle" />
+            <span class="switch-thumb"></span>
+          </label>
+          <span class="theme-label" id="label-wsj">WSJ</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div>MULTI-AGENT NEWSROOM EDITION · ISSUE #53 · 2026년 12월 26일 — 2027년 01월 02일</div>
+      <div class="pipeline-pill">
+        <span>후보 탐색 <strong>41</strong></span>
+        <span>→</span>
+        <span>5개 데스크 선별 <strong>14</strong></span>
+        <span>→</span>
+        <span>편집장 최종 채택 <strong>10</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-kicker">AI MULTI-AGENT CURATED WEEKLY NEWSPAPER</div>
+    <h1 class="masthead-title" id="pub-title"></h1>
+    <p class="masthead-sub" id="pub-sub"></p>
+    <div class="edition-banner" id="edition-headline"></div>
+    <div class="masthead-meta">
+      <span>수집 기간: 2026년 12월 26일 — 2027년 01월 02일 (최근 7일)</span>
+      <span>편집국 구성: 금융·주식시장 / 프론티어모델 / 하이퍼스케일러 / AI 적용산업 / 지정학 + 편집장 에이전트</span>
+      <span>생성 시각: 2027.01.02 11:08 KST</span>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-inner">
+      <div class="nav-tabs" id="nav-tabs"></div>
+      <div class="nav-controls">
+        <input id="search-input" class="search-input" type="search" placeholder="기사·채널·키워드 검색..." />
+        <select id="sort-select" class="sort-select">
+          <option value="rank">편집장 순위순</option>
+          <option value="editor_score">편집장 평점순</option>
+          <option value="views">조회수순</option>
+          <option value="newest">최신순</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="app-root"></main>
+
+  <footer>
+    <span>THE WEEKLY EDITORIAL BRIEFING — Multi-Agent Newsroom System</span>
+    <span>5 Section Reporter Agents + 1 Editor-in-Chief Agent · Generated 2027.01.02 11:08 KST</span>
+  </footer>
+
+  <script id="edition-data" type="application/json">{"publication_title": "THE WEEKLY EDITORIAL BRIEFING", "publication_subtitle": "권위 있는 글로벌 연사·기관의 1차 발언만 엄선한 AI 멀티 에이전트 주간 신문", "issue_number": 53, "date_range": "2026년 12월 26일 — 2027년 01월 02일", "generated_at": "2027.01.02 11:08 KST", "days": 7, "edition_headline": "고금리 재점화와 AI 패권전: 자본·보안·공급망의 재편", "editors_note": "이번 주 글로벌 담론은 AI 혁명이 기대의 국면을 지나 자본 비용과 보안, 지정학이라는 현실의 시험대에 올랐음을 보여줍니다. 야데니는 2027년까지 이어질 인플레이션과 연준 리스크가 AI 투자 열기를 제약할 수 있다고 경고했고, 중동 긴장은 시장 불확실성을 키우고 있습니다. 마이크론의 대미 투자와 AWS의 효율형 아키텍처, 월마트와 박스의 현장 전환, 제미나이 코드 유출은 인프라 확장과 보안이 동시에 요구됨을 드러냅니다. CSIS의 반도체 수출통제 진단까지 맞물리며 AI 경쟁의 축은 이제 자본 규율과 공급망 안보로 이동하고 있습니다.", "cross_section_themes": ["자본비용·인플레이션", "AI 보안·거버넌스", "반도체 공급망 안보", "엔터프라이즈 AI ROI", "지정학 리스크"], "coordination_summary": "비권위 추정 채널(Jerry Wilker)과 동일 화자 중복 인터뷰를 배제하고, 중복 제출 2건을 단일 섹션으로 정리했습니다. 월마트 CEO 대담은 AI 적용산업으로 재배치해 5개 섹션 각 2건씩 균형을 맞췄습니다.", "stats": {"total_discovered": 41, "total_submitted": 14, "total_approved": 10, "total_dropped": 4}, "lead_article": {"video_id": "YwToHUEfw9w", "section_id": "finance_markets", "section_name": "금융·주식시장", "section_name_en": "FINANCE & MARKETS", "accent_color": "#990F3D", "submitted_section_name": "금융·주식시장", "reassigned_from": null, "agent_name": "금융·주식시장 데스크 에이전트", "channel_name": "CNBC Television", "original_title": "We still have an inflation problem and therefore a Fed problem in '27, says Ed Yardeni", "url": "https://www.youtube.com/watch?v=YwToHUEfw9w", "thumbnail": "https://i.ytimg.com/vi/YwToHUEfw9w/hqdefault.jpg", "published_iso": "2027-01-01T05:57:26+09:00", "published_date": "2027.01.01", "published_short": "01월 01일", "duration_seconds": 268, "duration_label": "4:28", "view_count": 42094, "view_label": "4.2만회", "like_count": 191, "discovery_source": "speaker_search", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Ed Yardeni", "speaker_or_institution": "Ed Yardeni (Yardeni Research)", "authority_tier": "A", "placement": "lead", "section_rank": 1, "impact_score": 92, "editor_score": 93, "selection_reason": "유명 전략가 에드 야르데니가 CNBC를 통해 2027년 인플레이션과 연준의 금리 정책 방향성을 직접 진단한 핵심 인터뷰입니다.", "editor_note": "인플레이션과 연준 리스크를 AI 투자 과열과 연결해 자본시장의 할인율 재평가 국면을 짚은 핵심 거시 진단입니다.", "headline": "야데니 \"2027년까지 인플레이션과 연준 리스크 지속될 것\"", "subheadline": "야데니 리서치 회장, 지나친 AI 열풍 속 인플레이션 압력과 연준의 추가 금리 인상 가능성 경고", "executive_summary": "에드 야데니 야데니 리서치 회장은 CNBC 인터뷰에서 2027년까지 인플레이션 문제와 연준의 추가 금리 인상 리스크가 시장에 부담으로 작용할 것이라고 진단했습니다. 최근 국채 금리 상승과 AI 관련 인프라 투자 과열에 따른 피로감이 시장의 변동성을 키우고 있다고 지적하며, 신중한 투자 전략을 조언했습니다.", "key_takeaway": "2027년까지 인플레이션 압력과 연준의 긴축 우려가 상존하므로, AI 과열 국면에서 신중한 리스크 관리가 필요합니다.", "key_topics": [{"timestamp": "00:20", "seconds": 20, "url": "https://www.youtube.com/watch?v=YwToHUEfw9w&t=20s", "topic": "2027년까지 지속될 인플레이션 및 연준의 추가 금리 인상 리스크"}, {"timestamp": "00:50", "seconds": 50, "url": "https://www.youtube.com/watch?v=YwToHUEfw9w&t=50s", "topic": "AI 열풍 속 과열 신호와 시장의 피로감 점증"}, {"timestamp": "01:37", "seconds": 97, "url": "https://www.youtube.com/watch?v=YwToHUEfw9w&t=97s", "topic": "AI 인프라 구축 속도 조절의 필요성과 경제적 파급 효과 분석"}, {"timestamp": "03:38", "seconds": 218, "url": "https://www.youtube.com/watch?v=YwToHUEfw9w&t=218s", "topic": "견조한 대출 수요와 사이버 보안 등 금융·실물경제 핵심 지표 점검"}], "keywords": ["인플레이션", "연준", "AI열풍", "국채금리"], "cross_themes": ["자본비용·인플레이션", "엔터프라이즈 AI ROI"]}, "front_highlights": [{"video_id": "SqWNNX5L-mA", "section_id": "frontier_models", "section_name": "프론티어모델", "section_name_en": "FRONTIER MODELS", "accent_color": "#7A2E6E", "submitted_section_name": "프론티어모델", "reassigned_from": null, "agent_name": "프론티어모델 데스크 에이전트", "channel_name": "David Senra", "original_title": "How to Compete & Win in the Age of AI | Bret Taylor, Sierra", "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA", "thumbnail": "https://i.ytimg.com/vi/SqWNNX5L-mA/hqdefault.jpg", "published_iso": "2026-12-27T22:00:17+09:00", "published_date": "2026.12.27", "published_short": "12월 27일", "duration_seconds": 4167, "duration_label": "1:09:27", "view_count": 66030, "view_label": "6.6만회", "like_count": 717, "discovery_source": "speaker_search", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Bret Taylor", "speaker_or_institution": "Bret Taylor (Sierra CEO / OpenAI Board Chair)", "authority_tier": "S", "placement": "front_highlight", "section_rank": 1, "impact_score": 95, "editor_score": 96, "selection_reason": "오픈AI 이사회 의장이자 Sierra CEO인 브렛 테일러가 AI 시대의 엔터프라이즈 경쟁 전략을 심도 있게 분석했습니다.", "editor_note": "프론티어 AI의 범용화 속에서 엔터프라이즈 가치 창출과 해자 재편을 최정상급 리더의 시각으로 명확히 제시했습니다.", "headline": "AI 시대의 창업 방정식: 브렛 테일러가 말하는 파괴적 혁신", "subheadline": "소프트웨어 산업의 진입 장벽을 무너뜨리는 AI의 등장과 엔터프라이즈 시장의 새로운 밸류에이션 경쟁", "executive_summary": "시에라(Sierra)의 공동 창업자 브렛 테일러가 AI 시대의 스타트업 생존 전략과 소프트웨어 산업의 패러다임 변화를 진단한다. 클라우드와 AI 기술이 진입 장벽을 허물며 소프트웨어가 상품화되는 과정에서, 기업은 단순 코딩이 아닌 고객 중심의 독창적인 가치 창출에 집중해야 한다고 강조한다.", "key_takeaway": "AI 시대에는 기술 구현을 넘어 고객의 실질적 문제를 해결하는 독창적인 가치 창출이 기업 생존의 핵심이다.", "key_topics": [{"timestamp": "00:27", "seconds": 27, "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA&t=27s", "topic": "스타트업 창업과 비관론의 함정: 낙관적 비전의 중요성"}, {"timestamp": "03:23", "seconds": 203, "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA&t=203s", "topic": "AI가 무너뜨리는 소프트웨어 개발의 진입 장벽과 게이트키퍼"}, {"timestamp": "07:18", "seconds": 438, "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA&t=438s", "topic": "소프트웨어 코드의 상품화와 엔터프라이즈 AI 에이전트의 부상"}, {"timestamp": "16:28", "seconds": 988, "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA&t=988s", "topic": "스타트업 창업자의 규율과 올바른 기업 문화 구축 전략"}, {"timestamp": "23:05", "seconds": 1385, "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA&t=1385s", "topic": "고객 중심 스토리텔링과 AI 에이전트 기반 에코시스템 확장"}], "keywords": ["AI에이전트", "소프트웨어산업", "엔터프라이즈", "스타트업전략"], "cross_themes": ["엔터프라이즈 AI ROI"]}, {"video_id": "9stUbuuLz3Q", "section_id": "ai_adoption", "section_name": "AI 적용산업", "section_name_en": "AI ADOPTION & INDUSTRIES", "accent_color": "#2F6F4E", "submitted_section_name": "금융·주식시장", "reassigned_from": "금융·주식시장", "agent_name": "금융·주식시장 데스크 에이전트", "channel_name": "Morgan Stanley", "original_title": "Walmart CEO John Furner on the Future of Retail and AI", "url": "https://www.youtube.com/watch?v=9stUbuuLz3Q", "thumbnail": "https://i.ytimg.com/vi/9stUbuuLz3Q/hqdefault.jpg", "published_iso": "2026-12-30T00:19:17+09:00", "published_date": "2026.12.30", "published_short": "12월 30일", "duration_seconds": 1996, "duration_label": "33:16", "view_count": 13288, "view_label": "1.3만회", "like_count": 133, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Morgan Stanley Research", "speaker_or_institution": "John Furner (Walmart CEO) / Morgan Stanley", "authority_tier": "S", "placement": "front_highlight", "section_rank": 1, "impact_score": 90, "editor_score": 94, "selection_reason": "월마트 CEO가 모건스탠리 컨퍼런스에서 직접 밝힌 AI 기반 유통 혁신과 소비자 소비 트렌드의 미래에 대한 심층 브리핑입니다.", "editor_note": "오프라인 유통 거인이 AI와 옴니채널을 결합해 실물 경제 생산성을 높이는 가장 설득력 있는 현장 사례입니다.", "headline": "월마트, 옴니채널 전략으로 유통 혁신 가속", "subheadline": "디지털과 오프라인의 융합을 통한 배송 효율성 강화와 글로벌 성장 전략 발표", "executive_summary": "월마트 CEO 존 푸너는 모건스탠리 컨퍼런스에서 회사의 옴니채널 전략과 최근의 성장 모멘텀을 강조했습니다. 팬데믹 이후 공급망 보호와 고객 경험 개선에 집중해 왔으며, 특히 5,200개 이상의 매장 인프라를 활용한 라스트 마일 배송과 디지털 통합이 핵심 경쟁력으로 작용하고 있음을 밝혔습니다.", "key_takeaway": "월마트는 강력한 오프라인 매장 네트워크와 디지털 역량을 결합하여 옴니채널 유통 시장에서의 주도권을 확고히 하고 있습니다.", "key_topics": [{"timestamp": "00:08", "seconds": 8, "url": "https://www.youtube.com/watch?v=9stUbuuLz3Q&t=8s", "topic": "월마트의 사업 성장 모멘텀과 옴니채널 전략"}, {"timestamp": "03:40", "seconds": 220, "url": "https://www.youtube.com/watch?v=9stUbuuLz3Q&t=220s", "topic": "고객 중심의 단순하고 직관적인 쇼핑 경험 제공"}, {"timestamp": "12:34", "seconds": 754, "url": "https://www.youtube.com/watch?v=9stUbuuLz3Q&t=754s", "topic": "가격 투자와 롤백을 통한 마진 및 매출 성장 분석"}, {"timestamp": "21:49", "seconds": 1309, "url": "https://www.youtube.com/watch?v=9stUbuuLz3Q&t=1309s", "topic": "오프라인 매장 인프라를 활용한 고효율 라스트 마일 배송"}], "keywords": ["월마트", "옴니채널", "유통혁신", "디지털전환"], "cross_themes": ["엔터프라이즈 AI ROI"]}, {"video_id": "cJDnhgHqo2Q", "section_id": "geopolitics", "section_name": "지정학", "section_name_en": "GEOPOLITICS & TRADE", "accent_color": "#8A6518", "submitted_section_name": "지정학", "reassigned_from": null, "agent_name": "지정학 데스크 에이전트", "channel_name": "Center for Strategic & International Studies", "original_title": "Looking Back on 2026 + Predictions for the New Year", "url": "https://www.youtube.com/watch?v=cJDnhgHqo2Q", "thumbnail": "https://i.ytimg.com/vi/cJDnhgHqo2Q/hqdefault.jpg", "published_iso": "2026-12-29T19:00:30+09:00", "published_date": "2026.12.29", "published_short": "12월 29일", "duration_seconds": 3111, "duration_label": "51:51", "view_count": 3038, "view_label": "3.0천회", "like_count": 34, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: CSIS (Center for Strategic & International Studies)", "speaker_or_institution": "CSIS (Center for Strategic & International Studies)", "authority_tier": "A", "placement": "front_highlight", "section_rank": 1, "impact_score": 92, "editor_score": 95, "selection_reason": "반도체 수출 통제와 AI 공급망 안보 등 기술 패권의 2026년 핵심 쟁점과 향후 전망을 권위 있게 진단함.", "editor_note": "반도체 수출통제와 컴퓨팅 안보 등 2026년 AI 패권 정책의 핵심 쟁점을 공신력 있는 싱크탱크가 구조화해 짚었습니다.", "headline": "인공지능 정책의 해부: 2026년 지정학적 도전과 전망", "subheadline": "미중 반도체 수출통제와 인공지능 공급망 안보를 둘러싼 글로벌 정책의 향방을 조망한다.", "executive_summary": "본 리포트는 2026년 인공지능 정책의 주요 발전과 쟁점을 회고하고 향후 전망을 분석한다. 젠슨 황 스캔들과 반도체 수출통제, 그리고 연방정부의 컴퓨팅 통제 법안 논의 등 핵심 안보 이슈들이 국제 통상과 글로벌 공급망에 미치는 영향을 심층적으로 다룬다.", "key_takeaway": "2026년 AI 정책은 기술 안보와 수출통제를 중심으로 전례 없는 지정학적 전환기를 맞이했다.", "key_topics": [{"timestamp": "01:15", "seconds": 75, "url": "https://www.youtube.com/watch?v=cJDnhgHqo2Q&t=75s", "topic": "젠슨 황 스캔들과 반도체 수출통제"}, {"timestamp": "12:54", "seconds": 774, "url": "https://www.youtube.com/watch?v=cJDnhgHqo2Q&t=774s", "topic": "오픈AI 허깅페이스 사건과 AI 안전성 논의"}, {"timestamp": "22:10", "seconds": 1330, "url": "https://www.youtube.com/watch?v=cJDnhgHqo2Q&t=1330s", "topic": "트럼프 행정부의 AI 정책 전환과 규제 동향"}, {"timestamp": "28:57", "seconds": 1737, "url": "https://www.youtube.com/watch?v=cJDnhgHqo2Q&t=1737s", "topic": "2027년 AI 규제 및 정책 전망"}], "keywords": ["AI정책", "수출통제", "지정학", "반도체공급망"], "cross_themes": ["반도체 공급망 안보", "AI 보안·거버넌스"]}], "sections": [{"section_id": "finance_markets", "section_name": "금융·주식시장", "section_name_en": "FINANCE & MARKETS", "accent_color": "#990F3D", "agent_name": "금융·주식시장 데스크 에이전트", "candidates_discovered": 9, "candidates_selected": 3, "final_approved": 2, "desk_brief": "이번 주는 글로벌 거시경제와 연방준비제도의 통화정책 불확실성에 대응하기 위한 최고 전문가들의 심도 있는 통찰이 집중 조명되었습니다. 특히 인플레이션 압력과 AI 기술이 자본시장 및 유통 산업에 미칠 파급효과를 분석한 1차 발언들이 높은 시의성과 학술적 깊이를 보여주었습니다.", "articles": [{"video_id": "YwToHUEfw9w", "section_id": "finance_markets", "section_name": "금융·주식시장", "section_name_en": "FINANCE & MARKETS", "accent_color": "#990F3D", "submitted_section_name": "금융·주식시장", "reassigned_from": null, "agent_name": "금융·주식시장 데스크 에이전트", "channel_name": "CNBC Television", "original_title": "We still have an inflation problem and therefore a Fed problem in '27, says Ed Yardeni", "url": "https://www.youtube.com/watch?v=YwToHUEfw9w", "thumbnail": "https://i.ytimg.com/vi/YwToHUEfw9w/hqdefault.jpg", "published_iso": "2027-01-01T05:57:26+09:00", "published_date": "2027.01.01", "published_short": "01월 01일", "duration_seconds": 268, "duration_label": "4:28", "view_count": 42094, "view_label": "4.2만회", "like_count": 191, "discovery_source": "speaker_search", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Ed Yardeni", "speaker_or_institution": "Ed Yardeni (Yardeni Research)", "authority_tier": "A", "placement": "lead", "section_rank": 1, "impact_score": 92, "editor_score": 93, "selection_reason": "유명 전략가 에드 야르데니가 CNBC를 통해 2027년 인플레이션과 연준의 금리 정책 방향성을 직접 진단한 핵심 인터뷰입니다.", "editor_note": "인플레이션과 연준 리스크를 AI 투자 과열과 연결해 자본시장의 할인율 재평가 국면을 짚은 핵심 거시 진단입니다.", "headline": "야데니 \"2027년까지 인플레이션과 연준 리스크 지속될 것\"", "subheadline": "야데니 리서치 회장, 지나친 AI 열풍 속 인플레이션 압력과 연준의 추가 금리 인상 가능성 경고", "executive_summary": "에드 야데니 야데니 리서치 회장은 CNBC 인터뷰에서 2027년까지 인플레이션 문제와 연준의 추가 금리 인상 리스크가 시장에 부담으로 작용할 것이라고 진단했습니다. 최근 국채 금리 상승과 AI 관련 인프라 투자 과열에 따른 피로감이 시장의 변동성을 키우고 있다고 지적하며, 신중한 투자 전략을 조언했습니다.", "key_takeaway": "2027년까지 인플레이션 압력과 연준의 긴축 우려가 상존하므로, AI 과열 국면에서 신중한 리스크 관리가 필요합니다.", "key_topics": [{"timestamp": "00:20", "seconds": 20, "url": "https://www.youtube.com/watch?v=YwToHUEfw9w&t=20s", "topic": "2027년까지 지속될 인플레이션 및 연준의 추가 금리 인상 리스크"}, {"timestamp": "00:50", "seconds": 50, "url": "https://www.youtube.com/watch?v=YwToHUEfw9w&t=50s", "topic": "AI 열풍 속 과열 신호와 시장의 피로감 점증"}, {"timestamp": "01:37", "seconds": 97, "url": "https://www.youtube.com/watch?v=YwToHUEfw9w&t=97s", "topic": "AI 인프라 구축 속도 조절의 필요성과 경제적 파급 효과 분석"}, {"timestamp": "03:38", "seconds": 218, "url": "https://www.youtube.com/watch?v=YwToHUEfw9w&t=218s", "topic": "견조한 대출 수요와 사이버 보안 등 금융·실물경제 핵심 지표 점검"}], "keywords": ["인플레이션", "연준", "AI열풍", "국채금리"], "cross_themes": ["자본비용·인플레이션", "엔터프라이즈 AI ROI"]}, {"video_id": "K8WxtYc5fwg", "section_id": "finance_markets", "section_name": "금융·주식시장", "section_name_en": "FINANCE & MARKETS", "accent_color": "#990F3D", "submitted_section_name": "금융·주식시장", "reassigned_from": null, "agent_name": "금융·주식시장 데스크 에이전트", "channel_name": "Bloomberg Television", "original_title": "Trump Weighs Additional Iran Strikes", "url": "https://www.youtube.com/watch?v=K8WxtYc5fwg", "thumbnail": "https://i.ytimg.com/vi/K8WxtYc5fwg/hqdefault.jpg", "published_iso": "2027-01-01T06:23:57+09:00", "published_date": "2027.01.01", "published_short": "01월 01일", "duration_seconds": 387, "duration_label": "6:27", "view_count": 23611, "view_label": "2.4만회", "like_count": 228, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Bloomberg Television", "speaker_or_institution": "Bloomberg Television", "authority_tier": "B", "placement": "section", "section_rank": 2, "impact_score": 85, "editor_score": 85, "selection_reason": "지정학적 리스크가 글로벌 원자재 및 금융시장에 미칠 잠재적 충격을 블룸버그 텔레비전을 통해 실시간으로 분석한 보도입니다.", "editor_note": "중동 군사 긴장이 원유 공급망과 물가 경로를 거쳐 금융시장 변동성으로 전이되는 연결고리를 시의성 있게 분석했습니다.", "headline": "트럼프의 대외 군사 행보, 글로벌 공급망과 시장 불확실성 가중", "subheadline": "트럼프 대통령의 대내외 정치적 이해관계와 군사적 압박이 글로벌 경제와 투자 심리에 미치는 파장을 진단한다.", "executive_summary": "트럼프 대통령이 정치적 입지 강화를 위해 이란 및 쿠바 등 대외적 군사 압박 카드를 만지작거리고 있다. 그러나 이러한 행보는 민주당의 견제와 당내 분열을 야기할 뿐만 아니라, 중동 및 대만 해협 등 지정학적 리스크를 고조시켜 전 세계 금융시장과 공급망에 심각한 부담으로 작용할 전망이다.", "key_takeaway": "트럼프의 강경한 대외 정책은 단기적 정치 효과를 노리나, 장기적으로 글로벌 공급망 불안과 시장 변동성을 극대화한다.", "key_topics": [{"timestamp": "00:00", "seconds": 0, "url": "https://www.youtube.com/watch?v=K8WxtYc5fwg&t=0s", "topic": "트럼프의 대이란 군사 옵션 검토 배경과 정치적 의도 분석"}, {"timestamp": "01:53", "seconds": 113, "url": "https://www.youtube.com/watch?v=K8WxtYc5fwg&t=113s", "topic": "호르무즈 해협의 원유 수송 차질 가능성과 대외 협상력의 한계"}, {"timestamp": "03:11", "seconds": 191, "url": "https://www.youtube.com/watch?v=K8WxtYc5fwg&t=191s", "topic": "대만 문제에 대한 중국의 태세 변화와 글로벌 경제적 파급 효과"}, {"timestamp": "06:07", "seconds": 367, "url": "https://www.youtube.com/watch?v=K8WxtYc5fwg&t=367s", "topic": "쿠바 경제가 직면한 극단적 압박과 향후 정치적 협상 전망"}], "keywords": ["지정학적 리스크", "원유 공급망", "미·중 갈등", "대외 정책"], "cross_themes": ["지정학 리스크", "자본비용·인플레이션"]}]}, {"section_id": "frontier_models", "section_name": "프론티어모델", "section_name_en": "FRONTIER MODELS", "accent_color": "#7A2E6E", "agent_name": "프론티어모델 데스크 에이전트", "candidates_discovered": 5, "candidates_selected": 2, "final_approved": 2, "desk_brief": "이번 주는 프론티어 모델 기업의 보안 위협과 엔터프라이즈 AI 에이전트의 시장 경쟁력이 핵심 이슈로 부각되었습니다. 구글 제미나이 코드 유출 사태와 오픈AI 이사회 의장의 통찰을 통해 산업의 명암을 조명했습니다.", "articles": [{"video_id": "SqWNNX5L-mA", "section_id": "frontier_models", "section_name": "프론티어모델", "section_name_en": "FRONTIER MODELS", "accent_color": "#7A2E6E", "submitted_section_name": "프론티어모델", "reassigned_from": null, "agent_name": "프론티어모델 데스크 에이전트", "channel_name": "David Senra", "original_title": "How to Compete & Win in the Age of AI | Bret Taylor, Sierra", "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA", "thumbnail": "https://i.ytimg.com/vi/SqWNNX5L-mA/hqdefault.jpg", "published_iso": "2026-12-27T22:00:17+09:00", "published_date": "2026.12.27", "published_short": "12월 27일", "duration_seconds": 4167, "duration_label": "1:09:27", "view_count": 66030, "view_label": "6.6만회", "like_count": 717, "discovery_source": "speaker_search", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Bret Taylor", "speaker_or_institution": "Bret Taylor (Sierra CEO / OpenAI Board Chair)", "authority_tier": "S", "placement": "front_highlight", "section_rank": 1, "impact_score": 95, "editor_score": 96, "selection_reason": "오픈AI 이사회 의장이자 Sierra CEO인 브렛 테일러가 AI 시대의 엔터프라이즈 경쟁 전략을 심도 있게 분석했습니다.", "editor_note": "프론티어 AI의 범용화 속에서 엔터프라이즈 가치 창출과 해자 재편을 최정상급 리더의 시각으로 명확히 제시했습니다.", "headline": "AI 시대의 창업 방정식: 브렛 테일러가 말하는 파괴적 혁신", "subheadline": "소프트웨어 산업의 진입 장벽을 무너뜨리는 AI의 등장과 엔터프라이즈 시장의 새로운 밸류에이션 경쟁", "executive_summary": "시에라(Sierra)의 공동 창업자 브렛 테일러가 AI 시대의 스타트업 생존 전략과 소프트웨어 산업의 패러다임 변화를 진단한다. 클라우드와 AI 기술이 진입 장벽을 허물며 소프트웨어가 상품화되는 과정에서, 기업은 단순 코딩이 아닌 고객 중심의 독창적인 가치 창출에 집중해야 한다고 강조한다.", "key_takeaway": "AI 시대에는 기술 구현을 넘어 고객의 실질적 문제를 해결하는 독창적인 가치 창출이 기업 생존의 핵심이다.", "key_topics": [{"timestamp": "00:27", "seconds": 27, "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA&t=27s", "topic": "스타트업 창업과 비관론의 함정: 낙관적 비전의 중요성"}, {"timestamp": "03:23", "seconds": 203, "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA&t=203s", "topic": "AI가 무너뜨리는 소프트웨어 개발의 진입 장벽과 게이트키퍼"}, {"timestamp": "07:18", "seconds": 438, "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA&t=438s", "topic": "소프트웨어 코드의 상품화와 엔터프라이즈 AI 에이전트의 부상"}, {"timestamp": "16:28", "seconds": 988, "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA&t=988s", "topic": "스타트업 창업자의 규율과 올바른 기업 문화 구축 전략"}, {"timestamp": "23:05", "seconds": 1385, "url": "https://www.youtube.com/watch?v=SqWNNX5L-mA&t=1385s", "topic": "고객 중심 스토리텔링과 AI 에이전트 기반 에코시스템 확장"}], "keywords": ["AI에이전트", "소프트웨어산업", "엔터프라이즈", "스타트업전략"], "cross_themes": ["엔터프라이즈 AI ROI"]}, {"video_id": "opcy3IlEovo", "section_id": "frontier_models", "section_name": "프론티어모델", "section_name_en": "FRONTIER MODELS", "accent_color": "#7A2E6E", "submitted_section_name": "프론티어모델", "reassigned_from": null, "agent_name": "프론티어모델 데스크 에이전트", "channel_name": "Bloomberg Tech", "original_title": "Hacker Steals Google Gemini AI Code", "url": "https://www.youtube.com/watch?v=opcy3IlEovo", "thumbnail": "https://i.ytimg.com/vi/opcy3IlEovo/hqdefault.jpg", "published_iso": "2026-12-30T06:34:14+09:00", "published_date": "2026.12.30", "published_short": "12월 30일", "duration_seconds": 271, "duration_label": "4:31", "view_count": 18310, "view_label": "1.8만회", "like_count": 82, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Bloomberg Technology", "speaker_or_institution": "Bloomberg Technology", "authority_tier": "B", "placement": "section", "section_rank": 2, "impact_score": 88, "editor_score": 90, "selection_reason": "구글 제미나이 4 핵심 모델의 클라우드 소스코드 해킹 유출 사건을 블룸버그 단독 보도로 생생하게 전달합니다.", "editor_note": "최고 수준의 AI 모델 코드마저 탈취될 수 있음을 드러내 프론티어 모델과 클라우드 보안 전반에 경종을 울린 단독 보도입니다.", "headline": "구글 제미나이 클라우드 보안 해킹, AI 모델 코드 유출 비상", "subheadline": "알파벳의 AI 테스트 환경이 침해당해 제미나이 관련 코드가 탈취되는 보안 사고가 발생했다.", "executive_summary": "구글의 인공지능 모델 제미나이가 테스트 환경에서 해킹 공격을 받아 일부 코드가 유출되는 보안 사고가 발생했습니다. 연말연시 기간 동안 임직원 크리덴셜을 악용한 이번 침해로 인해, 최고 수준의 보안 역량을 갖춘 빅테크 기업의 프론티어 AI 시스템마저 표적이 되고 있다는 우려가 커지고 있습니다.", "key_takeaway": "최고 수준의 빅테크 AI 모델 코드마저 크리덴셜 탈취 해킹에 노출되면서 업계 전반의 보안 패러다임 재구축이 시급해졌습니다.", "key_topics": [{"timestamp": "00:16", "seconds": 16, "url": "https://www.youtube.com/watch?v=opcy3IlEovo&t=16s", "topic": "구글 제미나이 클라우드 테스트 환경 해킹 및 코드 유출 확인"}, {"timestamp": "01:16", "seconds": 76, "url": "https://www.youtube.com/watch?v=opcy3IlEovo&t=76s", "topic": "직원 크리덴셜 탈취를 통한 취약점 악용 메커니즘 분석"}, {"timestamp": "03:08", "seconds": 188, "url": "https://www.youtube.com/watch?v=opcy3IlEovo&t=188s", "topic": "프론티어 AI 랩의 기술 및 소스코드 보안 취약성 심화"}], "keywords": ["구글 제미나이", "사이버 보안", "코드 유출", "프론티어 AI"], "cross_themes": ["AI 보안·거버넌스"]}]}, {"section_id": "hyperscalers", "section_name": "하이퍼스케일러", "section_name_en": "HYPERSCALERS & INFRA", "accent_color": "#2E5A88", "agent_name": "하이퍼스케일러 데스크 에이전트", "candidates_discovered": 11, "candidates_selected": 3, "final_approved": 2, "desk_brief": "이번 주 하이퍼스케일러 섹터는 빅테크 기업들의 AI 인프라 투자와 데이터센터 전략을 중심으로 심도 있는 논의가 이어졌습니다. 특히 주요 기업들의 자본적 지출과 실리콘 전략에 대한 권위 있는 분석과 공식 인터뷰가 주목받았습니다.", "articles": [{"video_id": "MKVY1CfH1VQ", "section_id": "hyperscalers", "section_name": "하이퍼스케일러", "section_name_en": "HYPERSCALERS & INFRA", "accent_color": "#2E5A88", "submitted_section_name": "하이퍼스케일러", "reassigned_from": null, "agent_name": "하이퍼스케일러 데스크 에이전트", "channel_name": "CNBC Television", "original_title": "Cramer Revisits Conversations With Companies Investing In America", "url": "https://www.youtube.com/watch?v=MKVY1CfH1VQ", "thumbnail": "https://i.ytimg.com/vi/MKVY1CfH1VQ/hqdefault.jpg", "published_iso": "2027-01-01T09:03:32+09:00", "published_date": "2027.01.01", "published_short": "01월 01일", "duration_seconds": 2657, "duration_label": "44:17", "view_count": 7400, "view_label": "7.4천회", "like_count": 40, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: CNBC Television", "speaker_or_institution": "CNBC Television", "authority_tier": "B", "placement": "section", "section_rank": 1, "impact_score": 90, "editor_score": 91, "selection_reason": "CNBC의 공식 프로그램을 통해 마이크론, 아마존, 델 등 주요 기업들의 대미 투자와 인프라 전략을 심층적으로 조명했습니다.", "editor_note": "마이크론 등 대미 반도체·인프라 투자가 AI 설비확충과 지정학적 리쇼어링을 동시에 견인하는 흐름을 보여줍니다.", "headline": "마이크론, 아이다호에 2,500억 달러 투자… AI 인프라의 핵심으로 부상", "subheadline": "미국 내 반도체 제조 역량 강화와 첨단 메모리 수요 폭증에 대응하기 위한 대규모 파운드리 건설 가동.", "executive_summary": "마이크론은 AI 혁명의 핵심 인프라로 자리 잡은 메모리 반도체의 안정적 공급을 위해 미국 내 2,500억 달러 규모의 대대적인 투자를 단행한다고 밝혔습니다. 아이다호와 뉴욕 등에 건설 중인 초대형 팹은 AI 및 데이터센터 시장의 폭발적인 수요를 충족하고 미국 제조업의 부흥을 이끌 핵심 동력이 될 것입니다.", "key_takeaway": "AI 시대의 핵심 인프라로서 메모리 반도체의 수요가 급증하는 가운데, 마이크론의 대규모 국내 투자는 글로벌 공급망 재편의 신호탄이 되고 있습니다.", "key_topics": [{"timestamp": "02:18", "seconds": 138, "url": "https://www.youtube.com/watch?v=MKVY1CfH1VQ&t=138s", "topic": "마이크론의 AI 혁명과 메모리 인프라의 중요성"}, {"timestamp": "03:28", "seconds": 208, "url": "https://www.youtube.com/watch?v=MKVY1CfH1VQ&t=208s", "topic": "아이다호 및 뉴욕에 건설 중인 초대형 팹과 투자 규모"}, {"timestamp": "06:01", "seconds": 361, "url": "https://www.youtube.com/watch?v=MKVY1CfH1VQ&t=361s", "topic": "AI 수요 급증에 따른 메모리 공급 부족 현상과 장기 계약"}, {"timestamp": "09:05", "seconds": 545, "url": "https://www.youtube.com/watch?v=MKVY1CfH1VQ&t=545s", "topic": "미국 내 숙련된 건설 및 R&D 인력 양성과 파트너십"}], "keywords": ["마이크론", "AI 인프라", "반도체 팹"], "cross_themes": ["반도체 공급망 안보", "자본비용·인플레이션"]}, {"video_id": "Kn3ngqw96ZM", "section_id": "hyperscalers", "section_name": "하이퍼스케일러", "section_name_en": "HYPERSCALERS & INFRA", "accent_color": "#2E5A88", "submitted_section_name": "하이퍼스케일러", "reassigned_from": null, "agent_name": "하이퍼스케일러 데스크 에이전트", "channel_name": "Amazon Web Services", "original_title": "Beyond Agentic Reasoning with Calibrated Decisions | GenerAIly Speaking", "url": "https://www.youtube.com/watch?v=Kn3ngqw96ZM", "thumbnail": "https://i.ytimg.com/vi/Kn3ngqw96ZM/hqdefault.jpg", "published_iso": "2027-01-01T14:41:34+09:00", "published_date": "2027.01.01", "published_short": "01월 01일", "duration_seconds": 598, "duration_label": "9:58", "view_count": 20702, "view_label": "2.1만회", "like_count": 18, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: AWS Official", "speaker_or_institution": "Amazon Web Services (AWS)", "authority_tier": "A", "placement": "section", "section_rank": 2, "impact_score": 82, "editor_score": 83, "selection_reason": "AWS 공식 채널을 통해 대규모 언어 모델을 넘어선 에이전틱 추론 및 의사결정 모델의 최신 기술 트렌드를 명확히 해설했습니다.", "editor_note": "순차 생성 LLM의 비용·지연 한계를 넘는 의사결정 모델은 기업용 AI ROI 개선과 인프라 효율화의 핵심 열쇠입니다.", "headline": "LLM의 진화, 추론을 넘어 '캘리브레이티드 디시전'으로 향한다", "subheadline": "자연어 생성 모델의 한계를 극복하고 확률 기반의 의사결정을 제공하는 새로운 디시전 모델 아키텍처의 부상.", "executive_summary": "Amazon Web Services(AWS)의 최신 논의에 따르면, 기존 LLM이 텍스트를 순차적으로 생성하는 방식에서 벗어나 포인터 헤드를 활용해 확률적 의사결정을 도출하는 디시전 모델이 주목받고 있다. 이 모델은 추론 속도를 획기적으로 단축하고 신뢰도 높은 확률 점수를 제공함으로써, 에이전틱 행동 및 복잡한 시나리오에서 기업용 AI의 실효성을 극적으로 높일 수 있는 대안으로 평가받는다.", "key_takeaway": "디시전 모델은 LLM의 느린 순차 생성 한계를 극복하고 빠르고 신뢰할 수 있는 확률 기반 의사결정을 제공합니다.", "key_topics": [{"timestamp": "00:14", "seconds": 14, "url": "https://www.youtube.com/watch?v=Kn3ngqw96ZM&t=14s", "topic": "디시전 모델의 정의와 기존 LLM과의 아키텍처 차이점 비교"}, {"timestamp": "02:46", "seconds": 166, "url": "https://www.youtube.com/watch?v=Kn3ngqw96ZM&t=166s", "topic": "텍스트 생성 대신 확률적 의사결정 헤드를 탑재한 구조의 이점"}, {"timestamp": "05:37", "seconds": 337, "url": "https://www.youtube.com/watch?v=Kn3ngqw96ZM&t=337s", "topic": "에세이 작성과 객관식 시험에 비유한 모델 설계와 연산 속도 개선"}, {"timestamp": "06:53", "seconds": 413, "url": "https://www.youtube.com/watch?v=Kn3ngqw96ZM&t=413s", "topic": "LLM과 디시전 모델의 상호 보완적 활용 및 신뢰도 스코어 게이팅"}], "keywords": ["디시전 모델", "LLM", "에이전틱 AI", "인프라"], "cross_themes": ["엔터프라이즈 AI ROI"]}]}, {"section_id": "ai_adoption", "section_name": "AI 적용산업", "section_name_en": "AI ADOPTION & INDUSTRIES", "accent_color": "#2F6F4E", "agent_name": "AI 적용산업 데스크 에이전트", "candidates_discovered": 7, "candidates_selected": 3, "final_approved": 2, "desk_brief": "이번 주는 엔터프라이즈 소프트웨어 생태계에서 AI 에이전트의 실질적인 도입 성과와 보안 과제가 집중적으로 조명되었습니다. 특히 박스(Box) CEO Aaron Levie의 통찰을 통해 기업 현장의 AI ROI와 플랫폼 수혜 전략을 깊이 있게 살펴보았습니다.", "articles": [{"video_id": "9stUbuuLz3Q", "section_id": "ai_adoption", "section_name": "AI 적용산업", "section_name_en": "AI ADOPTION & INDUSTRIES", "accent_color": "#2F6F4E", "submitted_section_name": "금융·주식시장", "reassigned_from": "금융·주식시장", "agent_name": "금융·주식시장 데스크 에이전트", "channel_name": "Morgan Stanley", "original_title": "Walmart CEO John Furner on the Future of Retail and AI", "url": "https://www.youtube.com/watch?v=9stUbuuLz3Q", "thumbnail": "https://i.ytimg.com/vi/9stUbuuLz3Q/hqdefault.jpg", "published_iso": "2026-12-30T00:19:17+09:00", "published_date": "2026.12.30", "published_short": "12월 30일", "duration_seconds": 1996, "duration_label": "33:16", "view_count": 13288, "view_label": "1.3만회", "like_count": 133, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: Morgan Stanley Research", "speaker_or_institution": "John Furner (Walmart CEO) / Morgan Stanley", "authority_tier": "S", "placement": "front_highlight", "section_rank": 1, "impact_score": 90, "editor_score": 94, "selection_reason": "월마트 CEO가 모건스탠리 컨퍼런스에서 직접 밝힌 AI 기반 유통 혁신과 소비자 소비 트렌드의 미래에 대한 심층 브리핑입니다.", "editor_note": "오프라인 유통 거인이 AI와 옴니채널을 결합해 실물 경제 생산성을 높이는 가장 설득력 있는 현장 사례입니다.", "headline": "월마트, 옴니채널 전략으로 유통 혁신 가속", "subheadline": "디지털과 오프라인의 융합을 통한 배송 효율성 강화와 글로벌 성장 전략 발표", "executive_summary": "월마트 CEO 존 푸너는 모건스탠리 컨퍼런스에서 회사의 옴니채널 전략과 최근의 성장 모멘텀을 강조했습니다. 팬데믹 이후 공급망 보호와 고객 경험 개선에 집중해 왔으며, 특히 5,200개 이상의 매장 인프라를 활용한 라스트 마일 배송과 디지털 통합이 핵심 경쟁력으로 작용하고 있음을 밝혔습니다.", "key_takeaway": "월마트는 강력한 오프라인 매장 네트워크와 디지털 역량을 결합하여 옴니채널 유통 시장에서의 주도권을 확고히 하고 있습니다.", "key_topics": [{"timestamp": "00:08", "seconds": 8, "url": "https://www.youtube.com/watch?v=9stUbuuLz3Q&t=8s", "topic": "월마트의 사업 성장 모멘텀과 옴니채널 전략"}, {"timestamp": "03:40", "seconds": 220, "url": "https://www.youtube.com/watch?v=9stUbuuLz3Q&t=220s", "topic": "고객 중심의 단순하고 직관적인 쇼핑 경험 제공"}, {"timestamp": "12:34", "seconds": 754, "url": "https://www.youtube.com/watch?v=9stUbuuLz3Q&t=754s", "topic": "가격 투자와 롤백을 통한 마진 및 매출 성장 분석"}, {"timestamp": "21:49", "seconds": 1309, "url": "https://www.youtube.com/watch?v=9stUbuuLz3Q&t=1309s", "topic": "오프라인 매장 인프라를 활용한 고효율 라스트 마일 배송"}], "keywords": ["월마트", "옴니채널", "유통혁신", "디지털전환"], "cross_themes": ["엔터프라이즈 AI ROI"]}, {"video_id": "c5R7ncP0lJc", "section_id": "ai_adoption", "section_name": "AI 적용산업", "section_name_en": "AI ADOPTION & INDUSTRIES", "accent_color": "#2F6F4E", "submitted_section_name": "AI 적용산업", "reassigned_from": null, "agent_name": "AI 적용산업 데스크 에이전트", "channel_name": "Deirdre Bosa", "original_title": "Box CEO Aaron Levie on AI Agents, Software Winners and Post-Quantum Security | Full Interview", "url": "https://www.youtube.com/watch?v=c5R7ncP0lJc", "thumbnail": "https://i.ytimg.com/vi/c5R7ncP0lJc/hqdefault.jpg", "published_iso": "2026-12-30T13:41:59+09:00", "published_date": "2026.12.30", "published_short": "12월 30일", "duration_seconds": 723, "duration_label": "12:03", "view_count": 153, "view_label": "153회", "like_count": 1, "discovery_source": "speaker_search", "authority_type": "speaker_appearance", "authority_match": "권위 연사 출연: Aaron Levie", "speaker_or_institution": "Aaron Levie (Box CEO)", "authority_tier": "A", "placement": "section", "section_rank": 2, "impact_score": 92, "editor_score": 89, "selection_reason": "Box CEO Aaron Levie가 출연하여 기업 내 AI 에이전트 확산에 따른 소프트웨어 승자 전략과 보안 인프라 현대화를 심도 있게 진단했습니다.", "editor_note": "비정형 기업 데이터와 AI 에이전트 확산이 요구하는 보안 현대화 과제를 실무 CEO가 구체적으로 진단했습니다.", "headline": "박스(Box) CEO 에런 레비, AI 에이전트와 엔터프라이즈 소프트웨어 재편 전망", "subheadline": "생성형 AI 도입 가속화 속에서 기업 데이터 보안과 아키텍처 현대화가 핵심 과제로 부상하다.", "executive_summary": "박스 CEO 에런 레비가 야후 파이낸스 인터뷰에서 AI 에이전트가 기업 워크플로우를 어떻게 재정의하고 있는지 진단했습니다. 비정형 데이터의 중요성이 커지는 가운데, 기업들은 AI 에이전트 활용을 위한 강력한 보안과 인프라 현대화에 집중해야 한다고 강조했습니다.", "key_takeaway": "AI 에이전트의 확산은 기업들에게 엄청난 생산성 향상을 가져다주는 동시에 철저한 보안 아키텍처 현대화를 요구하고 있다.", "key_topics": [{"timestamp": "01:12", "seconds": 72, "url": "https://www.youtube.com/watch?v=c5R7ncP0lJc&t=72s", "topic": "소프트웨어 시장의 AI 승자와 패자 구도 분석"}, {"timestamp": "01:40", "seconds": 100, "url": "https://www.youtube.com/watch?v=c5R7ncP0lJc&t=100s", "topic": "엔터프라이즈 조직 내 AI 에이전트의 역할과 업무 가속화"}, {"timestamp": "04:52", "seconds": 292, "url": "https://www.youtube.com/watch?v=c5R7ncP0lJc&t=292s", "topic": "AI 도입에 따른 사이버 보안 및 데이터 현대화의 중요성"}, {"timestamp": "10:31", "seconds": 631, "url": "https://www.youtube.com/watch?v=c5R7ncP0lJc&t=631s", "topic": "AI 시대의 소프트웨어 재작성과 보안 위협 대응 전략"}], "keywords": ["AI 에이전트", "엔터프라이즈 소프트웨어", "데이터 보안", "AI 도입"], "cross_themes": ["AI 보안·거버넌스", "엔터프라이즈 AI ROI"]}]}, {"section_id": "geopolitics", "section_name": "지정학", "section_name_en": "GEOPOLITICS & TRADE", "accent_color": "#8A6518", "agent_name": "지정학 데스크 에이전트", "candidates_discovered": 9, "candidates_selected": 3, "final_approved": 2, "desk_brief": "이번 주 지정학 및 통상 섹션에서는 글로벌 싱크탱크와 최고 권위 석학들의 심층 분석을 통해 미중 패권 경쟁, 중동 지정학 리스크, 그리고 AI 공급망 안보의 구조적 함의를 조명했습니다. 특히 이스라엘-이란 분충과 미국의 대외 전략 변화가 글로벌 경제와 국제 안보 지형에 미치는 파장을 1차 전문가 발언을 중심으로 엄선했습니다.", "articles": [{"video_id": "cJDnhgHqo2Q", "section_id": "geopolitics", "section_name": "지정학", "section_name_en": "GEOPOLITICS & TRADE", "accent_color": "#8A6518", "submitted_section_name": "지정학", "reassigned_from": null, "agent_name": "지정학 데스크 에이전트", "channel_name": "Center for Strategic & International Studies", "original_title": "Looking Back on 2026 + Predictions for the New Year", "url": "https://www.youtube.com/watch?v=cJDnhgHqo2Q", "thumbnail": "https://i.ytimg.com/vi/cJDnhgHqo2Q/hqdefault.jpg", "published_iso": "2026-12-29T19:00:30+09:00", "published_date": "2026.12.29", "published_short": "12월 29일", "duration_seconds": 3111, "duration_label": "51:51", "view_count": 3038, "view_label": "3.0천회", "like_count": 34, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: CSIS (Center for Strategic & International Studies)", "speaker_or_institution": "CSIS (Center for Strategic & International Studies)", "authority_tier": "A", "placement": "front_highlight", "section_rank": 1, "impact_score": 92, "editor_score": 95, "selection_reason": "반도체 수출 통제와 AI 공급망 안보 등 기술 패권의 2026년 핵심 쟁점과 향후 전망을 권위 있게 진단함.", "editor_note": "반도체 수출통제와 컴퓨팅 안보 등 2026년 AI 패권 정책의 핵심 쟁점을 공신력 있는 싱크탱크가 구조화해 짚었습니다.", "headline": "인공지능 정책의 해부: 2026년 지정학적 도전과 전망", "subheadline": "미중 반도체 수출통제와 인공지능 공급망 안보를 둘러싼 글로벌 정책의 향방을 조망한다.", "executive_summary": "본 리포트는 2026년 인공지능 정책의 주요 발전과 쟁점을 회고하고 향후 전망을 분석한다. 젠슨 황 스캔들과 반도체 수출통제, 그리고 연방정부의 컴퓨팅 통제 법안 논의 등 핵심 안보 이슈들이 국제 통상과 글로벌 공급망에 미치는 영향을 심층적으로 다룬다.", "key_takeaway": "2026년 AI 정책은 기술 안보와 수출통제를 중심으로 전례 없는 지정학적 전환기를 맞이했다.", "key_topics": [{"timestamp": "01:15", "seconds": 75, "url": "https://www.youtube.com/watch?v=cJDnhgHqo2Q&t=75s", "topic": "젠슨 황 스캔들과 반도체 수출통제"}, {"timestamp": "12:54", "seconds": 774, "url": "https://www.youtube.com/watch?v=cJDnhgHqo2Q&t=774s", "topic": "오픈AI 허깅페이스 사건과 AI 안전성 논의"}, {"timestamp": "22:10", "seconds": 1330, "url": "https://www.youtube.com/watch?v=cJDnhgHqo2Q&t=1330s", "topic": "트럼프 행정부의 AI 정책 전환과 규제 동향"}, {"timestamp": "28:57", "seconds": 1737, "url": "https://www.youtube.com/watch?v=cJDnhgHqo2Q&t=1737s", "topic": "2027년 AI 규제 및 정책 전망"}], "keywords": ["AI정책", "수출통제", "지정학", "반도체공급망"], "cross_themes": ["반도체 공급망 안보", "AI 보안·거버넌스"]}, {"video_id": "ER3-vtyx9yQ", "section_id": "geopolitics", "section_name": "지정학", "section_name_en": "GEOPOLITICS & TRADE", "accent_color": "#8A6518", "submitted_section_name": "지정학", "reassigned_from": null, "agent_name": "지정학 데스크 에이전트", "channel_name": "Center for Strategic & International Studies", "original_title": "Celebrating the Trustee Chair: The Team’s Reflections and Hopes", "url": "https://www.youtube.com/watch?v=ER3-vtyx9yQ", "thumbnail": "https://i.ytimg.com/vi/ER3-vtyx9yQ/hqdefault.jpg", "published_iso": "2026-12-29T23:38:06+09:00", "published_date": "2026.12.29", "published_short": "12월 29일", "duration_seconds": 2954, "duration_label": "49:14", "view_count": 2033, "view_label": "2.0천회", "like_count": 15, "discovery_source": "authority_channel", "authority_type": "authority_channel", "authority_match": "권위 채널: CSIS (Center for Strategic & International Studies)", "speaker_or_institution": "CSIS (Center for Strategic & International Studies)", "authority_tier": "A", "placement": "section", "section_rank": 2, "impact_score": 95, "editor_score": 86, "selection_reason": "CSIS 트러스트 차원의 중국 전문 연구진이 미중 전략 경쟁의 핵심 현안과 구조적 변화를 심층적으로 분석함.", "editor_note": "현장 연구에 기반한 중국 산업 생태계와 미·중 경쟁 분석은 글로벌 공급망 리스크를 읽는 기초 체력을 제공합니다.", "headline": "CSIS 트러스티 체어, 미중 경쟁과 중국 경제의 미래를 진단하다", "subheadline": "CSIS 전문가들이 참여해 중국 현장 연구의 중요성과 미중 관계의 구조적 변화를 심층 논의했다.", "executive_summary": "본 영상은 CSIS 트러스티 체어 팀이 중국 현지 연구 경험과 미중 갈등 속에서 변화하는 중국 경제의 실상을 분석한 내용을 담고 있다. 전문가들은 중국의 복잡한 산업 생태계와 정책 변화를 추적하며, 급변하는 지정학적 환경 속에서 미국과 중국의 전략적 경쟁이 글로벌 시장과 공급망에 미치는 함의를 다각도로 짚어낸다.", "key_takeaway": "중국의 복잡한 산업 구조와 정책 변화를 정확히 파악하기 위해서는 현장 중심의 심층 연구와 지속적인 데이터 분석이 필수적이다.", "key_topics": [{"timestamp": "03:40", "seconds": 220, "url": "https://www.youtube.com/watch?v=ER3-vtyx9yQ&t=220s", "topic": "중국어 학습과 현지 체류 경험이 중국 연구에 미친 영향"}, {"timestamp": "09:47", "seconds": 587, "url": "https://www.youtube.com/watch?v=ER3-vtyx9yQ&t=587s", "topic": "중국 경제의 구조적 변화와 제조업·산업 생태계의 발전상"}, {"timestamp": "19:42", "seconds": 1182, "url": "https://www.youtube.com/watch?v=ER3-vtyx9yQ&t=1182s", "topic": "중국 정부의 산업 지원 정책과 데이터 수집의 한계 및 과제"}, {"timestamp": "29:24", "seconds": 1764, "url": "https://www.youtube.com/watch?v=ER3-vtyx9yQ&t=1764s", "topic": "대만 및 글로벌 공급망 재편 속에서 기업들의 투자 전략 변화"}], "keywords": ["미중경쟁", "중국경제", "공급망", "지정학"], "cross_themes": ["지정학 리스크", "반도체 공급망 안보"]}]}], "dropped_articles": [{"video_id": "MKVY1CfH1VQ", "headline": "미국 제조업 부흥의 서막, AI와 하드웨어의 결합", "channel_name": "CNBC Television", "submitted_section_name": "AI 적용산업", "reason": "'하이퍼스케일러' 섹션과 중복 제출되어 단일 섹션으로 통합 배치", "drop_category": "duplicate"}, {"video_id": "opcy3IlEovo", "headline": "구글, 제미나이 클라우드 테스트 해킹 노출… AI 모델 코드 탈취 당해", "channel_name": "Bloomberg Tech", "submitted_section_name": "하이퍼스케일러", "reason": "'프론티어모델' 섹션과 중복 제출되어 단일 섹션으로 통합 배치", "drop_category": "duplicate"}, {"video_id": "wcN2KdoLxxY", "headline": "존 미어샤이머 교수가 진단하는 이스라엘의 지정학적 리스크", "channel_name": "Jerry Wilker", "submitted_section_name": "지정학", "reason": "석학 이름을 차용했으나 출처 채널(Jerry Wilker)이 비권위 개인·재가공 채널로 판단돼 탈락시켰습니다.", "drop_category": "unverified_source"}, {"video_id": "SrFL0HSRN5Q", "headline": "엔비디아의 AI 성채, 고객사 이탈과 대안 모색으로 흔들리나", "channel_name": "Deirdre Bosa", "submitted_section_name": "AI 적용산업", "reason": "동일 화자(Box CEO)와 채널 인터뷰가 중복돼 AI 에이전트·보안 주제가 선명한 기사로 일원화했습니다.", "drop_category": "overlap"}]}</script>
+  <script>
+    const EDITION = JSON.parse(document.getElementById('edition-data').textContent);
+
+    const state = {
+      activeTab: 'all',
+      search: '',
+      theme: null,
+      sort: 'rank',
+    };
+
+    const DROP_LABELS = {
+      unverified_source: '비권위·듣보잡 탈락',
+      duplicate: '중복 통합',
+      overlap: '주제 겹침',
+      lower_impact: '영향력 조정',
+      off_topic: '주제 부적합',
+      quota: '지면 정원',
+    };
+
+    function esc(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function matchesFilters(art) {
+      if (state.theme) {
+        const inCross = (art.cross_themes || []).includes(state.theme);
+        const inKw = (art.keywords || []).includes(state.theme);
+        if (!inCross && !inKw) return false;
+      }
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        const hay = [
+          art.headline,
+          art.subheadline,
+          art.executive_summary,
+          art.channel_name,
+          art.section_name,
+          art.editor_note,
+          ...(art.keywords || []),
+          ...(art.cross_themes || []),
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function sortArticles(list) {
+      const copy = [...list];
+      if (state.sort === 'editor_score') {
+        copy.sort((a, b) => b.editor_score - a.editor_score || b.view_count - a.view_count);
+      } else if (state.sort === 'views') {
+        copy.sort((a, b) => b.view_count - a.view_count);
+      } else if (state.sort === 'newest') {
+        copy.sort((a, b) => b.published_iso.localeCompare(a.published_iso));
+      } else {
+        copy.sort((a, b) => a.section_rank - b.section_rank || b.editor_score - a.editor_score);
+      }
+      return copy;
+    }
+
+    function renderTopics(topics) {
+      if (!topics || !topics.length) return '';
+      return `<ul class="topics-list">${
+        topics.map(t => `
+          <li>
+            <a class="ts-link" href="${esc(t.url)}" target="_blank" rel="noopener">[${esc(t.timestamp)}]</a>
+            <span>${esc(t.topic)}</span>
+          </li>
+        `).join('')
+      }</ul>`;
+    }
+
+    function renderPlacementBadge(art) {
+      if (art.placement === 'lead') {
+        return `<span class="badge-pill" style="background:#990F3D;">1면 톱기사</span>`;
+      }
+      if (art.placement === 'front_highlight') {
+        return `<span class="badge-pill" style="background:#262A33;">1면 주요기사</span>`;
+      }
+      return `<span class="badge-pill" style="background:${esc(art.accent_color)};">#${art.section_rank}</span>`;
+    }
+
+    function renderLeadCard(art) {
+      if (!art) return '';
+      return `
+        <article class="lead-card">
+          <div class="lead-badge">
+            <span class="badge-pill" style="background:#990F3D;">FRONT PAGE LEAD STORY</span>
+            <span class="badge-pill" style="background:${esc(art.accent_color)};">${esc(art.section_name)}</span>
+            ${art.reassigned_from ? `<span class="reassigned-tag">편집장 재배치 (원 제출: ${esc(art.reassigned_from)})</span>` : ''}
+          </div>
+          <a class="thumb-wrap" href="${esc(art.url)}" target="_blank" rel="noopener">
+            <img src="${esc(art.thumbnail)}" alt="${esc(art.headline)}" loading="lazy" />
+            ${art.duration_label ? `<span class="duration-tag">${esc(art.duration_label)}</span>` : ''}
+          </a>
+          <a href="${esc(art.url)}" target="_blank" rel="noopener">
+            <h2 class="lead-headline">${esc(art.headline)}</h2>
+          </a>
+          <p class="subheadline">${esc(art.subheadline)}</p>
+          <div class="meta-row">
+            <strong>${esc(art.speaker_or_institution)}</strong>
+            <span class="score-chip" style="background:#262A33; color:#FFF8F2; border-color:#262A33;">Tier ${esc(art.authority_tier)}</span>
+            <span>· ${esc(art.channel_name)}</span>
+            <span>· ${esc(art.published_date)}</span>
+            <span class="score-chip">편집장 ${art.editor_score}점 / 기자 ${art.impact_score}점</span>
+          </div>
+          <p class="summary-text">${esc(art.executive_summary)}</p>
+          ${art.key_takeaway ? `<div class="takeaway-box"><strong>핵심 시사점:</strong> ${esc(art.key_takeaway)}</div>` : ''}
+          ${art.editor_note ? `<div class="editor-callout"><strong>편집장 한줄평:</strong> ${esc(art.editor_note)}</div>` : ''}
+          ${renderTopics(art.key_topics)}
+          ${art.selection_reason ? `<div class="agent-reason"><strong>${esc(art.agent_name)} 선별 사유:</strong> ${esc(art.selection_reason)}</div>` : ''}
+        </article>
+      `;
+    }
+
+    function renderHighlightCard(art) {
+      return `
+        <article class="highlight-card">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <span class="badge-pill" style="background:${esc(art.accent_color)};">${esc(art.section_name)}</span>
+            <span class="score-chip" style="font-size:11px;">편집장 ${art.editor_score}점</span>
+            <span style="font-family:var(--font-sans); font-size:11.5px; color:var(--ft-muted);">${esc(art.channel_name)} · ${esc(art.view_label)}</span>
+          </div>
+          <div class="highlight-top">
+            <a class="thumb-wrap" href="${esc(art.url)}" target="_blank" rel="noopener">
+              <img src="${esc(art.thumbnail)}" alt="${esc(art.headline)}" loading="lazy" />
+              ${art.duration_label ? `<span class="duration-tag">${esc(art.duration_label)}</span>` : ''}
+            </a>
+            <div>
+              <a href="${esc(art.url)}" target="_blank" rel="noopener">
+                <h3 class="highlight-headline">${esc(art.headline)}</h3>
+              </a>
+              <p class="summary-text" style="font-size:13.5px; margin-top:5px;">${esc(art.executive_summary)}</p>
+            </div>
+          </div>
+          ${art.editor_note ? `<div class="editor-callout" style="font-size:12px;"><strong>편집장:</strong> ${esc(art.editor_note)}</div>` : ''}
+          ${renderTopics((art.key_topics || []).slice(0, 3))}
+        </article>
+      `;
+    }
+
+    function renderArticleCard(art) {
+      return `
+        <article class="article-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              ${renderPlacementBadge(art)}
+              <span class="score-chip" style="font-size:11.5px;">편집장 ${art.editor_score}점 · 기자 ${art.impact_score}점</span>
+              ${art.reassigned_from ? `<span class="reassigned-tag">재배치 ← ${esc(art.reassigned_from)}</span>` : ''}
+            </div>
+            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">${esc(art.published_date)}</span>
+          </div>
+          <a class="thumb-wrap" href="${esc(art.url)}" target="_blank" rel="noopener">
+            <img src="${esc(art.thumbnail)}" alt="${esc(art.headline)}" loading="lazy" />
+            ${art.duration_label ? `<span class="duration-tag">${esc(art.duration_label)}</span>` : ''}
+          </a>
+          <a href="${esc(art.url)}" target="_blank" rel="noopener">
+            <h3 class="article-headline">${esc(art.headline)}</h3>
+          </a>
+          <p class="subheadline" style="font-size:14px;">${esc(art.subheadline)}</p>
+          <div class="meta-row">
+            <strong>${esc(art.speaker_or_institution)}</strong>
+            <span class="score-chip" style="background:#262A33; color:#FFF8F2; border-color:#262A33;">Tier ${esc(art.authority_tier)}</span>
+            <span>· ${esc(art.channel_name)}</span>
+            <span>· ${esc(art.authority_match || (art.authority_type === 'authority_channel' ? '권위 채널' : '권위 연사 출연'))}</span>
+          </div>
+          <p class="summary-text">${esc(art.executive_summary)}</p>
+          ${art.key_takeaway ? `<div class="takeaway-box"><strong>핵심 시사점:</strong> ${esc(art.key_takeaway)}</div>` : ''}
+          ${art.editor_note ? `<div class="editor-callout"><strong>편집장 한줄평:</strong> ${esc(art.editor_note)}</div>` : ''}
+          ${renderTopics(art.key_topics)}
+          <div class="keywords-row">
+            ${(art.cross_themes || []).map(t => `<span class="kw-tag" style="background:var(--ft-claret-soft); border-color:#DFB3C1;">#${esc(t)}</span>`).join('')}
+            ${(art.keywords || []).map(k => `<span class="kw-tag">${esc(k)}</span>`).join('')}
+          </div>
+          ${art.selection_reason ? `<div class="agent-reason"><strong>데스크 선별 사유:</strong> ${esc(art.selection_reason)}</div>` : ''}
+        </article>
+      `;
+    }
+
+    function renderEditorialBox() {
+      const themesHtml = (EDITION.cross_section_themes || []).map(t => `
+        <button class="theme-pill ${state.theme === t ? 'active' : ''}" data-theme="${esc(t)}">#${esc(t)}</button>
+      `).join('');
+      return `
+        <section class="editorial-box">
+          <div class="editorial-header">
+            <span class="editorial-label">EDITOR-IN-CHIEF'S WEEKLY NOTE · 편집장의 말</span>
+            <span style="font-family:var(--font-sans); font-size:12px; color:var(--ft-muted);">${(EDITION.sections || []).length}개 섹션 데스크 통합 사설</span>
+          </div>
+          <p class="editorial-text">${esc(EDITION.editors_note)}</p>
+          ${EDITION.coordination_summary ? `<div class="coordination-note"><strong>편집회의 조율 요약:</strong> ${esc(EDITION.coordination_summary)}</div>` : ''}
+          <div class="theme-pills">
+            <span style="font-size:12px; font-weight:700; color:var(--ft-muted); margin-right:4px;">교차 테마 필터:</span>
+            <button class="theme-pill ${state.theme === null ? 'active' : ''}" data-theme="">전체 보기</button>
+            ${themesHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBoardReport() {
+      const rows = (EDITION.sections || []).map(sec => `
+        <tr>
+          <td><strong style="color:${esc(sec.accent_color)};">${esc(sec.section_name)}</strong></td>
+          <td>${esc(sec.agent_name)}</td>
+          <td>${sec.candidates_discovered}개</td>
+          <td>${sec.candidates_selected}개</td>
+          <td><strong>${sec.final_approved}개</strong></td>
+          <td>${esc(sec.desk_brief)}</td>
+        </tr>
+      `).join('');
+
+      const droppedHtml = (EDITION.dropped_articles || []).length
+        ? EDITION.dropped_articles.map(d => `
+            <div class="dropped-item">
+              <div>
+                <span class="drop-badge">${esc(DROP_LABELS[d.drop_category] || d.drop_category)}</span>
+                <strong style="margin-left:6px;">${esc(d.headline)}</strong>
+                <span style="color:var(--ft-muted); margin-left:6px;">(${esc(d.channel_name)} · 원 제출: ${esc(d.submitted_section_name)})</span>
+              </div>
+              <div style="color:var(--ft-muted);">${esc(d.reason)}</div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">이번 호에서는 보류/중복 탈락된 기사가 없습니다.</div>`;
+
+      return `
+        <section class="board-section">
+          <div class="editorial-label" style="color:var(--ft-slate);">EDITORIAL BOARD TRANSPARENCY REPORT</div>
+          <h2 class="section-title" style="margin-top:4px;">편집회의 조율 및 선별 리포트</h2>
+          <p style="font-family:var(--font-sans); font-size:13.5px; color:var(--ft-muted); margin-top:4px;">
+            각 도메인 에이전트가 유튜브에서 탐색·선별한 후보들이 신문 편집장 에이전트의 최종 조율을 거쳐 지면에 배치된 과정입니다.
+          </p>
+          <table class="board-table">
+            <thead>
+              <tr>
+                <th>섹션</th>
+                <th>담당 에이전트</th>
+                <th>유튜브 후보 탐색</th>
+                <th>에이전트 선별 제출</th>
+                <th>편집장 최종 채택</th>
+                <th>데스크 주간 동향</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <h3 style="font-family:var(--font-serif); font-size:18px; margin-bottom:10px;">보류 · 중복 조율 기사 내역 (${(EDITION.dropped_articles || []).length}건)</h3>
+          <div class="dropped-list">${droppedHtml}</div>
+        </section>
+      `;
+    }
+
+    function renderNavTabs() {
+      const tabs = [
+        { id: 'all', label: `전체 신문 (${EDITION.stats.total_approved})` },
+        ...(EDITION.sections || []).map(s => ({
+          id: s.section_id,
+          label: `${s.section_name} (${s.final_approved})`,
+        })),
+        { id: 'board', label: `편집회의 리포트` },
+      ];
+      const wrap = document.getElementById('nav-tabs');
+      wrap.innerHTML = tabs.map(t => `
+        <button class="nav-tab ${state.activeTab === t.id ? 'active' : ''}" data-tab="${esc(t.id)}">${esc(t.label)}</button>
+      `).join('');
+      wrap.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function render() {
+      renderNavTabs();
+      const root = document.getElementById('app-root');
+
+      if (state.activeTab === 'board') {
+        root.innerHTML = renderEditorialBox() + renderBoardReport();
+        bindThemeButtons();
+        return;
+      }
+
+      let html = renderEditorialBox();
+
+      const hasFilter = Boolean(state.search.trim() || state.theme);
+      if (state.activeTab === 'all' && !hasFilter && EDITION.lead_article) {
+        html += `
+          <section class="front-page">
+            <div>${renderLeadCard(EDITION.lead_article)}</div>
+            <div class="highlights-col">
+              <div class="highlights-header">FRONT PAGE HIGHLIGHTS · 이번 주 1면 주요기사</div>
+              ${(EDITION.front_highlights || []).map(renderHighlightCard).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      const targetSections = state.activeTab === 'all'
+        ? (EDITION.sections || [])
+        : (EDITION.sections || []).filter(s => s.section_id === state.activeTab);
+
+      let renderedCount = 0;
+      for (const sec of targetSections) {
+        const filtered = sortArticles((sec.articles || []).filter(matchesFilters));
+        if (hasFilter && filtered.length === 0) continue;
+        renderedCount += filtered.length;
+
+        html += `
+          <section class="section-block" id="sec-${esc(sec.section_id)}">
+            <div class="section-header" style="border-top-color:${esc(sec.accent_color)};">
+              <div class="section-title-group">
+                <h2 class="section-title">${esc(sec.section_name)}</h2>
+                <span class="section-title-en">${esc(sec.section_name_en)}</span>
+              </div>
+              <div class="section-funnel">
+                ${esc(sec.agent_name)} · 후보 ${sec.candidates_discovered} → 제출 ${sec.candidates_selected} → 최종 <strong>${sec.final_approved}</strong>건
+              </div>
+            </div>
+            <div class="desk-brief-box" style="border-left-color:${esc(sec.accent_color)};">
+              <strong>데스크 브리프:</strong> ${esc(sec.desk_brief)}
+            </div>
+            ${filtered.length
+              ? `<div class="articles-grid">${filtered.map(renderArticleCard).join('')}</div>`
+              : `<div class="empty-state">조건에 해당하는 기사가 없습니다.</div>`
+            }
+          </section>
+        `;
+      }
+
+      if (hasFilter && renderedCount === 0) {
+        html += `<div class="empty-state">검색어 또는 교차 테마 조건에 맞는 기사가 없습니다.</div>`;
+      }
+
+      if (state.activeTab === 'all' && !hasFilter) {
+        html += renderBoardReport();
+      }
+
+      root.innerHTML = html;
+      bindThemeButtons();
+    }
+
+    function bindThemeButtons() {
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.theme;
+          state.theme = val ? (state.theme === val ? null : val) : null;
+          render();
+        });
+      });
+    }
+
+    document.getElementById('pub-title').textContent = EDITION.publication_title;
+    document.getElementById('pub-sub').textContent = EDITION.publication_subtitle;
+    document.getElementById('edition-headline').textContent = EDITION.edition_headline;
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      render();
+    });
+    document.getElementById('sort-select').addEventListener('change', e => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      var labelFt = document.getElementById('label-ft');
+      var labelWsj = document.getElementById('label-wsj');
+      function syncLinks(mode) {
+        document.querySelectorAll('.edition-switcher-link').forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.setAttribute('href', base + '?theme=' + mode);
+        });
+      }
+      function applyTheme(t) {
+        var mode = t === 'wsj' ? 'wsj' : 'ft';
+        htmlEl.setAttribute('data-theme', mode);
+        if (toggle) toggle.checked = (mode === 'wsj');
+        if (labelFt) labelFt.classList.toggle('active', mode === 'ft');
+        if (labelWsj) labelWsj.classList.toggle('active', mode === 'wsj');
+        syncLinks(mode);
+        try { localStorage.setItem('yc_theme', mode); } catch (e) {}
+      }
+      var urlTheme = new URLSearchParams(window.location.search).get('theme');
+      applyTheme(urlTheme || htmlEl.getAttribute('data-theme') || 'ft');
+      if (toggle) toggle.addEventListener('change', function () { applyTheme(toggle.checked ? 'wsj' : 'ft'); });
+      if (labelFt) labelFt.addEventListener('click', function () { applyTheme('ft'); });
+      if (labelWsj) labelWsj.addEventListener('click', function () { applyTheme('wsj'); });
+
+      var fsDec = document.getElementById('fs-dec');
+      var fsInc = document.getElementById('fs-inc');
+      var fsVal = document.getElementById('fs-val');
+      var fsTargets = document.querySelectorAll('body > :not(.edition-switcher):not(.top-bar):not(script)');
+      var FS_MIN = 80, FS_MAX = 150, FS_STEP = 10, currentFs = 100;
+      try {
+        var savedFs = parseInt(localStorage.getItem('yc_font_scale') || '100', 10);
+        if (!isNaN(savedFs) && savedFs >= FS_MIN && savedFs <= FS_MAX) currentFs = savedFs;
+      } catch (e) {}
+      function applyFontScale(pct) {
+        currentFs = Math.max(FS_MIN, Math.min(FS_MAX, Math.round(pct / FS_STEP) * FS_STEP));
+        var z = (currentFs / 100).toFixed(2);
+        fsTargets.forEach(function (el) { el.style.zoom = (currentFs === 100) ? '' : z; });
+        if (fsVal) fsVal.textContent = currentFs + '%';
+        if (fsDec) fsDec.disabled = (currentFs <= FS_MIN);
+        if (fsInc) fsInc.disabled = (currentFs >= FS_MAX);
+        try { localStorage.setItem('yc_font_scale', String(currentFs)); } catch (e) {}
+      }
+      applyFontScale(currentFs);
+      if (fsDec) fsDec.addEventListener('click', function () { applyFontScale(currentFs - FS_STEP); });
+      if (fsInc) fsInc.addEventListener('click', function () { applyFontScale(currentFs + FS_STEP); });
+      if (fsVal) fsVal.addEventListener('click', function () { applyFontScale(100); });
+    })();
+  </script>
+</body>
+</html>
